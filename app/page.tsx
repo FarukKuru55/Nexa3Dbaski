@@ -1,65 +1,296 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { Crosshair, Gem, Zap, Mail } from "lucide-react";
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+import products from "@/data/products.json";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const features = [
+  {
+    icon: Crosshair,
+    title: "Boyutsal Doğruluk & Tolerans",
+    desc: "Mekanik parçalardan estetik modellere kadar tüm üretim süreçlerinde yüksek katman hassasiyeti sağlıyoruz. Parçalarınız montaj hatlarında sıfır hata ile çalışacak boyutsal doğruluğa sahiptir.",
+  },
+  {
+    icon: Gem,
+    title: "Fonksiyonel Materyal Portföyü",
+    desc: "Sadece görsel prototipler değil; kullanım amacına göre yüksek mukavemetli, esnek veya sıcaklığa dayanıklı mühendislik filamentleri işliyoruz. Projenize en uygun endüstriyel malzemeyi seçiyoruz.",
+  },
+  {
+    icon: Zap,
+    title: "Esnek ve Ölçeklenebilir Üretim",
+    desc: "Tek bir özel tasarım talebinden, düşük ve orta ölçekli seri üretim hatlarına kadar kalıp maliyeti olmadan üretim yapıyoruz. Projelerinizi geleneksel yöntemlere kıyasla günler öncesinden teslim ediyoruz.",
+  },
+];
+
+const subtitles = ["3D Baskı", "Özel Tasarım", "Otonom Üretim"];
+
+const navLinks = [
+  { label: "Ürünler", href: "/urunler" },
+  { label: "Neden Biz?", href: "#features" },
+  { label: "İletişim", href: "/iletisim" },
+];
 
 export default function Home() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentSubtitle, setCurrentSubtitle] = useState(0);
+
+  useEffect(() => {
+    const imageInterval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % products.length);
+    }, 6000);
+    return () => clearInterval(imageInterval);
+  }, []);
+
+  useEffect(() => {
+    const subtitleInterval = setInterval(() => {
+      setCurrentSubtitle((prev) => (prev + 1) % subtitles.length);
+    }, 3000);
+    return () => clearInterval(subtitleInterval);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="min-h-screen bg-background font-sans relative">
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      <nav className="relative z-10 bg-primary px-8 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          <div className="flex items-center gap-3">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/images/logo-koyu.png"
+              alt="Nexa3D Logo"
+              width={40}
+              height={40}
+              className="rounded"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span className="font-heading text-2xl uppercase tracking-wider text-white">
+              NEXA3D
+            </span>
+          </div>
+          <div className="hidden items-center gap-8 md:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-sm font-medium text-white/80 transition-colors hover:text-accent"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
+      </nav>
+
+      <section className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-8 py-24 md:min-h-[75vh] md:grid-cols-2">
+        <div className="flex flex-col items-start text-left">
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5 }}
+            className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-slate-900 via-blue-800 to-blue-500 bg-clip-text text-transparent leading-tight pb-2 font-heading"
+          >
+            Fikirden Gerçeğe,
+            <br />
+            Milimetrik Hassasiyet.
+          </motion.h1>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="mt-6"
+          >
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={currentSubtitle}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-xl text-lg text-slate-600"
+              >
+                Endüstriyel kalitede {subtitles[currentSubtitle]} ve özel tasarım çözümleri.
+              </motion.p>
+            </AnimatePresence>
+          </motion.div>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <Link
+              href="#products"
+              className="mt-8 inline-block w-fit rounded-md bg-primary p-4 text-lg font-medium text-white transition-transform hover:scale-105"
+            >
+              Tüm Ürünleri Gör
+            </Link>
+          </motion.div>
+        </div>
+        <motion.div
+          animate={{ y: [0, -20, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="flex items-center justify-center drop-shadow-2xl"
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentImageIndex}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <Image
+                src={products[currentImageIndex].image}
+                width={800}
+                height={800}
+                alt={products[currentImageIndex].name}
+                className="h-auto w-full max-w-lg"
+                priority
+              />
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+      </section>
+
+      <section id="products" className="relative z-10 mx-auto max-w-7xl px-8 pb-20">
+        <h2 className="mb-10 text-center font-heading text-4xl text-primary md:text-5xl">
+          ÖNE ÇIKAN PROJELER
+        </h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {products.map((product, i) => (
+            <motion.div
+              key={product.id}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="flex flex-col overflow-hidden rounded-lg bg-white shadow-md"
+            >
+              <div className="relative aspect-square w-full">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-base font-bold text-primary">
+                  {product.name}
+                </h3>
+                <p className="mt-1 text-sm text-slate-600">{product.price}</p>
+                <Link
+                  href={product.shopierLink}
+                  className="mt-4 block w-full bg-accent py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                >
+                  Satın Al
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/urunler" className="rounded-md bg-accent px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-blue-700">
+            Tüm Kataloğu İncele
+          </Link>
+        </div>
+      </section>
+
+      <section id="features" className="relative z-10 bg-white py-24">
+        <div className="mx-auto max-w-7xl px-8">
+          <motion.h2
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto mb-16 w-fit border-b-4 border-accent pb-2 text-center font-heading text-4xl text-primary md:text-5xl"
+          >
+            Neden Nexa3D?
+          </motion.h2>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {features.map((feature, i) => (
+              <motion.div
+                key={feature.title}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="flex flex-col items-center rounded-lg bg-background p-8 text-center"
+              >
+                <feature.icon className="mb-4 h-10 w-10 text-accent" />
+                <h3 className="text-lg font-bold text-primary">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-600">{feature.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" className="relative z-10 bg-primary px-8 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 md:flex-row md:justify-between">
+          <p className="text-sm text-white/80">
+            &copy; 2026 Nexa3D Baski. Tüm hakları saklıdır.
+          </p>
+          <div className="flex items-center gap-5">
+            <Link
+              href="https://www.instagram.com/nexa3dbaski/"
+              target="_blank"
+              className="text-white/70 transition-colors hover:text-accent"
+            >
+              <InstagramIcon className="h-7 w-7" />
+            </Link>
+            <Link
+              href="mailto:info@nexa3dbaski.com"
+              className="text-white/70 transition-colors hover:text-accent"
+            >
+              <Mail className="h-7 w-7" />
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
