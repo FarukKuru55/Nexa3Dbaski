@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import Navbar from "@/app/components/Navbar";
 import products from "@/data/products.json";
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -22,12 +23,6 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-const navLinks = [
-  { label: "Ürünler", href: "/urunler" },
-  { label: "Neden Biz?", href: "/#features" },
-  { label: "İletişim", href: "/iletisim" },
-];
-
 export default function Urunler() {
   return (
     <div className="min-h-screen bg-background font-sans relative">
@@ -40,33 +35,7 @@ export default function Urunler() {
         }}
       />
 
-      <nav className="relative z-10 bg-primary px-8 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/images/logo-koyu.png"
-              alt="Nexa3D Logo"
-              width={40}
-              height={40}
-              className="rounded"
-            />
-            <span className="font-heading text-2xl uppercase tracking-wider text-white">
-              NEXA3D
-            </span>
-          </Link>
-          <div className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-white/80 transition-colors hover:text-accent"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       <section className="relative z-10 bg-background px-8 pt-32 pb-20">
         <h1 className="mb-4 text-center font-heading text-5xl text-primary">

@@ -25,6 +25,7 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
+import Navbar from "@/app/components/Navbar";
 import products from "@/data/products.json";
 
 const fadeUp = {
@@ -51,12 +52,6 @@ const features = [
 ];
 
 const subtitles = ["3D Baskı", "Özel Tasarım", "Otonom Üretim"];
-
-const navLinks = [
-  { label: "Ürünler", href: "/urunler" },
-  { label: "Neden Biz?", href: "#features" },
-  { label: "İletişim", href: "/iletisim" },
-];
 
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -87,42 +82,24 @@ export default function Home() {
         }}
       />
 
-      <nav className="relative z-10 bg-primary px-8 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/images/logo-koyu.png"
-              alt="Nexa3D Logo"
-              width={40}
-              height={40}
-              className="rounded"
-            />
-            <span className="font-heading text-2xl uppercase tracking-wider text-white">
-              NEXA3D
-            </span>
-          </div>
-          <div className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-white/80 transition-colors hover:text-accent"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
-      <section className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-8 py-24 md:min-h-[75vh] md:grid-cols-2">
-        <div className="flex flex-col items-start text-left">
+      <motion.section
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0, y: 40 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+        }}
+        className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-8 py-24 md:min-h-[75vh] md:grid-cols-2 md:gap-16"
+      >
+        <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <motion.h1
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             transition={{ duration: 0.5 }}
-            className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-slate-900 via-blue-800 to-blue-500 bg-clip-text text-transparent leading-tight pb-2 font-heading"
+            className="text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-800 to-blue-500 bg-clip-text text-transparent leading-tight pb-2 font-heading md:text-7xl"
           >
             Fikirden Gerçeğe,
             <br />
@@ -154,12 +131,14 @@ export default function Home() {
             animate="visible"
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <Link
-              href="#products"
-              className="mt-8 inline-block w-fit rounded-md bg-primary p-4 text-lg font-medium text-white transition-transform hover:scale-105"
-            >
-              Tüm Ürünleri Gör
-            </Link>
+            <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
+              <Link
+                href="/urunler"
+                className="inline-block w-fit rounded-md bg-primary p-4 text-lg font-medium text-white"
+              >
+                Tüm Ürünleri Gör
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
         <motion.div
@@ -180,15 +159,25 @@ export default function Home() {
                 width={800}
                 height={800}
                 alt={products[currentImageIndex].name}
-                className="h-auto w-full max-w-lg"
+                className="h-auto w-[80%] max-w-lg md:w-full"
                 priority
               />
             </motion.div>
           </AnimatePresence>
         </motion.div>
-      </section>
+      </motion.section>
 
-      <section id="products" className="relative z-10 mx-auto max-w-7xl px-8 pb-20">
+      <motion.section
+        id="products"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={{
+          hidden: { opacity: 0, y: 40 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+        }}
+        className="relative z-10 mx-auto max-w-7xl px-8 pb-20"
+      >
         <h2 className="mb-10 text-center font-heading text-4xl text-primary md:text-5xl">
           ÖNE ÇIKAN PROJELER
         </h2>
@@ -217,24 +206,44 @@ export default function Home() {
                   {product.name}
                 </h3>
                 <p className="mt-1 text-sm text-slate-600">{product.price}</p>
-                <Link
-                  href={product.shopierLink}
-                  className="mt-4 block w-full bg-accent py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
-                >
-                  Satın Al
-                </Link>
+                <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
+                  <Link
+                    href={product.shopierLink}
+                    className="mt-4 block w-full bg-accent py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                  >
+                    Satın Al
+                  </Link>
+                </motion.div>
               </div>
             </motion.div>
           ))}
         </div>
-        <div className="mt-8 flex justify-center">
-          <Link href="/urunler" className="rounded-md bg-accent px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-blue-700">
-            Tüm Kataloğu İncele
-          </Link>
-        </div>
-      </section>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-8 flex justify-center"
+        >
+          <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
+            <Link href="/urunler" className="inline-block rounded-md bg-accent px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-blue-700">
+              Tüm Kataloğu İncele
+            </Link>
+          </motion.div>
+        </motion.div>
+      </motion.section>
 
-      <section id="features" className="relative z-10 bg-white py-24">
+      <motion.section
+        id="features"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={{
+          hidden: { opacity: 0, y: 40 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+        }}
+        className="relative z-10 bg-white py-24"
+      >
         <div className="mx-auto max-w-7xl px-8">
           <motion.h2
             variants={fadeUp}
@@ -267,7 +276,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       <footer id="contact" className="relative z-10 bg-primary px-8 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 md:flex-row md:justify-between">
