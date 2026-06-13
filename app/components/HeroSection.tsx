@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import products from "@/data/products.json";
 
 const fadeUp = {
@@ -12,6 +13,12 @@ const fadeUp = {
 };
 
 const subtitles = ["3D Baskı", "Özel Tasarım", "Otonom Üretim"];
+
+const stats = [
+  { value: "500+", label: "Tamamlanan Proje" },
+  { value: "0.1mm", label: "Katman Hassasiyeti" },
+  { value: "48sa", label: "Ortalama Teslimat" },
+];
 
 export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -32,89 +39,139 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <motion.section
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: { opacity: 0, y: 40 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-      }}
-      className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-8 py-24 md:min-h-[75vh] md:grid-cols-2 md:gap-16"
-    >
-      <div className="flex flex-col items-center text-center md:items-start md:text-left">
-        <motion.h1
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5 }}
-          className="text-4xl font-bold leading-tight pb-2 font-heading md:text-7xl"
-        >
-          <span className="text-foreground">Fikirden Gerçeğe,</span>
-          <br />
-          <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
-            Milimetrik Hassasiyet.
-          </span>
-        </motion.h1>
+    <section className="relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[800px] rounded-full bg-accent/5 blur-[120px] animate-glow-pulse" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[400px] rounded-full bg-blue-500/5 blur-[100px]" />
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0, y: 40 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+        }}
+        className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-8 py-28 md:min-h-[80vh] md:grid-cols-2 md:gap-16 md:py-32"
+      >
+        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5 }}
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-glow-pulse" />
+            <span className="text-xs font-medium text-accent">Endüstriyel 3D Baskı Çözümleri</span>
+          </motion.div>
+
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl font-bold leading-tight font-heading md:text-7xl"
+          >
+            <span className="text-foreground">Fikirden Gerçeğe,</span>
+            <br />
+            <span className="bg-gradient-to-r from-blue-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent">
+              Milimetrik Hassasiyet.
+            </span>
+          </motion.h1>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-6"
+          >
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={currentSubtitle}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-xl text-lg text-muted"
+              >
+                Endüstriyel kalitede{" "}
+                <span className="text-foreground font-medium">
+                  {subtitles[currentSubtitle]}
+                </span>{" "}
+                ve özel tasarım çözümleri.
+              </motion.p>
+            </AnimatePresence>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
+              <Link
+                href="/urunler"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-4 text-lg font-medium text-white transition-colors hover:bg-accent-dim"
+              >
+                Tüm Ürünleri Gör
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
+              <Link
+                href="/iletisim"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-4 text-lg font-medium text-foreground transition-colors hover:border-accent/50"
+              >
+                Teklif Al
+              </Link>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-6"
+          >
+            {stats.map((stat) => (
+              <div key={stat.value} className="text-center md:text-left">
+                <p className="font-heading text-2xl text-accent md:text-3xl">{stat.value}</p>
+                <p className="mt-1 text-xs text-muted">{stat.label}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
         <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-6"
+          animate={{ y: [0, -16, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="relative flex items-center justify-center"
         >
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-accent/5 blur-3xl" />
           <AnimatePresence mode="wait">
-            <motion.p
-              key={currentSubtitle}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="max-w-xl text-lg text-muted"
+            <motion.div
+              key={currentImageIndex}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.6 }}
+              className="relative rounded-2xl overflow-hidden border border-border shadow-2xl shadow-accent/10"
             >
-              Endüstriyel kalitede {subtitles[currentSubtitle]} ve özel tasarım çözümleri.
-            </motion.p>
+              <Image
+                src={products[currentImageIndex].image}
+                width={800}
+                height={800}
+                alt={products[currentImageIndex].name}
+                className="h-auto w-[80%] max-w-lg md:w-full"
+                priority
+              />
+            </motion.div>
           </AnimatePresence>
         </motion.div>
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
-            <Link
-              href="/urunler"
-              className="inline-block w-fit rounded-md bg-accent p-4 text-lg font-medium text-white transition-colors hover:bg-accent-dim"
-            >
-              Tüm Ürünleri Gör
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-      <motion.div
-        animate={{ y: [0, -20, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="flex items-center justify-center drop-shadow-2xl"
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentImageIndex}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <Image
-              src={products[currentImageIndex].image}
-              width={800}
-              height={800}
-              alt={products[currentImageIndex].name}
-              className="h-auto w-[80%] max-w-lg md:w-full"
-              priority
-            />
-          </motion.div>
-        </AnimatePresence>
       </motion.div>
-    </motion.section>
+    </section>
   );
 }

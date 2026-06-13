@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
 import products from "@/data/products.json";
 
 interface ProductPageProps {
@@ -43,21 +44,23 @@ export default async function ProductDetail({ params }: ProductPageProps) {
   const otherProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-7xl px-8 py-16">
-      <nav className="mb-8 flex items-center gap-2 text-sm text-muted">
+    <div className="relative mx-auto max-w-7xl px-8 py-16">
+      <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
+
+      <nav className="relative z-10 mb-8 flex items-center gap-2 text-sm text-muted">
         <Link href="/" className="transition-colors hover:text-accent">
           Ana Sayfa
         </Link>
-        <span>/</span>
+        <span className="text-border">/</span>
         <Link href="/urunler" className="transition-colors hover:text-accent">
           Ürünler
         </Link>
-        <span>/</span>
+        <span className="text-border">/</span>
         <span className="text-foreground">{product.name}</span>
       </nav>
 
-      <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-border bg-card">
+      <div className="relative z-10 grid grid-cols-1 items-start gap-12 md:grid-cols-2">
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/20">
           <Image
             src={product.image}
             alt={product.name}
@@ -68,45 +71,66 @@ export default async function ProductDetail({ params }: ProductPageProps) {
           />
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5">
+          <Link
+            href="/urunler"
+            className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Ürünlere Dön
+          </Link>
+
           {product.category && (
-            <span className="w-fit rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+            <span className="w-fit rounded-full bg-accent/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-accent">
               {product.category}
             </span>
           )}
           <h1 className="font-heading text-4xl text-foreground md:text-5xl">
             {product.name}
           </h1>
-          <p className="text-lg text-muted">{product.description}</p>
-          <p className="text-3xl font-bold text-accent">{product.price}</p>
+          <p className="text-lg leading-relaxed text-muted">{product.description}</p>
+
+          <div className="rounded-xl border border-border bg-card p-5">
+            <p className="text-sm text-muted">Fiyat</p>
+            <p className="mt-1 text-3xl font-bold text-accent">{product.price}</p>
+          </div>
+
           <a
             href={product.shopierLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block w-fit rounded-md bg-accent px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-accent-dim"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-8 py-4 text-lg font-semibold text-white transition-all hover:bg-accent-dim hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.4)]"
           >
             Shopier&apos;den Satın Al
           </a>
         </div>
       </div>
 
-      <section className="mt-24">
-        <h2 className="mb-8 font-heading text-3xl text-foreground">
-          Diğer Ürünler
-        </h2>
+      <section className="relative z-10 mt-24">
+        <div className="mb-8 flex items-center justify-between">
+          <h2 className="font-heading text-3xl text-foreground">
+            Diğer Ürünler
+          </h2>
+          <Link
+            href="/urunler"
+            className="text-sm text-muted transition-colors hover:text-accent"
+          >
+            Tümünü Gör →
+          </Link>
+        </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {otherProducts.map((other) => (
             <Link
               key={other.id}
               href={`/urunler/${other.slug}`}
-              className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-[0_0_0_1px_var(--color-accent)]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.15)]"
             >
-              <div className="relative aspect-square w-full">
+              <div className="relative aspect-square w-full overflow-hidden">
                 <Image
                   src={other.image}
                   alt={other.name}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
@@ -114,7 +138,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
                 <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors">
                   {other.name}
                 </h3>
-                <p className="mt-1 text-sm text-muted">{other.price}</p>
+                <p className="mt-1 text-sm font-semibold text-accent">{other.price}</p>
               </div>
             </Link>
           ))}

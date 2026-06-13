@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -13,13 +13,29 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-primary/90 backdrop-blur-md px-8 py-4">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-border bg-primary/95 shadow-[0_4px_30px_rgba(59,130,246,0.08)] backdrop-blur-xl"
+          : "border-transparent bg-primary/80 backdrop-blur-md"
+      } px-8 py-4`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between">
-        <Link href="/" className="flex items-center">
-          <span className="font-heading text-2xl uppercase tracking-wider text-foreground">
-            NEXA3D
+        <Link href="/" className="flex items-center gap-2">
+          <span className="font-heading text-2xl uppercase tracking-widest text-foreground">
+            NEXA
+          </span>
+          <span className="font-heading text-2xl uppercase tracking-widest text-accent">
+            3D
           </span>
         </Link>
 
@@ -28,11 +44,17 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-accent"
+              className="relative text-sm font-medium text-muted transition-colors hover:text-foreground after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/iletisim"
+            className="rounded-md border border-accent/50 px-4 py-2 text-sm font-medium text-accent transition-all hover:bg-accent hover:text-white"
+          >
+            Teklif Al
+          </Link>
         </div>
 
         <button
@@ -71,6 +93,13 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
+              <Link
+                href="/iletisim"
+                onClick={() => setIsOpen(false)}
+                className="mt-2 inline-block w-fit rounded-md bg-accent px-4 py-2 text-sm font-medium text-white"
+              >
+                Teklif Al
+              </Link>
             </div>
           </motion.div>
         )}
