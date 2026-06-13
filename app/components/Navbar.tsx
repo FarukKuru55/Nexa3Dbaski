@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -16,17 +15,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="relative z-50 bg-primary px-8 py-4 overflow-hidden">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-primary/90 backdrop-blur-md px-8 py-4">
       <div className="mx-auto flex max-w-7xl items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/images/Nexa3D.jpeg"
-            alt="Nexa3D Logo"
-            width={50}
-            height={50}
-            className="rounded"
-          />
-          <span className="font-heading text-2xl uppercase tracking-wider text-white">
+        <Link href="/" className="flex items-center">
+          <span className="font-heading text-2xl uppercase tracking-wider text-foreground">
             NEXA3D
           </span>
         </Link>
@@ -36,7 +28,7 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-white/80 transition-colors hover:text-accent"
+              className="text-sm font-medium text-muted transition-colors hover:text-accent"
             >
               {link.label}
             </Link>
@@ -44,7 +36,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="text-white md:hidden"
+          className="text-foreground md:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Menü"
         >
@@ -73,7 +65,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="text-sm font-medium text-white/80 transition-colors hover:text-accent"
+                    className="text-sm font-medium text-muted transition-colors hover:text-accent"
                   >
                     {link.label}
                   </Link>

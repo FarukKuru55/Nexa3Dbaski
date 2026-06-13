@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Anton } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/app/components/Navbar";
+import Footer from "@/app/components/Footer";
+import GridBackground from "@/app/components/GridBackground";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -14,8 +17,28 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "NEXA3D",
-  description: "NEXA3D - 3D Baskı Ürünleri Vitrini",
+  title: "Nexa3D Baskı | Endüstriyel 3D Baskı Çözümleri",
+  description:
+    "Samsun'da endüstriyel kalitede 3D baskı, özel tasarım ve prototipleme çözümleri. Boyutsal doğruluk, fonksiyonel materyal portföyü ve ölçeklenebilir üretim.",
+  openGraph: {
+    title: "Nexa3D Baskı | Endüstriyel 3D Baskı Çözümleri",
+    description:
+      "Samsun'da endüstriyel kalitede 3D baskı, özel tasarım ve prototipleme çözümleri.",
+    url: "https://nexa3d.com.tr",
+    siteName: "Nexa3D Baskı",
+    locale: "tr_TR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nexa3D Baskı | Endüstriyel 3D Baskı Çözümleri",
+    description:
+      "Samsun'da endüstriyel kalitede 3D baskı, özel tasarım ve prototipleme çözümleri.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +51,12 @@ export default function RootLayout({
       lang="tr"
       className={`${inter.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background">{children}</body>
+      <body className="min-h-full flex flex-col bg-background">
+        <GridBackground />
+        <Navbar />
+        <main className="relative z-10 flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

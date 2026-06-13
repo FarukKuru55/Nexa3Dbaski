@@ -1,6 +1,42 @@
 [
-  { "id": 1, "name": "İskandinav Tarzı Çift Dokulu 3D Vazo", "price": "349 TL", "image": "/images/kvazo.png", "shopierLink": "https://www.shopier.com/Nexa3DBaski/47734000" },
-  { "id": 2, "name": "Modern Spiral Tasarım 3D Vazo", "price": "499 TL", "image": "/images/spiral-vazog.png", "shopierLink": "https://www.shopier.com/Nexa3DBaski/47732647" },
-  { "id": 3, "name": "Kişiye Özel Araç İçi Telefon Numaratörü", "price": "349 TL", "image": "/images/numarator.png", "shopierLink": "https://www.shopier.com/Nexa3DBaski/47733005" },
-  { "id": 4, "name": "Kişiye Özel 3D Kabartmalı Plaka Anahtarlık", "price": "150 TL", "image": "/images/anahtarlik.png", "shopierLink": "https://www.shopier.com/Nexa3DBaski/47804827" }
+  {
+    "id": 1,
+    "slug": "iskandinav-vazo",
+    "name": "İskandinav Tarzı Çift Dokulu 3D Vazo",
+    "price": "349 TL",
+    "image": "/images/kvazo.png",
+    "category": "Dekorasyon",
+    "description": "İskandinav tasarım felsefesinden ilham alan bu 3D vazo, minimal çizgileri ve çift dokulu yüzey yapısıyla living space'inize estetik bir dokunuş katıyor. Yüksek katman hassasiyetiyle üretilen vazo, hem estetik hem fonksiyonel kullanım sunar.",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/47734000"
+  },
+  {
+    "id": 2,
+    "slug": "modern-spiral-vazo",
+    "name": "Modern Spiral Tasarım 3D Vazo",
+    "price": "499 TL",
+    "image": "/images/spiral-vazog.png",
+    "category": "Dekorasyon",
+    "description": "Modern çağın dinamik çizgilerini spiral formda yorumlayan bu vazo, endüstriyel 3D baskı teknolojisiyle milimetrik hassasiyetle üretilmiştir. Eşsiz spiral yapısı mekanınıza hareket katarak merak uyandıran bir odak noktası oluşturur.",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/47732647"
+  },
+  {
+    "id": 3,
+    "slug": "telefon-numaratoru",
+    "name": "Kişiye Özel Araç İçi Telefon Numaratörü",
+    "price": "349 TL",
+    "image": "/images/numarator.png",
+    "category": "Kişiye Özel",
+    "description": "Aracınızın iç mekanına özel tasarlanmış bu numaratör, plaka numaranızın kabartmalı bir şekilde 3D baskısıyla kişiselleştirilmiştir. Dayanıklı malzeme seçimi ve montaj uyumluluğu ile araç içi estetiğinizi tamamlayıcı bir aksesuar sunar.",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/47733005"
+  },
+  {
+    "id": 4,
+    "slug": "plaka-anahtarlik",
+    "name": "Kişiye Özel 3D Kabartmalı Plaka Anahtarlık",
+    "price": "150 TL",
+    "image": "/images/anahtarlik.png",
+    "category": "Aksesuar",
+    "description": "Kişiye özel plaka metniyle kabartmalı olarak üretilen bu anahtarlık, 3D baskı teknolojisinin hassasiyetini cebinize taşıyor. Dayanıklı filament yapısı ile uzun ömürlü kullanım sağlar ve kişiye özel hediye arayanlar için ideal bir seçimdir.",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/47804827"
+  }
 ]

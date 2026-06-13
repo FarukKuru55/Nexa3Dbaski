@@ -2,114 +2,136 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MapPin, Mail, Send, CheckCircle } from "lucide-react";
+import { MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { InstagramIcon, MailIcon } from "@/app/components/SocialIcons";
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-import Navbar from "@/app/components/Navbar";
+type FormStatus = "idle" | "loading" | "success" | "error";
+type FormErrors = { name?: string; email?: string; message?: string };
 
 export default function Iletisim() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  function validate(form: HTMLFormElement): FormErrors {
+    const formData = new FormData(form);
+    const errs: FormErrors = {};
+    const name = (formData.get("name") as string) ?? "";
+    const email = (formData.get("email") as string) ?? "";
+    const message = (formData.get("message") as string) ?? "";
+
+    if (name.trim().length < 3) {
+      errs.name = "Ad Soyad en az 3 karakter olmalıdır.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errs.email = "Geçerli bir e-posta adresi giriniz.";
+    }
+    if (message.trim().length < 20) {
+      errs.message = "Mesaj en az 20 karakter olmalıdır.";
+    }
+    return errs;
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsSubmitting(true);
+    const form = e.currentTarget;
+    const validationErrors = validate(form);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
     try {
       const res = await fetch("https://formspree.io/f/xvznkdjp", {
         method: "POST",
-        body: new FormData(e.currentTarget),
+        body: new FormData(form),
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
-        setIsSuccess(true);
+        setStatus("success");
+      } else {
+        setStatus("error");
+        setErrorMessage("Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.");
       }
-    } finally {
-      setIsSubmitting(false);
+    } catch {
+      setStatus("error");
+      setErrorMessage("Bağlantı hatası. Lütfen internet bağlantınızı kontrol edin ve tekrar deneyin.");
     }
-  };
+  }
+
+  function handleInputChange(field: keyof FormErrors) {
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+    if (status === "error") {
+      setStatus("idle");
+      setErrorMessage("");
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-background font-sans relative">
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      <Navbar />
-
-      <section className="relative z-10 min-h-screen bg-background px-8 pt-32 pb-20">
-        <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-2">
-          <div className="flex flex-col justify-center">
-            <h1 className="mb-6 font-heading text-5xl text-primary">
-              BİZE ULAŞIN
-            </h1>
-            <p className="max-w-md text-lg text-slate-600">
-              Özel tasarım talepleriniz, prototipleme ve seri üretim ihtiyaçlarınız için bizimle iletişime geçin.
-            </p>
-            <div className="mt-10 flex flex-col gap-5">
-              <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-accent" />
-                <span className="text-slate-600">Samsun, Türkiye</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-accent" />
-                <Link
-                  href="mailto:info@nexa3dbaski.com"
-                  className="text-slate-600 transition-colors hover:text-accent"
-                >
-                  info@nexa3dbaski.com
-                </Link>
-              </div>
-              <div className="flex items-center gap-3">
-                <InstagramIcon className="h-5 w-5 text-accent" />
-                <Link
-                  href="https://www.instagram.com/nexa3dbaski/"
-                  target="_blank"
-                  className="text-slate-600 transition-colors hover:text-accent"
-                >
-                  @nexa3dbaski
-                </Link>
-              </div>
+    <section className="min-h-screen px-8 pt-32 pb-20">
+      <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-2">
+        <div className="flex flex-col justify-center">
+          <h1 className="mb-6 font-heading text-5xl text-foreground">
+            BİZE ULAŞIN
+          </h1>
+          <p className="max-w-md text-lg text-muted">
+            Özel tasarım talepleriniz, prototipleme ve seri üretim ihtiyaçlarınız için bizimle iletişime geçin.
+          </p>
+          <div className="mt-10 flex flex-col gap-5">
+            <div className="flex items-center gap-3">
+              <MapPin className="h-5 w-5 text-accent" />
+              <span className="text-muted">Samsun, Türkiye</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <MailIcon className="h-5 w-5 text-accent" />
+              <Link
+                href="mailto:info@nexa3dbaski.com"
+                className="text-muted transition-colors hover:text-accent"
+              >
+                info@nexa3dbaski.com
+              </Link>
+            </div>
+            <div className="flex items-center gap-3">
+              <InstagramIcon className="h-5 w-5 text-accent" />
+              <Link
+                href="https://www.instagram.com/nexa3dbaski/"
+                target="_blank"
+                className="text-muted transition-colors hover:text-accent"
+              >
+                @nexa3dbaski
+              </Link>
             </div>
           </div>
+        </div>
 
-          <div className="rounded-xl bg-white p-8 shadow-lg">
-            {isSuccess ? (
-              <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-                <CheckCircle className="h-16 w-16 text-green-500" />
-                <p className="text-lg font-semibold text-primary">
-                  Mesajınız başarıyla iletildi.
-                </p>
-                <p className="text-sm text-slate-600">
-                  En kısa sürede dönüş yapacağız.
-                </p>
-              </div>
-            ) : (
+        <div className="rounded-xl border border-border bg-card p-8">
+          {status === "success" ? (
+            <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
+              <CheckCircle className="h-16 w-16 text-green-500" />
+              <p className="text-lg font-semibold text-foreground">
+                Mesajınız başarıyla iletildi.
+              </p>
+              <p className="text-sm text-muted">
+                En kısa sürede dönüş yapacağız.
+              </p>
+            </div>
+          ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              {status === "error" && (
+                <div className="flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3">
+                  <AlertCircle className="h-5 w-5 shrink-0 text-red-500" />
+                  <p className="text-sm text-red-400">{errorMessage}</p>
+                </div>
+              )}
+
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="name" className="text-sm font-medium text-primary">
+                <label htmlFor="name" className="text-sm font-medium text-foreground">
                   Adınız Soyadınız
                 </label>
                 <input
@@ -118,11 +140,16 @@ export default function Iletisim() {
                   type="text"
                   required
                   placeholder="Adınız Soyadınız"
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-primary outline-none transition-colors focus:border-accent"
+                  onChange={() => handleInputChange("name")}
+                  className="rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent"
                 />
+                {errors.name && (
+                  <p className="text-xs text-red-400">{errors.name}</p>
+                )}
               </div>
+
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="email" className="text-sm font-medium text-primary">
+                <label htmlFor="email" className="text-sm font-medium text-foreground">
                   E-posta Adresiniz
                 </label>
                 <input
@@ -131,11 +158,16 @@ export default function Iletisim() {
                   type="email"
                   required
                   placeholder="E-posta Adresiniz"
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-primary outline-none transition-colors focus:border-accent"
+                  onChange={() => handleInputChange("email")}
+                  className="rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent"
                 />
+                {errors.email && (
+                  <p className="text-xs text-red-400">{errors.email}</p>
+                )}
               </div>
+
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="message" className="text-sm font-medium text-primary">
+                <label htmlFor="message" className="text-sm font-medium text-foreground">
                   Proje Detayları / Mesajınız
                 </label>
                 <textarea
@@ -144,45 +176,26 @@ export default function Iletisim() {
                   rows={5}
                   required
                   placeholder="Proje Detayları / Mesajınız"
-                  className="resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-primary outline-none transition-colors focus:border-accent"
+                  onChange={() => handleInputChange("message")}
+                  className="resize-none rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent"
                 />
+                {errors.message && (
+                  <p className="text-xs text-red-400">{errors.message}</p>
+                )}
               </div>
+
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={status === "loading"}
                 className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100"
               >
                 <Send className="h-4 w-4" />
-                {isSubmitting ? "Gönderiliyor..." : "Mesaj Gönder"}
+                {status === "loading" ? "Gönderiliyor..." : "Mesaj Gönder"}
               </button>
             </form>
-            )}
-          </div>
+          )}
         </div>
-      </section>
-
-      <footer className="relative z-10 bg-primary px-8 py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 md:flex-row md:justify-between">
-          <p className="text-sm text-white/80">
-            &copy; 2026 Nexa3D Baski. Tüm hakları saklıdır.
-          </p>
-          <div className="flex items-center gap-5">
-            <Link
-              href="https://www.instagram.com/nexa3dbaski/"
-              target="_blank"
-              className="text-white/70 transition-colors hover:text-accent"
-            >
-              <InstagramIcon className="h-7 w-7" />
-            </Link>
-            <Link
-              href="mailto:info@nexa3dbaski.com"
-              className="text-white/70 transition-colors hover:text-accent"
-            >
-              <Mail className="h-7 w-7" />
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
+      </div>
+    </section>
   );
 }
