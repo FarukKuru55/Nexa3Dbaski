@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import GridBackground from "@/app/components/GridBackground";
+import MarketingModal from "@/app/components/MarketingModal";
+import WhatsAppButton from "@/app/components/WhatsAppButton";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -56,6 +58,8 @@ export default function RootLayout({
         <Navbar />
         <main className="relative z-10 flex-1">{children}</main>
         <Footer />
+        <MarketingModal />
+        <WhatsAppButton />
       </body>
     </html>
   );
