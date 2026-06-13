@@ -21,22 +21,31 @@ const stats = [
 ];
 
 export default function HeroSection() {
+  const [isMounted, setIsMounted] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentSubtitle, setCurrentSubtitle] = useState(0);
 
   useEffect(() => {
+    setIsMounted(true);
+    
     const imageInterval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % products.length);
     }, 6000);
-    return () => clearInterval(imageInterval);
-  }, []);
-
-  useEffect(() => {
+    
     const subtitleInterval = setInterval(() => {
       setCurrentSubtitle((prev) => (prev + 1) % subtitles.length);
     }, 3000);
-    return () => clearInterval(subtitleInterval);
+
+    return () => {
+      clearInterval(imageInterval);
+      clearInterval(subtitleInterval);
+    };
   }, []);
+
+  // Hydration hatasını engellemek için mount olana kadar null veya iskelet dönüyoruz
+  if (!isMounted) {
+    return <section className="min-h-[80vh] w-full" />;
+  }
 
   return (
     <section className="relative overflow-hidden">

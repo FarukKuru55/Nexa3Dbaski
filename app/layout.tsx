@@ -4,10 +4,11 @@ import "./globals.css";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import GridBackground from "@/app/components/GridBackground";
+import TrustBar from "@/app/components/TrustBar";
 import MarketingModal from "@/app/components/MarketingModal";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 
-const inter = Inter({
+const inter = Inter({ 
   variable: "--font-inter",
   subsets: ["latin"],
 });
@@ -53,10 +54,14 @@ export default function RootLayout({
       lang="tr"
       className={`${inter.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background">
+      <body 
+        className="min-h-full flex flex-col bg-background"
+        suppressHydrationWarning={true}
+      >
         <GridBackground />
         <Navbar />
         <main className="relative z-10 flex-1">{children}</main>
+        <TrustBar />
         <Footer />
         <MarketingModal />
         <WhatsAppButton />

@@ -1,8 +1,21 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import products from "@/data/products.json";
 
+const filters = ["Tümü", "Vazo", "Anahtarlık", "Numaratör"] as const;
+type Filter = (typeof filters)[number];
+
 export default function Urunler() {
+  const [active, setActive] = useState<Filter>("Tümü");
+
+  const filtered = active === "Tümü"
+    ? products
+    : products.filter((p) => p.filterTag === active);
+
   return (
     <section className="px-8 pt-32 pb-20">
       <div className="pointer-events-none absolute right-0 top-0 h-[300px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
@@ -18,40 +31,76 @@ export default function Urunler() {
             Otonom üretim hattımızdan çıkan, milimetrik hassasiyete sahip tasarımlar.
           </p>
         </div>
-        <div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
-            <Link
-              key={product.id}
-              href={`/urunler/${product.slug}`}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.15)]"
+
+        <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-center gap-3">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              onClick={() => setActive(filter)}
+              className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-200 ${
+                active === filter
+                  ? "bg-accent text-white shadow-[0_0_12px_-3px_rgba(59,130,246,0.4)]"
+                  : "bg-secondary text-muted hover:text-foreground hover:bg-secondary/80"
+              }`}
             >
-              <div className="relative aspect-square w-full overflow-hidden">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                {product.category && (
-                  <span className="mb-2 w-fit rounded-full bg-accent/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-accent">
-                    {product.category}
-                  </span>
-                )}
-                <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2">
-                  {product.name}
-                </h3>
-                <p className="mt-auto pt-3 text-lg font-bold text-accent">{product.price}</p>
-                <span className="mt-3 block w-full rounded-lg bg-accent/10 py-2.5 text-center text-sm font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white">
-                  İncele
-                </span>
-              </div>
-            </Link>
+              {filter}
+            </button>
           ))}
         </div>
+
+        <motion.div
+          layout
+          className="mx-auto mt-10 grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered.map((product) => (
+              <motion.div
+                key={product.id}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+              >
+                <Link
+                  href={`/urunler/${product.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.15)]"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    {product.category && (
+                      <span className="mb-2 w-fit rounded-full bg-accent/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-accent">
+                        {product.category}
+                      </span>
+                    )}
+                    <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2">
+                      {product.name}
+                    </h3>
+                    <p className="mt-auto pt-3 text-lg font-bold text-accent">{product.price}</p>
+                    <span className="mt-3 block w-full rounded-lg bg-accent/10 py-2.5 text-center text-sm font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white">
+                      İncele
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {filtered.length === 0 && (
+          <p className="mt-16 text-center text-muted">
+            Bu kategoride henüz ürün bulunmuyor.
+          </p>
+        )}
       </div>
     </section>
   );
