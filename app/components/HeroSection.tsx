@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import products from "@/data/products.json";
 
@@ -14,24 +14,65 @@ const fadeUp = {
 
 const subtitles = ["3D Baskı", "Özel Tasarım", "Otonom Üretim"];
 
-const stats = [
-  { value: "500+", label: "Tamamlanan Proje" },
-  { value: "0.1mm", label: "Katman Hassasiyeti" },
-  { value: "48sa", label: "Ortalama Teslimat" },
+const statsConfig = [
+  { target: 500, suffix: "+", label: "Tamamlanan Proje" },
+  { target: 0.1, suffix: "mm", label: "Katman Hassasiyeti", decimals: 1 },
+  { target: 48, suffix: "sa", label: "Ortalama Teslimat" },
 ];
+
+function useCountUp(target: number, decimals: number, duration: number, inView: boolean) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    let start = 0;
+    const startTime = performance.now();
+    const step = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      start = eased * target;
+      setCount(parseFloat(start.toFixed(decimals)));
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+    requestAnimationFrame(step);
+  }, [target, decimals, duration, inView]);
+
+  return count;
+}
+
+function AnimatedStat({ target, suffix, decimals, label, inView }: { target: number; suffix: string; decimals: number; label: string; inView: boolean }) {
+  const duration = 1800;
+  const count = useCountUp(target, decimals, duration, inView);
+
+  const displayValue = decimals > 0 ? count.toFixed(decimals) : Math.round(count).toString();
+
+  return (
+    <div className="text-center md:text-left">
+      <p className="font-heading text-xl text-accent font-mono md:text-3xl">
+        {inView ? displayValue : "0"}{suffix}
+      </p>
+      <p className="mt-0.5 text-[11px] text-muted md:mt-1 md:text-xs">{label}</p>
+    </div>
+  );
+}
 
 export default function HeroSection() {
   const [isMounted, setIsMounted] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentSubtitle, setCurrentSubtitle] = useState(0);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const statsInView = useInView(statsRef, { once: true, amount: 0.5 });
 
   useEffect(() => {
     setIsMounted(true);
-    
+
     const imageInterval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % products.length);
     }, 6000);
-    
+
     const subtitleInterval = setInterval(() => {
       setCurrentSubtitle((prev) => (prev + 1) % subtitles.length);
     }, 3000);
@@ -166,17 +207,22 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.div
+              ref={statsRef}
               variants={fadeUp}
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.4 }}
               className="mt-6 grid w-full grid-cols-3 gap-3 border-t border-border pt-4 md:mt-10 md:gap-6 md:pt-6"
             >
-              {stats.map((stat) => (
-                <div key={stat.value} className="text-center md:text-left">
-                  <p className="font-heading text-xl text-accent font-mono md:text-3xl">{stat.value}</p>
-                  <p className="mt-0.5 text-[11px] text-muted md:mt-1 md:text-xs">{stat.label}</p>
-                </div>
+              {statsConfig.map((stat) => (
+                <AnimatedStat
+                  key={stat.label}
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  decimals={stat.decimals ?? 0}
+                  label={stat.label}
+                  inView={statsInView}
+                />
               ))}
             </motion.div>
           </div>
