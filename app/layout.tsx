@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Anton, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
@@ -70,6 +71,7 @@ export default function RootLayout({
         <Footer />
         <MarketingModal />
         <WhatsAppButton />
+        <Analytics />
       </body>
     </html>
   );
