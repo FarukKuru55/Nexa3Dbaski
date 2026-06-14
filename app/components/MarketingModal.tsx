@@ -34,67 +34,67 @@ export default function MarketingModal() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setIsOpen(false)}
+        >
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-            onClick={() => setIsOpen(false)}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-card border border-border shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+            <button
+              onClick={handleClose}
+              className="absolute right-3 top-3 z-10 rounded-full bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
+              aria-label="Kapat"
             >
-              <button
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="relative h-48 w-full overflow-hidden sm:h-56">
+              <Image
+                src="/images/anahtarlik.png"
+                alt="Kişiye Özel 3D Kabartmalı Plaka Anahtarlık"
+                fill
+                className="object-cover"
+                sizes="(max-width: 512px) 100vw, 512px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+            </div>
+
+            <div className="flex flex-col gap-4 p-6">
+              <div>
+                <span className="mb-2 inline-block rounded-full bg-accent/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-accent">
+                  Sınırlı Teklif
+                </span>
+                <h2 className="mt-2 font-heading text-2xl text-foreground">
+                  Kişiye Özel 3D Kabartmalı Plaka Anahtarlık
+                </h2>
+              </div>
+              <p className="text-sm text-muted">
+                Kendi plaka metninizle kabartmalı olarak üretilen bu anahtarlık, 3D baskı hassasiyetini cebinize taşıyor.
+              </p>
+              <p className="font-heading font-mono text-3xl text-accent">
+                150 TL
+              </p>
+              <Link
+                href="/urunler/plaka-anahtarlik"
                 onClick={handleClose}
-                className="absolute top-3 right-3 z-10 rounded-full bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
-                aria-label="Kapat"
+                className="flex items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-dim hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.4)]"
               >
-                <X className="h-4 w-4" />
-              </button>
-
-              <div className="relative w-full h-48 sm:h-56 overflow-hidden">
-                <Image
-                  src="/images/anahtarlik.png"
-                  alt="Kişiye Özel 3D Kabartmalı Plaka Anahtarlık"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 512px) 100vw, 512px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-              </div>
-
-              <div className="flex flex-col gap-4 p-6">
-                <div>
-                  <span className="mb-2 inline-block rounded-full bg-accent/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-accent">
-                    Sınırlı Teklif
-                  </span>
-                  <h2 className="mt-2 font-heading text-2xl text-foreground">
-                    Kişiye Özel 3D Kabartmalı Plaka Anahtarlık
-                  </h2>
-                </div>
-                <p className="text-sm text-muted">
-                  Kendi plaka metninizle kabartmalı olarak üretilen bu anahtarlık, 3D baskı hassasiyetini cebinize taşıyor.
-                </p>
-                <p className="font-heading text-3xl text-accent font-mono">150 TL</p>
-                <Link
-                  href="/urunler/plaka-anahtarlik"
-                  onClick={handleClose}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-dim hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.4)]"
-                >
-                  Şimdi İncele
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </motion.div>
+                Şimdi İncele
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </motion.div>
-        </>
+        </motion.div>
       )}
     </AnimatePresence>
   );
