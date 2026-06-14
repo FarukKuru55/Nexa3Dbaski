@@ -74,19 +74,19 @@ export default function Iletisim() {
   }
 
   return (
-    <section className="relative min-h-screen px-8 pt-32 pb-20">
+    <section className="relative min-h-screen px-4 pt-24 pb-12 md:px-8 md:pt-32 md:pb-20">
       <div className="pointer-events-none absolute -top-20 left-0 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[100px]" />
 
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-16 md:grid-cols-2">
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 md:gap-16 md:grid-cols-2">
         <div className="flex flex-col justify-center">
           <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent">
             İletişim
           </span>
-          <h1 className="mb-4 font-heading text-5xl text-foreground md:text-6xl">
+          <h1 className="mb-4 font-heading text-3xl text-foreground md:text-5xl">
             BİZE ULAŞIN
           </h1>
-          <p className="max-w-md text-lg text-muted">
+          <p className="max-w-md text-base text-muted md:text-lg">
             Özel tasarım talepleriniz, prototipleme ve seri üretim ihtiyaçlarınız için bizimle iletişime geçin.
           </p>
           <div className="mt-10 flex flex-col gap-5">
@@ -131,7 +131,7 @@ export default function Iletisim() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-xl shadow-black/20">
+        <div className="rounded-2xl border border-border bg-card p-5 shadow-xl shadow-black/20 md:p-8">
           {status === "success" ? (
             <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
               <div className="flex h-20 w-20 items-center justify-center rounded-full border border-green-500/30 bg-green-500/10">

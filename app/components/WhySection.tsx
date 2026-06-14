@@ -40,13 +40,13 @@ export default function WhySection() {
         hidden: { opacity: 0, y: 40 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
       }}
-      className="relative py-24"
+      className="relative py-12 md:py-24"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[700px] rounded-full bg-accent/3 blur-[150px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -85,7 +85,7 @@ export default function WhySection() {
               viewport={{ once: true }}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group relative flex flex-col items-center rounded-2xl border border-border bg-card p-8 text-center transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.2)]"
+              className="group relative flex flex-col items-center rounded-2xl border border-border bg-card p-5 text-center transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.2)] md:p-8"
             >
               <div className="relative mb-5">
                 <div className="absolute inset-0 rounded-full bg-accent/20 blur-xl transition-all duration-300 group-hover:bg-accent/30" />

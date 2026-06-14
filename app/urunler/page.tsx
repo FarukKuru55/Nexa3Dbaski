@@ -17,7 +17,7 @@ export default function Urunler() {
     : products.filter((p) => p.filterTag === active);
 
   return (
-    <section className="px-8 pt-32 pb-20">
+    <section className="px-4 pt-24 pb-12 md:px-8 md:pt-32 md:pb-20">
       <div className="pointer-events-none absolute right-0 top-0 h-[300px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
       <div className="relative z-10">
         <div className="mx-auto max-w-7xl text-center">
@@ -50,7 +50,7 @@ export default function Urunler() {
 
         <motion.div
           layout
-          className="mx-auto mt-10 grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
+          className="mx-auto mt-10 grid max-w-7xl grid-cols-2 gap-3 md:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((product) => (
@@ -72,21 +72,21 @@ export default function Urunler() {
                       alt={product.name}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col p-3 sm:p-4 md:p-5">
                     {product.category && (
-                      <span className="mb-2 w-fit rounded-full bg-accent/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-accent">
+                      <span className="mb-1 w-fit rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-accent sm:mb-2 sm:px-3 sm:py-1 sm:text-[11px]">
                         {product.category}
                       </span>
                     )}
-                    <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2">
+                    <h3 className="text-sm font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2 sm:text-base">
                       {product.name}
                     </h3>
-                    <p className="mt-auto pt-3 text-lg font-bold text-accent">{product.price}</p>
-                    <span className="mt-3 block w-full rounded-lg bg-accent/10 py-2.5 text-center text-sm font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white">
+                    <p className="mt-auto pt-2 text-base font-bold text-accent font-mono sm:text-lg">{product.price}</p>
+                    <span className="mt-2 block w-full rounded-lg bg-accent/10 py-2 text-center text-xs font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white sm:py-2.5 sm:text-sm">
                       İncele
                     </span>
                   </div>

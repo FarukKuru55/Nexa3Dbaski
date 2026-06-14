@@ -44,7 +44,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
   const otherProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="relative mx-auto max-w-7xl px-8 py-16">
+    <div className="relative mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-16">
       <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
 
       <nav className="relative z-10 mb-8 flex items-center gap-2 text-sm text-muted">
@@ -85,14 +85,14 @@ export default async function ProductDetail({ params }: ProductPageProps) {
               {product.category}
             </span>
           )}
-          <h1 className="font-heading text-4xl text-foreground md:text-5xl">
+          <h1 className="font-heading text-3xl text-foreground md:text-4xl md:text-5xl">
             {product.name}
           </h1>
           <p className="text-lg leading-relaxed text-muted">{product.description}</p>
 
-          <div className="rounded-xl border border-border bg-card p-5">
+<div className="rounded-xl border border-border bg-card p-5">
             <p className="text-sm text-muted">Fiyat</p>
-            <p className="mt-1 text-3xl font-bold text-accent">{product.price}</p>
+            <p className="mt-1 text-3xl font-bold text-accent font-mono">{product.price}</p>
           </div>
 
           <a

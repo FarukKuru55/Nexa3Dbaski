@@ -33,14 +33,14 @@ export default function Navbar() {
         scrolled
           ? "border-white/10 bg-primary/80 shadow-[0_4px_30px_rgba(59,130,246,0.08)] backdrop-blur-xl"
           : "border-white/10 bg-primary/80 backdrop-blur-md"
-      } px-8 py-4`}
+      } px-4 py-3 md:px-8 md:py-4`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <span className="font-heading text-2xl uppercase tracking-widest text-foreground">
+          <span className="font-heading text-xl uppercase tracking-widest text-foreground md:text-2xl">
             NEXA
           </span>
-          <span className="font-heading text-2xl uppercase tracking-widest text-accent">
+          <span className="font-heading text-xl uppercase tracking-widest text-accent md:text-2xl">
             3D
           </span>
         </Link>
@@ -94,7 +94,7 @@ export default function Navbar() {
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden md:hidden"
           >
-            <div className="mt-4 flex flex-col gap-4 pb-4">
+            <div className="mt-4 flex flex-col gap-4 px-4 pb-4">
               {navLinks.map((link, i) => {
                 const Icon = link.icon;
                 return (

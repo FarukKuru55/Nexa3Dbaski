@@ -4,7 +4,7 @@ import { InstagramIcon, MailIcon } from "./SocialIcons";
 export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-border bg-primary">
-      <div className="mx-auto max-w-7xl px-8 py-16">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-2 mb-4">
