@@ -40,26 +40,26 @@ export default function MarketingModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
-            onClick={handleClose}
-          />
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            onClick={() => setIsOpen(false)}
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+              className="relative w-full max-w-md overflow-hidden rounded-2xl bg-card border border-border shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={handleClose}
-                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-secondary/80 text-muted backdrop-blur-sm transition-colors hover:text-foreground"
+                className="absolute top-3 right-3 z-10 rounded-full bg-black/50 p-2 text-white hover:bg-black/80 transition"
                 aria-label="Kapat"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <div className="relative w-full h-48 overflow-hidden">
                 <Image
                   src="/images/anahtarlik.png"
                   alt="Kişiye Özel 3D Kabartmalı Plaka Anahtarlık"
@@ -98,9 +98,9 @@ export default function MarketingModal() {
                     Kapat
                   </button>
                 </div>
-              </div>
+</div>
             </motion.div>
-          </div>
+          </motion.div>
         </>
       )}
     </AnimatePresence>
