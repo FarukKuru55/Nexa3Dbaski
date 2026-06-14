@@ -65,7 +65,6 @@ export default function HeroSection() {
   const [currentSubtitle, setCurrentSubtitle] = useState(0);
   const statsRef = useRef<HTMLDivElement>(null);
   
-  // margin değerini artırarak sayfanın neresinde olursa olsun tetiklenmesini garanti altına alıyoruz
   const statsInView = useInView(statsRef, { once: true, margin: "100px 0px" });
 
   useEffect(() => {
@@ -101,12 +100,10 @@ export default function HeroSection() {
           hidden: { opacity: 0, y: 40 },
           visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
         }}
-        // Yükseklik kilidi tamamen kaldırıldı (min-h-[60vh] vb. yok)
         className="relative z-10 mx-auto max-w-6xl px-4 py-16 md:px-8"
       >
         <div className="flex flex-col items-center text-center md:grid md:grid-cols-2 md:items-center md:gap-16 md:text-left">
           
-          {/* SAĞ TARAF: GÖRSEL KISMI */}
           <motion.div
             animate={{ y: [0, -16, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -120,22 +117,20 @@ export default function HeroSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.6 }}
-                // KRİTİK: aspect-square eklendi, max-h silindi. Artık görsel tam kare ve ezilmez.
                 className="relative overflow-hidden rounded-2xl border border-border shadow-2xl shadow-accent/10 w-full aspect-square"
               >
                 <Image
                   src={products[currentImageIndex].image}
                   alt={products[currentImageIndex].name}
-                  // width ve height yerine sadece fill kullanıyoruz
                   fill
                   className="object-cover"
                   priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </motion.div>
             </AnimatePresence>
           </motion.div>
 
-          {/* SOL TARAF: METİN VE BUTONLAR */}
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <motion.div
               variants={fadeUp}

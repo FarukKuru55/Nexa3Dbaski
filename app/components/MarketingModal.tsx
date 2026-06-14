@@ -14,14 +14,9 @@ export default function MarketingModal() {
   useEffect(() => {
     try {
       const dismissed = localStorage.getItem(STORAGE_KEY);
-      if (dismissed) return;
-    } catch {}
-
-    const timer = setTimeout(() => {
+      // if (dismissed) return;
       setIsOpen(true);
-    }, 5000);
-
-    return () => clearTimeout(timer);
+    } catch {}
   }, []);
 
   function handleClose() {
@@ -47,7 +42,9 @@ export default function MarketingModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+            /* ÇELİK ZIRH: style={} parametresi Tailwind'i ezer geçer, esnemeyi %100 durdurur */
+            style={{ width: "100%", maxWidth: "420px" }}
+            className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -58,13 +55,14 @@ export default function MarketingModal() {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative h-48 w-full overflow-hidden sm:h-56">
+            <div className="relative h-48 w-full overflow-hidden flex-shrink-0 sm:h-56">
               <Image
                 src="/images/anahtarlik.png"
                 alt="Kişiye Özel 3D Kabartmalı Plaka Anahtarlık"
                 fill
                 className="object-cover"
-                sizes="(max-width: 512px) 100vw, 512px"
+                sizes="(max-width: 420px) 90vw, 420px"
+                style={{ objectFit: "cover" }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
             </div>
