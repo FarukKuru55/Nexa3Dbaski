@@ -64,7 +64,9 @@ export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentSubtitle, setCurrentSubtitle] = useState(0);
   const statsRef = useRef<HTMLDivElement>(null);
-  const statsInView = useInView(statsRef, { once: true, margin: "-50px" });
+  
+  // margin değerini artırarak sayfanın neresinde olursa olsun tetiklenmesini garanti altına alıyoruz
+  const statsInView = useInView(statsRef, { once: true, margin: "100px 0px" });
 
   useEffect(() => {
     setIsMounted(true);
@@ -84,7 +86,7 @@ export default function HeroSection() {
   }, []);
 
   if (!isMounted) {
-    return <section className="min-h-[50vh] w-full md:min-h-[60vh]" />;
+    return <section className="w-full py-16" />;
   }
 
   return (
@@ -99,13 +101,16 @@ export default function HeroSection() {
           hidden: { opacity: 0, y: 40 },
           visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
         }}
-        className="relative z-10 mx-auto max-w-5xl px-4 py-10 md:min-h-[60vh] md:px-8 md:py-16"
+        // Yükseklik kilidi tamamen kaldırıldı (min-h-[60vh] vb. yok)
+        className="relative z-10 mx-auto max-w-6xl px-4 py-16 md:px-8"
       >
         <div className="flex flex-col items-center text-center md:grid md:grid-cols-2 md:items-center md:gap-16 md:text-left">
+          
+          {/* SAĞ TARAF: GÖRSEL KISMI */}
           <motion.div
             animate={{ y: [0, -16, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative mb-8 flex w-[80%] max-w-[500px] items-center justify-center md:order-2 md:mb-0 md:w-full"
+            className="relative mb-8 flex w-full max-w-[450px] items-center justify-center md:order-2 md:mb-0 md:w-full md:max-w-full"
           >
             <div className="pointer-events-none absolute inset-0 rounded-full bg-accent/5 blur-3xl" />
             <AnimatePresence mode="wait">
@@ -115,20 +120,22 @@ export default function HeroSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.6 }}
-                className="relative overflow-hidden rounded-2xl border border-border shadow-2xl shadow-accent/10 max-h-[500px]"
+                // KRİTİK: aspect-square eklendi, max-h silindi. Artık görsel tam kare ve ezilmez.
+                className="relative overflow-hidden rounded-2xl border border-border shadow-2xl shadow-accent/10 w-full aspect-square"
               >
                 <Image
                   src={products[currentImageIndex].image}
-                  width={800}
-                  height={800}
                   alt={products[currentImageIndex].name}
-                  className="mx-auto h-auto w-full max-w-xs md:max-w-lg"
+                  // width ve height yerine sadece fill kullanıyoruz
+                  fill
+                  className="object-cover"
                   priority
                 />
               </motion.div>
             </AnimatePresence>
           </motion.div>
 
+          {/* SOL TARAF: METİN VE BUTONLAR */}
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <motion.div
               variants={fadeUp}
@@ -146,7 +153,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl font-bold leading-tight font-heading md:text-5xl"
+              className="text-3xl font-bold leading-tight font-heading md:text-6xl"
             >
               <span className="text-foreground">Fikirden Gerçeğe,</span>
               <br />
