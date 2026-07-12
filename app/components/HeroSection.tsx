@@ -49,10 +49,12 @@ function AnimatedStat({ target, suffix, decimals, label, inView }: { target: num
 
   const displayValue = decimals > 0 ? count.toFixed(decimals) : Math.round(count).toString();
 
+  const finalValue = decimals > 0 ? target.toFixed(decimals) : Math.round(target).toString();
+
   return (
     <div className="text-center md:text-left">
       <p className="font-heading text-xl text-accent font-mono md:text-3xl">
-        {inView ? displayValue : "0"}{suffix}
+        {inView ? displayValue : finalValue}{suffix}
       </p>
       <p className="mt-0.5 text-[11px] text-muted md:mt-1 md:text-xs">{label}</p>
     </div>
@@ -60,7 +62,6 @@ function AnimatedStat({ target, suffix, decimals, label, inView }: { target: num
 }
 
 export default function HeroSection() {
-  const [isMounted, setIsMounted] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentSubtitle, setCurrentSubtitle] = useState(0);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -68,8 +69,6 @@ export default function HeroSection() {
   const statsInView = useInView(statsRef, { once: true, margin: "100px 0px" });
 
   useEffect(() => {
-    setIsMounted(true);
-
     const imageInterval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % products.length);
     }, 6000);
@@ -84,10 +83,6 @@ export default function HeroSection() {
     };
   }, []);
 
-  if (!isMounted) {
-    return <section className="w-full py-16" />;
-  }
-
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[800px] rounded-full bg-accent/5 blur-[120px] animate-glow-pulse" />
@@ -100,7 +95,7 @@ export default function HeroSection() {
           hidden: { opacity: 0, y: 40 },
           visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
         }}
-        className="relative z-10 mx-auto max-w-6xl px-4 py-16 md:px-8"
+        className="relative z-10 mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 lg:py-32"
       >
         <div className="flex flex-col items-center text-center md:grid md:grid-cols-2 md:items-center md:gap-16 md:text-left">
           
@@ -137,7 +132,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5 }}
-              className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5"
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 lg:mb-6"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-accent animate-glow-pulse" />
               <span className="text-xs font-medium text-accent">Endüstriyel 3D Baskı Çözümleri</span>
@@ -162,7 +157,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-4 md:mt-6"
+              className="mt-5 md:mt-7 lg:mt-8"
             >
               <AnimatePresence mode="wait">
                 <motion.p
@@ -187,7 +182,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-3 md:mt-8 md:justify-start md:gap-4"
+              className="mt-8 flex flex-wrap items-center justify-center gap-4 md:mt-10 md:justify-start md:gap-5"
             >
               <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
                 <Link
@@ -214,7 +209,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-6 grid w-full grid-cols-3 gap-3 border-t border-border pt-4 md:mt-6 md:gap-6 md:pt-6"
+              className="mt-10 grid w-full grid-cols-3 gap-4 border-t border-border pt-6 md:mt-12 md:gap-8 md:pt-8"
             >
               {statsConfig.map((stat) => (
                 <AnimatedStat

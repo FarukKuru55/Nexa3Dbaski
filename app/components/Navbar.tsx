@@ -29,11 +29,11 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-500 ${
-        scrolled
-          ? "border-white/10 bg-primary/80 shadow-[0_4px_30px_rgba(59,130,246,0.08)] backdrop-blur-xl"
-          : "border-white/10 bg-primary/80 backdrop-blur-md"
-      } px-4 py-3 md:px-8 md:py-4`}
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-500 ${
+          scrolled
+            ? "border-white/10 bg-primary/80 shadow-[0_4px_30px_rgba(59,130,246,0.08)] backdrop-blur-xl backdrop-saturate-180"
+            : "border-transparent bg-primary/80 backdrop-blur-xl backdrop-saturate-180"
+        } px-4 py-3 md:px-8 md:py-4`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="relative flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                className="relative flex items-center gap-1.5 text-sm font-medium text-muted transition-all duration-300 hover:text-foreground hover:scale-[1.02]"
               >
                 <Icon className="h-4 w-4" />
                 {link.label}
@@ -62,7 +62,7 @@ export default function Navbar() {
           <Link
             href="/iletisim"
             onMouseMove={handleBtnMouseMove}
-            className="group relative overflow-hidden rounded-lg border border-accent/50 px-5 py-2.5 text-sm font-medium text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+            className="group relative overflow-hidden rounded-full border border-accent/50 px-5 py-2.5 text-sm font-medium text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white hover:shadow-[0_0_25px_rgba(59,130,246,0.4)] hover:scale-[1.02] active:scale-[0.98]"
           >
             <span
               className="pointer-events-none absolute -inset-4 rounded-full bg-blue-400/20 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100"
