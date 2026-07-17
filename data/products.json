@@ -42,5 +42,21 @@
     "filterTag": "Anahtarlık",
     "description": "Kişiye özel plaka metniyle kabartmalı olarak üretilen bu anahtarlık, 3D baskı teknolojisinin hassasiyetini cebinize taşıyor. Dayanıklı filament yapısı ile uzun ömürlü kullanım sağlar ve kişiye özel hediye arayanlar için ideal bir seçimdir.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/47804827"
+  },
+  {
+    "id": 5,
+    "slug": "rudimentpro-baget-egzersiz-aparati",
+    "name": "RudimentPro - Profesyonel Baget Parmak Egzersiz Aparatı",
+    "price": "349 TL",
+    "priceOptions": [
+      { "label": "Tekli", "price": "349 TL", "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560" },
+      { "label": "Çiftli", "price": "549 TL", "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560" }
+    ],
+    "image": "/images/RudimentPro.png",
+    "images": ["/images/RudimentPro.png", "/images/RudimentPro_TEKLİ.png"],
+    "category": "Aksesuar",
+    "filterTag": "Aparat",
+    "description": "Bagetinizdeki Gizli Gücü Serbest Bırakın: RudimentPro Başlıyor!\n\nHer davulcunun duvarı aynıdır: Saatlerce tekli vuruş (singles) çalışırsınız, ped başında dirsek çürütürsünüz ama bir noktada parmaklarınız hızınıza yetişemez. Çünkü gerçek hız bilekten değil, parmak kaslarının mikroskobik kontrolünden gelir. Davul setinin başında olmadığınız, yanınızda çalışma pedi taşımadığınız o ölü zamanlarda tekniğiniz geriler.\n\nİşte RudimentPro bu kopukluğu ortadan kaldırmak için doğdu. Bagetinize saniyeler içinde monte edilen bu özel aparat, doğrudan parmaklarınızdaki o \"hızlı kas\" (fast-twitch) mekanizmasını izole ederek çalıştırır. Ped veya davul seti arama derdini bitirir; oturduğunuz koltuğu, uçak koltuğunu veya sahne arkasını profesyonel bir hız kampına dönüştürür.\n\nNeden RudimentPro?\n\nAkademik Seviye Kas İzolasyonu: Sadece parmak mekaniğinizi hedefler. Geleneksel ped çalışmalarının aksine, zayıf elinizin (genelde sol el) kontrolünü ana elinizle eşitlemenin en hızlı yoludur.\n\nEndüstriyel ASA Polimer Gövde: Sıradan ve kırılgan plastiklerin aksine, sürekli esneme stresine ve sert vuruş temposuna dayanması için endüstriyel ASA malzemeden üretilmiştir. Ömürlüktür, deforme olmaz.\n\nKişiselleştirilebilir Direnç Kademeleri: Paketle birlikte gelen yüksek esneklikli bantları aparat üzerindeki yuvalara kaydırarak Hafif, Orta ve Sert (Mild/Medium/Hot) direnç seviyelerini kendi çalışma temponuza göre ayarlayabilirsiniz.\n\nEvrensel Baget Uyumu: İster ince bir 7A, ister kalın bir 2B veya bando bageti kullanın; özel geometrisi sayesinde her bagete kusursuzca kilitlenir.",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560"
   }
 ]

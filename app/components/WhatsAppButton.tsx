@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -16,12 +16,20 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export default function WhatsAppButton() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMounted(true), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <motion.div
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 2, duration: 0.4, ease: "easeOut" }}
-      className="fixed bottom-6 right-6 z-40"
+    <div
+      className="fixed bottom-6 right-6 z-40 transition-all duration-400 ease-out"
+      style={{
+        opacity: mounted ? 1 : 0,
+        transform: mounted ? "scale(1)" : "scale(0)",
+      }}
     >
       <Link
         href="https://wa.me/905466698179?text=Merhaba,%20%C3%B6zel%20bir%203D%20tasar%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
@@ -33,6 +41,6 @@ export default function WhatsAppButton() {
         <WhatsAppIcon className="h-7 w-7 text-white" />
       </Link>
       <span className="pointer-events-none absolute -top-1 -left-1 h-4 w-4 animate-ping rounded-full bg-green-400 opacity-75" />
-    </motion.div>
+    </div>
   );
 }

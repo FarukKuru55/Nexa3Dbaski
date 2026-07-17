@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import products from "@/data/products.json";
 
-const filters = ["Tümü", "Vazo", "Anahtarlık", "Numaratör"] as const;
+const filters = ["Tümü", "Vazo", "Anahtarlık", "Numaratör", "Aparat"] as const;
 type Filter = (typeof filters)[number];
 
 export default function Urunler() {

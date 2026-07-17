@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import products from "@/data/products.json";
+import ProductPriceSelector from "@/app/components/ProductPriceSelector";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -44,7 +45,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
   const otherProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="relative mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-16">
+    <div className="relative mx-auto max-w-7xl px-4 pt-28 pb-8 md:px-8 md:pt-36 md:pb-16">
       <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
 
       <nav className="relative z-10 mb-8 flex items-center gap-2 text-sm text-muted">
@@ -60,15 +61,19 @@ export default async function ProductDetail({ params }: ProductPageProps) {
       </nav>
 
       <div className="relative z-10 grid grid-cols-1 items-start gap-12 md:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/20">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            priority
-          />
+        <div className={`grid gap-3 ${(product.images && product.images.length > 1) ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {(product.images && product.images.length > 0 ? product.images : [product.image]).map((img: string, idx: number) => (
+            <div key={idx} className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/20">
+              <Image
+                src={img}
+                alt={`${product.name} - ${idx + 1}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 50vw, 25vw"
+                priority={idx === 0}
+              />
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-col gap-5">
@@ -90,19 +95,11 @@ export default async function ProductDetail({ params }: ProductPageProps) {
           </h1>
           <p className="text-lg leading-relaxed text-muted">{product.description}</p>
 
-<div className="rounded-xl border border-border bg-card p-5">
-            <p className="text-sm text-muted">Fiyat</p>
-            <p className="mt-1 text-3xl font-bold text-accent font-mono">{product.price}</p>
-          </div>
-
-          <a
-            href={product.shopierLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-8 py-4 text-lg font-semibold text-white transition-all hover:bg-accent-dim hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.4)]"
-          >
-            Shopier&apos;den Satın Al
-          </a>
+          <ProductPriceSelector
+            price={product.price}
+            shopierLink={product.shopierLink}
+            priceOptions={(product as Record<string, unknown>).priceOptions as { label: string; price: string; shopierLink: string }[] | undefined}
+          />
         </div>
       </div>
 

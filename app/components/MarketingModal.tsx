@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X, ArrowRight } from "lucide-react";
@@ -9,12 +9,17 @@ import { motion, AnimatePresence } from "framer-motion";
 const STORAGE_KEY = "nexa3d_modal_dismissed";
 
 export default function MarketingModal() {
-  const [isOpen, setIsOpen] = useState(() => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
     try {
-      if (localStorage.getItem(STORAGE_KEY)) return false;
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        setIsOpen(true);
+      }
     } catch {}
-    return true;
-  });
+    setReady(true);
+  }, []);
 
   function handleClose() {
     setIsOpen(false);
@@ -22,6 +27,8 @@ export default function MarketingModal() {
       localStorage.setItem(STORAGE_KEY, "true");
     } catch {}
   }
+
+  if (!ready) return null;
 
   return (
     <AnimatePresence>

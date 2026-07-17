@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 import products from "@/data/products.json";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -48,15 +48,14 @@ function AnimatedStat({ target, suffix, decimals, label, inView }: { target: num
   const count = useCountUp(target, decimals, duration, inView);
 
   const displayValue = decimals > 0 ? count.toFixed(decimals) : Math.round(count).toString();
-
   const finalValue = decimals > 0 ? target.toFixed(decimals) : Math.round(target).toString();
 
   return (
     <div className="text-center md:text-left">
-      <p className="font-heading text-xl text-accent font-mono md:text-3xl">
+      <p className="font-heading text-2xl text-foreground font-mono md:text-4xl">
         {inView ? displayValue : finalValue}{suffix}
       </p>
-      <p className="mt-0.5 text-[11px] text-muted md:mt-1 md:text-xs">{label}</p>
+      <p className="mt-1 text-xs text-muted md:text-sm">{label}</p>
     </div>
   );
 }
@@ -65,7 +64,7 @@ export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentSubtitle, setCurrentSubtitle] = useState(0);
   const statsRef = useRef<HTMLDivElement>(null);
-  
+
   const statsInView = useInView(statsRef, { once: true, margin: "100px 0px" });
 
   useEffect(() => {
@@ -75,7 +74,7 @@ export default function HeroSection() {
 
     const subtitleInterval = setInterval(() => {
       setCurrentSubtitle((prev) => (prev + 1) % subtitles.length);
-    }, 3000);
+    }, 4000);
 
     return () => {
       clearInterval(imageInterval);
@@ -85,34 +84,30 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[800px] rounded-full bg-accent/5 blur-[120px] animate-glow-pulse" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[400px] rounded-full bg-blue-500/5 blur-[100px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(255,255,255,0.04),transparent)]" />
 
       <motion.div
         initial="hidden"
         animate="visible"
         variants={{
-          hidden: { opacity: 0, y: 40 },
-          visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+          hidden: { opacity: 0, y: 20 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
         }}
-        className="relative z-10 mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 lg:py-32"
+        className="relative z-10 mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32 lg:py-40"
       >
-        <div className="flex flex-col items-center text-center md:grid md:grid-cols-2 md:items-center md:gap-16 md:text-left">
-          
+        <div className="flex flex-col items-center text-center md:grid md:grid-cols-2 md:items-center md:gap-20 md:text-left">
+
           <motion.div
-            animate={{ y: [0, -16, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative mb-8 flex w-full max-w-[450px] items-center justify-center md:order-2 md:mb-0 md:w-full md:max-w-full"
+            className="relative mb-10 flex w-full max-w-[420px] items-center justify-center md:order-2 md:mb-0 md:w-full md:max-w-full"
           >
-            <div className="pointer-events-none absolute inset-0 rounded-full bg-accent/5 blur-3xl" />
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentImageIndex}
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.6 }}
-                className="relative overflow-hidden rounded-2xl border border-border shadow-2xl shadow-accent/10 w-full aspect-square"
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="relative w-full overflow-hidden rounded-3xl border border-white/[0.08] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] aspect-[4/5]"
               >
                 <Image
                   src={products[currentImageIndex].image}
@@ -132,10 +127,10 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5 }}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 lg:mb-6"
+              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 lg:mb-6"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-glow-pulse" />
-              <span className="text-xs font-medium text-accent">Endüstriyel 3D Baskı Çözümleri</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="text-xs font-medium text-muted">Endüstriyel 3D Baskı Çözümleri</span>
             </motion.div>
 
             <motion.h1
@@ -143,7 +138,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl font-bold leading-tight font-heading md:text-6xl"
+              className="text-4xl font-bold leading-[1.08] font-heading tracking-tight md:text-7xl"
             >
               <span className="text-foreground">Fikirden Gerçeğe,</span>
               <br />
@@ -157,16 +152,16 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-5 md:mt-7 lg:mt-8"
+              className="mt-6 md:mt-8"
             >
               <AnimatePresence mode="wait">
                 <motion.p
                   key={currentSubtitle}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
+                  exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.3 }}
-                  className="mx-auto max-w-sm text-base text-muted md:mx-0 md:max-w-md md:text-lg"
+                  className="mx-auto max-w-sm text-base leading-relaxed text-muted md:mx-0 md:max-w-md md:text-lg"
                 >
                   Endüstriyel kalitede{" "}
                   <span className="text-foreground font-medium">
@@ -182,25 +177,21 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-4 md:mt-10 md:justify-start md:gap-5"
+              className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-10 md:justify-start md:gap-4"
             >
-              <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Link
-                  href="/urunler"
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-base font-medium text-white transition-colors hover:bg-accent-dim md:px-6 md:py-4 md:text-lg"
-                >
-                  Tüm Ürünleri Gör
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Link
-                  href="/iletisim"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-base font-medium text-foreground transition-colors hover:border-accent/50 md:px-6 md:py-4 md:text-lg"
-                >
-                  Teklif Al
-                </Link>
-              </motion.div>
+              <Link
+                href="/urunler"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-base font-medium text-white transition-colors duration-200 hover:bg-accent-dim md:px-7 md:py-4 md:text-lg"
+              >
+                Tüm Ürünleri Gör
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link
+                href="/iletisim"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3.5 text-base font-medium text-foreground transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] md:px-7 md:py-4 md:text-lg"
+              >
+                Teklif Al
+              </Link>
             </motion.div>
 
             <motion.div
@@ -209,7 +200,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-10 grid w-full grid-cols-3 gap-4 border-t border-border pt-6 md:mt-12 md:gap-8 md:pt-8"
+              className="mt-10 grid w-full grid-cols-3 gap-4 border-t border-white/[0.08] pt-8 md:mt-14 md:gap-8 md:pt-10"
             >
               {statsConfig.map((stat) => (
                 <AnimatedStat
