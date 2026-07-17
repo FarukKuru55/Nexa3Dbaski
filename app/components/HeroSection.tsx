@@ -93,7 +93,7 @@ export default function HeroSection() {
           hidden: { opacity: 0, y: 20 },
           visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
         }}
-        className="relative z-10 mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32 lg:py-40"
+        className="relative z-10 mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24 lg:py-32"
       >
         <div className="flex flex-col items-center text-center md:grid md:grid-cols-2 md:items-center md:gap-20 md:text-left">
 
@@ -107,7 +107,7 @@ export default function HeroSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="relative w-full overflow-hidden rounded-3xl border border-white/[0.08] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] aspect-[4/5]"
+                className="relative w-full overflow-hidden rounded-3xl border border-white/[0.08] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] aspect-[4/5] max-h-[500px] md:max-h-[600px]"
               >
                 <Image
                   src={products[currentImageIndex].image}
@@ -138,7 +138,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl font-bold leading-[1.08] font-heading tracking-tight md:text-7xl"
+              className="text-4xl font-bold leading-[1.08] font-heading tracking-tight md:text-6xl lg:text-7xl"
             >
               <span className="text-foreground">Fikirden Gerçeğe,</span>
               <br />
@@ -152,7 +152,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-6 md:mt-8"
+              className="mt-4 md:mt-6"
             >
               <AnimatePresence mode="wait">
                 <motion.p
@@ -177,7 +177,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-10 md:justify-start md:gap-4"
+              className="mt-6 flex flex-wrap items-center justify-center gap-3 md:mt-8 md:justify-start md:gap-4"
             >
               <Link
                 href="/urunler"
@@ -200,7 +200,7 @@ export default function HeroSection() {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-10 grid w-full grid-cols-3 gap-4 border-t border-white/[0.08] pt-8 md:mt-14 md:gap-8 md:pt-10"
+              className="mt-8 grid w-full grid-cols-3 gap-4 border-t border-white/[0.08] pt-6 md:mt-10 md:gap-8 md:pt-8"
             >
               {statsConfig.map((stat) => (
                 <AnimatedStat
