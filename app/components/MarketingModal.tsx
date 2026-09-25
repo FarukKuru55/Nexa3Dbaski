@@ -83,9 +83,19 @@ export default function MarketingModal() {
               <p className="text-sm text-muted">
                 Kendi plaka metninizle kabartmalı olarak üretilen bu anahtarlık, 3D baskı hassasiyetini cebinize taşıyor.
               </p>
-              <p className="font-heading font-mono text-3xl text-accent">
-                150 TL
-              </p>
+              <div className="flex flex-col gap-1">
+                <span className="w-fit rounded-md bg-red-500/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-red-500">
+                  %14 İndirim
+                </span>
+                <div className="flex items-center gap-3">
+                  <p className="font-heading font-mono text-3xl text-accent">
+                    129 TL
+                  </p>
+                  <p className="text-lg font-medium text-muted-foreground line-through decoration-red-500/50 decoration-2">
+                    150 TL
+                  </p>
+                </div>
+              </div>
               <Link
                 href="/urunler/plaka-anahtarlik"
                 onClick={handleClose}
