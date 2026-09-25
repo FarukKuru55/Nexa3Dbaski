@@ -84,22 +84,40 @@ export default function FeaturedProducts() {
               <div className="absolute inset-0 bg-gradient-to-t from-card/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </div>
             <div className="flex flex-1 flex-col p-3 sm:p-4 md:p-5">
-              {product.category && (
-                  <span className="mb-1 w-fit rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-blue-400 sm:mb-2 sm:px-3 sm:py-1 sm:text-[11px]">
-                  {categoryLabels[product.category] ?? product.category}
-                </span>
-              )}
-              <h3 className="text-base font-semibold text-foreground group-hover:text-accent transition-colors line-clamp-2 sm:text-lg">
-                {product.name}
-              </h3>
-              <p className="mt-auto pt-2 text-lg font-bold text-accent font-mono sm:text-xl">{product.price}</p>
-              <Link
-                href={`/urunler/${product.slug}`}
-                className="mt-3 block w-full rounded-full bg-accent/10 py-2 text-center text-sm font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white sm:py-2.5 sm:text-base"
-              >
-                İncele
-              </Link>
-            </div>
+  {product.category && (
+    <span className="mb-1 w-fit rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-blue-400 sm:mb-2 sm:px-3 sm:py-1 sm:text-[11px]">
+      {categoryLabels[product.category] ?? product.category}
+    </span>
+  )}
+  <h3 className="text-base font-semibold text-foreground group-hover:text-accent transition-colors line-clamp-2 sm:text-lg">
+    {product.name}
+  </h3>
+  
+  {/* YENİ: İndirim Rozeti ve Yan Yana Fiyatlar */}
+  <div className="mt-auto pt-2 flex flex-col gap-1">
+    {(product as any).discountBadge && (
+      <span className="w-fit rounded-md bg-red-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wide text-red-500">
+        {(product as any).discountBadge}
+      </span>
+    )}
+    
+    <div className="flex items-center gap-2">
+      <p className="text-lg font-bold text-accent font-mono sm:text-xl">{product.price}</p>
+      {(product as any).oldPrice && (
+        <p className="text-xs font-medium text-muted-foreground line-through decoration-red-500/50 sm:text-sm">
+          {(product as any).oldPrice}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <Link
+    href={`/urunler/${product.slug}`}
+    className="mt-3 block w-full rounded-full bg-accent/10 py-2 text-center text-sm font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white sm:py-2.5 sm:text-base"
+  >
+    İncele
+  </Link>
+</div>
           </motion.div>
         ))}
       </div>
