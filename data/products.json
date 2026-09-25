@@ -36,9 +36,11 @@
     "id": 4,
     "slug": "plaka-anahtarlik",
     "name": "Kişiye Özel 3D Kabartmalı Plaka Anahtarlık",
-    "price": "150 TL",
+    "price": "129TL",
+    "oldPrice":"150TL",
+    "discountBadge":"%14 İndirim",
     "image": "/images/anahtarlik.png",
-    "category": "Aksesuar",
+    "category": "Kişiye Özel",
     "filterTag": "Anahtarlık",
     "description": "Kişiye özel plaka metniyle kabartmalı olarak üretilen bu anahtarlık, 3D baskı teknolojisinin hassasiyetini cebinize taşıyor. Dayanıklı filament yapısı ile uzun ömürlü kullanım sağlar ve kişiye özel hediye arayanlar için ideal bir seçimdir.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/47804827"
@@ -54,9 +56,84 @@
     ],
     "image": "/images/RudimentPro.png",
     "images": ["/images/RudimentPro.png", "/images/RudimentPro_TEKLİ.png"],
-    "category": "Aksesuar",
+    "category": "Aparat",
     "filterTag": "Aparat",
     "description": "Bagetinizdeki Gizli Gücü Serbest Bırakın: RudimentPro Başlıyor!\n\nHer davulcunun duvarı aynıdır: Saatlerce tekli vuruş (singles) çalışırsınız, ped başında dirsek çürütürsünüz ama bir noktada parmaklarınız hızınıza yetişemez. Çünkü gerçek hız bilekten değil, parmak kaslarının mikroskobik kontrolünden gelir. Davul setinin başında olmadığınız, yanınızda çalışma pedi taşımadığınız o ölü zamanlarda tekniğiniz geriler.\n\nİşte RudimentPro bu kopukluğu ortadan kaldırmak için doğdu. Bagetinize saniyeler içinde monte edilen bu özel aparat, doğrudan parmaklarınızdaki o \"hızlı kas\" (fast-twitch) mekanizmasını izole ederek çalıştırır. Ped veya davul seti arama derdini bitirir; oturduğunuz koltuğu, uçak koltuğunu veya sahne arkasını profesyonel bir hız kampına dönüştürür.\n\nNeden RudimentPro?\n\nAkademik Seviye Kas İzolasyonu: Sadece parmak mekaniğinizi hedefler. Geleneksel ped çalışmalarının aksine, zayıf elinizin (genelde sol el) kontrolünü ana elinizle eşitlemenin en hızlı yoludur.\n\nEndüstriyel ASA Polimer Gövde: Sıradan ve kırılgan plastiklerin aksine, sürekli esneme stresine ve sert vuruş temposuna dayanması için endüstriyel ASA malzemeden üretilmiştir. Ömürlüktür, deforme olmaz.\n\nKişiselleştirilebilir Direnç Kademeleri: Paketle birlikte gelen yüksek esneklikli bantları aparat üzerindeki yuvalara kaydırarak Hafif, Orta ve Sert (Mild/Medium/Hot) direnç seviyelerini kendi çalışma temponuza göre ayarlayabilirsiniz.\n\nEvrensel Baget Uyumu: İster ince bir 7A, ister kalın bir 2B veya bando bageti kullanın; özel geometrisi sayesinde her bagete kusursuzca kilitlenir.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560"
+  },
+
+  {
+    "id": 6,
+    "slug": "modern-dekoratif-saksi",
+    "name": "Modern Dekoratif Saksı & Sukulent Kabı - Çapraz Dokulu (9.5 cm)",
+    "price": "229 TL",
+    "image": "/images/kısa-saksımsı-vazo.png",
+    "category": "Dekorasyon",
+    "filterTag": "Vazo",
+    "description": "Evinizdeki bitkilere hak ettikleri modern görünümü verin! Özel çapraz dokusu ve geniş hacimli silindir formuyla bu dekoratif saksı, Nexa3D atölyesinde yüksek kaliteli, çevre dostu biyo-polimer kullanılarak üretilmiştir.\n\nÖzellikler:\n\nGeniş Form: 9.5 cm yüksekliğe sahip yayvan yapısı; sukulentler, kaktüsler, bonsai veya ufak salon bitkileri için idealdir.\n\nTasarım: Organik ahşap raflar ve modern İskandinav ev dekorasyonuyla kusursuz uyum sağlayan mat yüzey.\n\nDayanıklı ve Hafif: Kırılmaya karşı dayanıklı ve son derece hafiftir.\n\n(Not: Doğrudan toprak ekimi yerine, bitkinizi kendi plastik saksısıyla (cachepot olarak) içine yerleştirmeniz tavsiye edilir. Görseldeki bitki dekor amaçlıdır, fiyata dahil değildir.)",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/51139235"
+  },
+
+  {
+    "id":7,
+    "slug": "modern-vanta-vazo" ,
+    "name":"Geometrik Kafes Desenli Modern Vazo  - Siyah ",
+    "price":" 348 TL ",
+    "image": "/images/vanta-vazo-cicekli.png",
+    "category":"Dekorasyon",
+    "filterTag":"Vazo",
+    "description": "Sıradan vazoları unutun. Yaşam alanlarınıza derinlik katacak özel tasarım geometrik kafes (elmas) dokulu vazo. Nexa3D atölyesinde dayanıklı, çevre dostu biyo-polimer kullanılarak üretilmiştir.\n\nÖzellikler:\n\nTasarım: Işık oyunları yaratan üç boyutlu kafes dokusu ve modern mat siyah görünüm.\n\nKullanım: Kuru başaklar, yapay çiçekler veya dekoratif dallar için uygundur. (Not: Gerçek su ile kullanım için tasarlanmamıştır.)\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nBüyük Boy: 20 cm\n\n(Not: Fiyata sadece vazo dahildir; görseldeki çiçekler dahil değildir.)\nRenk seçenekleri için iletişime geçiniz.\nBoy oranları için siteyi ziyaret ediniz.",
+    "shopierLink" : "https://www.shopier.com/Nexa3DBaski/51137444"
+  },
+
+  {
+    "id":8,
+    "slug": "iskandinav-tarzi-silindir-vazo",
+    "name": "İskandinav Tarzı Fitilli Silindir Vazo  - Beyaz " ,
+    "price":" 269,00 TL ",
+    "image":"/images/ince-uzun-vazo2li.png",
+    "category":"Dekorasyon",
+    "filterTag":"Vazo",
+    "description": "Yaşam alanlarınıza sakin ve sofistike bir İskandinav dokunuşu katın. Kinfolk tarzı dekorasyonun vazgeçilmezi olan bu dikey fitilli (ribbed) silindir vazo, Nexa3D atölyesinde çevre dostu mat krem biyo-polimer ile üretilmiştir.\n\nÖzellikler:\n\nTasarım: Işığı kusursuz kıran dikey yivli minimalist yüzey.\n\nKullanım: Kuru başaklar, pampas otları, pamuk dalları veya okaliptüs aranjmanları için idealdir. (Not: Gerçek su ile kullanım için tasarlanmamıştır, kuru dekorasyon amaçlıdır.)\n\nDoku: Kaliteli, mat ve tok görünüm.\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nBüyük Boy: 20 cm\n\n(Not: Fiyata sadece vazo dahildir; çiçek, mum ve diğer aksesuarlar görsel amaçlıdır.)\nRenk Seçenekleri için iletişime geçebilirsiniz.",
+    "shopierLink": "https://www.shopier.com/Nexa3DBaski/51137186"
+  },
+
+  {
+    "id":9,
+    "slug":"3lu-dekorasyon-seti-tepsi-mumluk-ve-vazo",
+    "name": "3'lü Minimalist Dekorasyon Seti - Tepsi, Mumluk ve Vazo (12 cm) - Beyaz" ,
+    "price": "539,00TL",
+    "oldPrice":"589,00TL",
+    "discountBadge": "%8 İndirim" , 
+    "image":"/images/tepsili-isikli-vazo.png",
+    "category":"Dekorasyon",
+    "filterTag":"Vazo",
+    "description": "Yaşam alanlarınıza sıcak, modern ve bütünlük hissi katan 3 parçalı özel tasarım dekorasyon seti. Nexa3D atölyesinde özenle tasarlanıp üretilen bu set, fitilli (ribbed) dokusu ve mat krem tonlarıyla evinizin havasını değiştirecek.\n\nPaket İçeriği (3 Parça):\n\n1 Adet Dekoratif Vazo: 12 cm yüksekliğinde, kuru çiçekler ve pampas otları için ideal estetik form.\n\n1 Adet Sunum Tepsisi: Vazo ve mumluğu bir arada tutan, kenarı fitil detaylı şık altlık.\n\n1 Adet Mumluk (Tealight Holder): Standart tealight mumlara tam uyumlu, atmosfere sıcaklık katan parça.\n\nÖzellikler:\n\nTasarım: İskandinav ve Japandi tarzlarına uygun organik doku.\n\nMalzeme: Doğa dostu, dayanıklı biyo-polimer.\n\n(Not: Set içerisine çiçekler ve mum dahil değildir, görsel amaçlı kullanılmıştır. Gerçek su ile kullanım için uygun değildir.)\nRenk seçenekleri için iletişime geçiniz.",
+    "shopierLink" : "https://www.shopier.com/Nexa3DBaski/51136882"
+  },
+  {
+    "id":10,
+    "slug":"Minimalist-Vazo",
+    "name":"Yeni Nesil Minimalist Vazo - Kahverengi",
+    "price":"370,00TL",
+    "image":"/images/f-t-vazo.png",
+    "category":"Dekorasyon",
+    "filterTag":"Vazo",
+    "description": "Evinize modern ve minimalist bir dokunuş katacak, özel tasarım vazo. Nexa3D atölyesinde, son yılların trend rengi olan \"Taupe\" (Kum Rengi) filament ile 3D baskı teknolojisi kullanılarak üretilmiştir. Tasarımın bir yarısı estetik spiral çizgilerle dokulu, diğer yarısı ise pürüzsüz ve mat bir yüzeye sahiptir.\n\nÖzellikler:\n\nTasarım: Japandi ve modern minimalist tarzlara uygun, benzersiz çift yüzey dokusu.\n\nKullanım: Kuru çiçekler, yapay aranjmanlar veya pampas otları için mükemmeldir. * (Not: Gerçek su ile kullanım için uygun değildir, dekoratif amaçlıdır.) *\n\nMalzeme: Çevre dostu ve dayanıklı biyo-plastik.\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nNot: Ürün sadece vazoyu içermektedir, çiçekler görsel amaçlıdır.\nRenk seçenekleri için iletişime geçiniz.\nBoy oranları için siteyi ziyaret ediniz.",
+    "shopierLink":"https://www.shopier.com/Nexa3DBaski/51136539"
+  },
+
+  {
+    "id":11,
+    "slug": "modern-spiral-tasarim-vazo",
+    "name":"Modern Spiral Tasarım Vazo - Siyah",
+    "price":"321,00TL",
+    "image":"/images/vazo_siyah_spiral.png",
+    "category":"Dekorasyon",
+    "filterTag":"Vazo",
+    "description": "Evinize modern bir dokunuş katacak, özel tasarım spiral vazo. Nexa3D atölyesinde, yüksek kaliteli ve dayanıklı siyah filament ile 3D baskı teknolojisi kullanılarak üretilmiştir.\n\nÖzellikler:\n\nTasarım: Estetik spiral çizgiler ve modern mat siyah kaplama.\n\nKullanım: Kuru çiçekler, yapay aranjmanlar veya pampas otları için mükemmeldir. * (Not: Gerçek su ile kullanım için uygun değildir, dekoratif amaçlıdır.) *\n\nMalzeme: Çevre dostu ve dayanıklı biyo-plastik.\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nBüyük Boy: 20 cm\n\nNot: Ürün sadece vazoyu içermektedir, çiçekler görsel amaçlıdır.\nRenk seçenekleri için iletişime geçiniz.",
+
+    "shopierLink":"https://www.shopier.com/Nexa3DBaski/51136360"
   }
 ]
+

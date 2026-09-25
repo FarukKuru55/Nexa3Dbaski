@@ -75,7 +75,15 @@ export default function Urunler() {
                       sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    
+                    {/* VİTRİN: İndirim Rozeti (Resmin üstünde) */}
+                    {(product as any).discountBadge && (
+                      <span className="absolute top-2 left-2 z-10 rounded-md bg-red-600 px-2 py-1 text-[10px] font-bold tracking-wider text-white shadow-md">
+                        {(product as any).discountBadge}
+                      </span>
+                    )}
                   </div>
+                  
                   <div className="flex flex-1 flex-col p-3 sm:p-4 md:p-5">
                     {product.category && (
                       <span className="mb-1 w-fit rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-accent sm:mb-2 sm:px-3 sm:py-1 sm:text-[11px]">
@@ -85,12 +93,22 @@ export default function Urunler() {
                     <h3 className="text-sm font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2 sm:text-base">
                       {product.name}
                     </h3>
-                    <p className="mt-auto pt-2 text-base font-bold text-accent font-mono sm:text-lg">{product.price}</p>
+                    
+                    {/* VİTRİN: Güncel ve Eski Fiyat */}
+                    <div className="mt-auto pt-2 flex items-center gap-2">
+                      <p className="text-base font-bold text-accent font-mono sm:text-lg">{product.price}</p>
+                      {(product as any).oldPrice && (
+                        <p className="text-xs font-medium text-muted-foreground line-through decoration-red-500/50">
+                          {(product as any).oldPrice}
+                        </p>
+                      )}
+                    </div>
+                    
                     <span className="mt-2 block w-full rounded-lg bg-accent/10 py-2 text-center text-xs font-semibold text-accent transition-all group-hover:bg-accent group-hover:text-white sm:py-2.5 sm:text-sm">
                       İncele
                     </span>
                   </div>
-                </Link>
+                </Link> 
               </motion.div>
             ))}
           </AnimatePresence>
