@@ -3,12 +3,25 @@
 export const WHATSAPP_NUMBER = "905466698179";
 export const INSTAGRAM_URL = "https://www.instagram.com/nexa3dbaski/";
 
-/**
- * Büst fotoğrafları: görselleri public/images/bust/ klasörüne koyup
- * buraya ekleyin. Liste boşsa sayfada şık bir yer tutucu görünür.
- * Örn: { src: "/images/bust/bust-1.jpg", alt: "Portre büst örneği" }
- */
-export const bustImages: { src: string; alt: string }[] = [];
+export const bustImages: { src: string; alt: string }[] = [
+  {
+    src: "/images/bust.png",
+    alt: "Kişiye özel 3D portre büst atölye baskı örnekleri",
+  },
+];
+
+export type BustFinish = {
+  id: string;
+  name: string;
+  hex: string;
+};
+
+export const bustFinishes: BustFinish[] = [
+  { id: "beyaz", name: "Beyaz", hex: "#f4f4f2" },
+  { id: "krem", name: "Ten Rengi", hex: "#ebd3be" },
+  { id: "gri", name: "Gri", hex: "#8d949c" },
+  { id: "kil", name: "Kahverengi / Kil", hex: "#9e674d" },
+];
 
 export type BustSize = {
   id: string;
@@ -62,7 +75,7 @@ export const bustReasons = [
   },
   {
     title: "Sade ve modern görünüm",
-    desc: "Ev ve ofis dekoruna kolayca uyum sağlayan, ışığı güzel yakalayan sade bir yüzey.",
+    desc: "Ev ve ofis dekoruna kolayca uyum sağlayan, ışığı güzel yakalayan mat ve pürüzsüz yüzey.",
   },
 ];
 
@@ -86,6 +99,21 @@ export const bustSteps = [
     number: "04",
     title: "Baskı ve teslimat",
     desc: "Onaylanan model basılır, kontrol edilir ve özenle paketlenerek size ulaştırılır.",
+  },
+];
+
+export const bustCustomTypes = [
+  {
+    title: "Çiftli & Mesleki Konsept",
+    desc: "İki kişilik portre büstler, mesleğe özel önlük, aksesuar veya temalı kaide detaylarıyla hazırlanır.",
+  },
+  {
+    title: "Evcil Hayvan Figürü",
+    desc: "Kedi veya köpeğinizin fotoğrafından, isminin işlendiği özel kaideyle masaüstü figürü üretilir.",
+  },
+  {
+    title: "İsme Özel Kaide",
+    desc: "Tüm tekli ve özel çalışmalara kabartma isim, tarih ya da kısa bir not eklenebilir.",
   },
 ];
 
@@ -126,4 +154,4 @@ export function buildWhatsAppLink(message: string) {
 }
 
 export const defaultBustMessage =
-  "Merhaba, kişiye özel 3D büst hakkında bilgi almak istiyorum.";
+  "Merhaba, kişiye özel 3D portre büst hakkında ön değerlendirme almak istiyorum.";

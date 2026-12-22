@@ -1,60 +1,92 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
-import { bustImages, bustSizes, formatPrice } from "@/data/bust";
+import { ArrowRight } from "lucide-react";
+import { bustCustomTypes } from "@/data/bust";
 
-const BustViewer = dynamic(() => import("@/app/components/BustViewer"), { ssr: false });
+const processSteps = [
+  {
+    number: "01",
+    title: "Fotoğraf",
+    desc: "İyi ışık alan, yüz hatlarının net göründüğü 1 önden ve 1 yandan (profil) fotoğrafınızı gönderin.",
+  },
+  {
+    number: "02",
+    title: "Modelleme",
+    desc: "Saç dokusu, mimik ve gözlük gibi detayları koruyarak dijital 3D portrenizi sıfırdan hazırlayalım.",
+  },
+  {
+    number: "03",
+    title: "Baskı",
+    desc: "Onaylanan modeli katman katman basıp kalite kontrol sonrası özenli paketle adresinize ulaştıralım.",
+  },
+];
 
 export default function BustBand() {
-  const cover = bustImages[0];
   return (
-    <section className="border-y border-border bg-secondary/60">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-16 md:px-8 md:py-24">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[4px]">
-          {cover ? (
-            <Image src={cover.src} alt={cover.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-b from-secondary to-card" />
-              <div className="absolute inset-0">
-                <BustViewer sizeId="20" text="Adınız" single />
-              </div>
-            </>
-          )}
+    <section className="border-y border-border bg-secondary/50">
+      <div className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
+        {/* Nasıl Çalışır? */}
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              Büst Üretim Süreci
+            </p>
+            <h2 className="mt-2 text-3xl tracking-[-0.03em] md:text-4xl">
+              Nasıl çalışır?
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted">
+            Sitemizde karmaşık sipariş adımları yok. Tercihinizi seçip fotoğraflarınızı iletmeniz
+            yeterli; ücretsiz ön değerlendirmeyle süreci başlatıyoruz.
+          </p>
         </div>
 
-        <div>
-          <h2 className="text-4xl md:text-6xl">Fotoğrafınızdan portre büst</h2>
-          <p className="mt-6 max-w-lg font-serif text-xl leading-relaxed text-foreground/80">
-            Sıradan hediyeler bir köşeye kaldırılır. Kişiye özel 3D portre büst ise yıllarca başköşede kalır.
-            Telefonunuzdaki iki fotoğraf yeterli: biri önden, biri yandan.
-          </p>
+        <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
+          {processSteps.map((step) => (
+            <li key={step.number} className="bg-background/90 p-6 sm:p-7">
+              <span className="font-mono text-xs font-medium tabular-nums text-accent">
+                {step.number}
+              </span>
+              <h3 className="mt-3 text-xl font-medium tracking-[-0.02em] text-foreground">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
 
-          <dl className="mt-8 max-w-md">
-            {bustSizes.map((s) => (
-              <div key={s.id} className="flex items-baseline gap-3 border-b border-border py-3.5">
-                <dt className="text-lg">
-                  {s.height}
-                  <span className="ml-2 text-sm text-muted">{s.name}</span>
-                  {s.popular && (
-                    <span className="ml-3 rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-medium text-accent">
-                      En çok tercih edilen
-                    </span>
-                  )}
-                </dt>
-                <dd className="ml-auto text-lg font-semibold tabular-nums">{formatPrice(s.price)}</dd>
+        {/* Çiftli & Evcil Hayvan Özel Çalışmaları */}
+        <div className="mt-12 grid gap-8 border-t border-border pt-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              Özel Çalışmalar
+            </p>
+            <h3 className="mt-2 text-2xl tracking-[-0.03em] md:text-3xl">
+              Çiftli ve evcil hayvan tasarımları
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              Tekli portre büstlerin yanında farklı konseptler de üretiyoruz. Özel çalışmalar
+              gönderdiğiniz fotoğrafa göre ayrıca fiyatlandırılır.
+            </p>
+            <Link
+              href="/ozel-bust#tasarla"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-white/[0.03]"
+            >
+              Özel Çalışma İçin Bilgi Al
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
+            {bustCustomTypes.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-border bg-card/50 p-5"
+              >
+                <h4 className="text-base font-medium text-foreground">{item.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
               </div>
             ))}
-          </dl>
-
-          <Link
-            href="/ozel-bust"
-            className="mt-9 inline-flex items-center rounded-full bg-accent px-8 py-3.5 text-base font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
-          >
-            Büstünü tasarla
-          </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -1,36 +1,84 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { THREE, createStage, shadowPlane } from "@/lib/three-kit";
 
+const MODEL_URL = "/models/bust-sample.glb";
+
 const SIZES = [
-  { id: "15", cm: 15, x: -2.3 },
+  { id: "15", cm: 15, x: -1.55 },
   { id: "20", cm: 20, x: 0 },
-  { id: "25", cm: 25, x: 2.65 },
+  { id: "25", cm: 25, x: 1.85 },
 ];
 
-/** Örnek büst formu: katman izli, yüzsüz bir dönel gövde. Müşterinin yüzünü temsil etmez. */
-function bustGeometry() {
-  const pts = [
-    [0, 0], [0.5, 0], [0.52, 0.04], [0.5, 0.11], [0.42, 0.19], [0.3, 0.26], [0.17, 0.31],
-    [0.125, 0.36], [0.12, 0.42], [0.15, 0.47], [0.19, 0.54], [0.21, 0.64], [0.21, 0.74],
-    [0.19, 0.85], [0.14, 0.94], [0.07, 0.99], [0, 1.0],
-  ].map(([r, y]) => new THREE.Vector2(r, y));
-  const curve = new THREE.SplineCurve(pts);
-  const smooth = curve.getPoints(260).map((p) => {
-    const ripple = 1 + 0.006 * Math.sin(p.y * 70 * Math.PI * 2);
-    return new THREE.Vector2(Math.max(0, p.x) * ripple, p.y);
-  });
-  return new THREE.LatheGeometry(smooth, 80);
+// Y (0..1) yüksekliğine göre gerçek büstün yatay kontur yarıçapları (nozul takibi için)
+const CONTOUR: [number, number][] = [
+  [0.22, 0.19], [0.25, 0.21], [0.26, 0.22], [0.29, 0.24], [0.31, 0.27],
+  [0.34, 0.29], [0.36, 0.31], [0.38, 0.32], [0.37, 0.32], [0.27, 0.30],
+  [0.17, 0.29], [0.12, 0.27], [0.13, 0.29], [0.15, 0.30], [0.17, 0.32],
+  [0.19, 0.33], [0.20, 0.33], [0.19, 0.32], [0.17, 0.30], [0.13, 0.26],
+  [0.09, 0.20],
+];
+
+function sampleContour(t: number): [number, number] {
+  const clamped = Math.min(1, Math.max(0, t));
+  const scaled = clamped * (CONTOUR.length - 1);
+  const idx = Math.floor(scaled);
+  const next = Math.min(CONTOUR.length - 1, idx + 1);
+  const f = scaled - idx;
+  return [
+    CONTOUR[idx][0] + (CONTOUR[next][0] - CONTOUR[idx][0]) * f,
+    CONTOUR[idx][1] + (CONTOUR[next][1] - CONTOUR[idx][1]) * f,
+  ];
+}
+
+let cachedGeometryPromise: Promise<THREE.BufferGeometry> | null = null;
+
+function loadBustGeometry(): Promise<THREE.BufferGeometry> {
+  if (!cachedGeometryPromise) {
+    cachedGeometryPromise = new Promise((resolve, reject) => {
+      const loader = new GLTFLoader();
+      loader.load(
+        MODEL_URL,
+        (gltf) => {
+          let found: THREE.BufferGeometry | null = null;
+          gltf.scene.traverse((obj) => {
+            if (!found && (obj as THREE.Mesh).isMesh) {
+              const mesh = obj as THREE.Mesh;
+              if (mesh.geometry) {
+                found = mesh.geometry.clone();
+                if (!found.getAttribute("normal")) {
+                  found.computeVertexNormals();
+                }
+              }
+            }
+          });
+          if (found) {
+            resolve(found);
+          } else {
+            cachedGeometryPromise = null;
+            reject(new Error("GLB içinde mesh bulunamadı."));
+          }
+        },
+        undefined,
+        (err) => {
+          cachedGeometryPromise = null;
+          reject(err);
+        },
+      );
+    });
+  }
+  return cachedGeometryPromise;
 }
 
 function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#171b27";
+  ctx.fillStyle = "#161a24";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.strokeStyle = "rgba(255,255,255,0.12)";
   ctx.lineWidth = 3;
-  ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
+  ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
   if (!text.trim()) return;
   let size = 96;
   ctx.fillStyle = "#eceff6";
@@ -39,157 +87,318 @@ function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   do {
     ctx.font = `600 ${size}px ${font}`;
     size -= 4;
-  } while (ctx.measureText(text).width > canvas.width - 90 && size > 24);
+  } while (ctx.measureText(text).width > canvas.width - 96 && size > 24);
   ctx.fillText(text.trim(), canvas.width / 2, canvas.height / 2 + 4);
 }
 
 type Api = {
   select: (id: string) => void;
   setText: (t: string) => void;
+  setColor: (hex: string) => void;
 };
 
 export default function BustViewer({
   sizeId,
   text,
   single = false,
+  color = "#f4f4f2",
+  animatePrint = false,
   onError,
 }: {
   sizeId: string;
   text: string;
   single?: boolean;
+  color?: string;
+  animatePrint?: boolean;
   onError?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
-  const initial = useRef({ sizeId, text });
+  const initial = useRef({ sizeId, text, color });
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    initial.current.sizeId = sizeId;
     api.current?.select(sizeId);
   }, [sizeId]);
+
   useEffect(() => {
+    initial.current.text = text;
     api.current?.setText(text);
   }, [text]);
 
   useEffect(() => {
+    initial.current.color = color;
+    api.current?.setColor(color);
+  }, [color]);
+
+  useEffect(() => {
     const el = host.current;
     if (!el) return;
+
     let stage: ReturnType<typeof createStage>;
     try {
-      stage = createStage(el, { fov: 30, cam: [0, 1.6, 9], target: [0, 1.0, 0] });
+      stage = createStage(el, {
+        fov: 28,
+        cam: single ? [0, 1.38, 4.35] : [0, 1.45, 7.6],
+        target: single ? [0, 0.96, 0] : [0, 1.0, 0],
+      });
     } catch {
       onError?.();
       return;
     }
+
     const { scene, controls, camera } = stage;
-    controls.minPolarAngle = 1.0;
-    controls.maxPolarAngle = 1.7;
-    controls.minAzimuthAngle = -0.9;
-    controls.maxAzimuthAngle = 0.9;
+
+    // Yüz hatlarını ve gölgeleri netleştiren yumuşak dolgu ışığı
+    const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.45);
+    fillLight.position.set(-2.6, 1.6, 3.2);
+    scene.add(fillLight);
+
+    controls.minPolarAngle = 0.85;
+    controls.maxPolarAngle = 1.72;
+    if (!single) {
+      controls.minAzimuthAngle = -0.95;
+      controls.maxAzimuthAngle = 0.95;
+    } else {
+      controls.autoRotate = !stage.reduced;
+      controls.autoRotateSpeed = 0.85;
+    }
 
     const fontFamily = getComputedStyle(document.body).fontFamily || "sans-serif";
-    const geo = bustGeometry();
-    const list = single ? SIZES.filter((s) => s.id === "20").map((s) => ({ ...s, x: 0 })) : SIZES;
+    const list = single
+      ? SIZES.filter((s) => s.id === "20").map((s) => ({ ...s, x: 0 }))
+      : SIZES;
 
     const root = new THREE.Group();
-    root.position.x = single ? 0 : -0.435;
+    root.position.x = single ? 0 : -0.25;
     scene.add(root);
 
-    const items = list.map((s) => {
-      const sc = (s.cm / 25) * 2.0;
-      const g = new THREE.Group();
-      g.position.x = s.x;
-      g.scale.setScalar(sc);
+    if (single) {
+      const bed = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.95, 0.95, 0.036, 80),
+        new THREE.MeshStandardMaterial({ color: 0x151823, roughness: 0.65, metalness: 0.25 }),
+      );
+      bed.position.y = -0.02;
+      root.add(bed);
 
-      const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 190;
-      drawPlaque(canvas, "", fontFamily);
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      const plainMat = new THREE.MeshStandardMaterial({ color: 0x171b27, roughness: 0.6 });
-      const faceMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.28, 0.7), [
-        plainMat, plainMat, plainMat, plainMat, faceMat, plainMat,
-      ]);
-      plinth.position.y = 0.14;
-      const bustMat = new THREE.MeshPhysicalMaterial({
-        color: 0x39404f,
-        roughness: 0.5,
-        clearcoat: 0.12,
-        clearcoatRoughness: 0.6,
-      });
-      const bust = new THREE.Mesh(geo, bustMat);
-      bust.position.y = 0.28;
-      bust.scale.set(1.0, 1.0, 0.82);
-      g.add(plinth, bust);
-      root.add(g);
-      return { id: s.id, g, bustMat, canvas, tex, sc };
-    });
+      const bedRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.005, 8, 96),
+        new THREE.MeshBasicMaterial({ color: 0x6ea8ff }),
+      );
+      bedRing.rotation.x = Math.PI / 2;
+      bedRing.position.y = -0.002;
+      root.add(bedRing);
+    }
 
-    root.add(shadowPlane(single ? 2.2 : 5.2));
+    root.add(shadowPlane(single ? 1.25 : 4.2));
 
-    const apply = (id: string) => {
-      items.forEach((it) => {
-        it.bustMat.color.set(it.id === id ? 0xe6eaf3 : 0x39404f);
-        it.bustMat.emissive.set(it.id === id ? 0x0a1224 : 0x000000);
-      });
-    };
-    const setText = (t: string) => {
-      const sel = items.find((it) => it.id === (single ? "20" : currentId));
-      if (!sel) return;
-      drawPlaque(sel.canvas, t, fontFamily);
-      sel.tex.needsUpdate = true;
-    };
+    let disposed = false;
+    let instanceGeo: THREE.BufferGeometry | null = null;
+    let totalIdx = 0;
+    let nozzle: THREE.Group | null = null;
+    const shouldAnimate = animatePrint && single && !stage.reduced;
+    const singleScale = 1.65;
+    const plinthH = 0.16;
+
+    const items: {
+      id: string;
+      bustMat: THREE.MeshPhysicalMaterial;
+      canvas: HTMLCanvasElement;
+      tex: THREE.CanvasTexture;
+    }[] = [];
+
     let currentId = initial.current.sizeId;
     let currentText = initial.current.text;
+    let currentColor = initial.current.color;
+
+    const applyVisuals = () => {
+      items.forEach((it) => {
+        const active = single || it.id === currentId;
+        it.bustMat.color.set(active ? currentColor : "#353c4a");
+        it.bustMat.emissive.set(active ? 0x05070d : 0x000000);
+        drawPlaque(it.canvas, active ? currentText : "", fontFamily);
+        it.tex.needsUpdate = true;
+      });
+    };
+
     api.current = {
       select: (id) => {
         currentId = id;
-        apply(id);
-        items.forEach((it) => {
-          drawPlaque(it.canvas, it.id === id ? currentText : "", fontFamily);
-          it.tex.needsUpdate = true;
-        });
+        applyVisuals();
       },
       setText: (t) => {
         currentText = t;
-        setText(t);
+        applyVisuals();
+      },
+      setColor: (hex) => {
+        currentColor = hex;
+        applyVisuals();
       },
     };
-    api.current.select(currentId);
-    api.current.setText(currentText);
 
-    const totalW = single ? 3.2 : 7.9;
+    let printStart = -1;
+    const DURATION = 2.6;
+
+    loadBustGeometry()
+      .then((masterGeo) => {
+        if (disposed) return;
+
+        instanceGeo = masterGeo.clone();
+        const indexAttr = instanceGeo.getIndex();
+        totalIdx = indexAttr ? indexAttr.count : instanceGeo.getAttribute("position").count;
+
+        list.forEach((s) => {
+          const sc = single ? singleScale : (s.cm / 25) * 2.0;
+          const g = new THREE.Group();
+          g.position.x = s.x;
+          g.scale.setScalar(sc);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = 1024;
+          canvas.height = 240;
+          drawPlaque(canvas, "", fontFamily);
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 4;
+
+          const plainMat = new THREE.MeshStandardMaterial({
+            color: 0x161a24,
+            roughness: 0.62,
+            metalness: 0.08,
+          });
+          const faceMat = new THREE.MeshStandardMaterial({
+            map: tex,
+            roughness: 0.55,
+            metalness: 0.05,
+          });
+          const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.68, plinthH, 0.54), [
+            plainMat,
+            plainMat,
+            plainMat,
+            plainMat,
+            faceMat,
+            plainMat,
+          ]);
+          plinth.position.y = plinthH / 2;
+
+          const bustMat = new THREE.MeshPhysicalMaterial({
+            color: currentColor,
+            roughness: 0.62,
+            metalness: 0.0,
+            clearcoat: 0.06,
+            clearcoatRoughness: 0.78,
+            side: THREE.DoubleSide,
+          });
+
+          const bust = new THREE.Mesh(instanceGeo!, bustMat);
+          bust.position.y = plinthH;
+
+          g.add(plinth, bust);
+          root.add(g);
+          items.push({ id: s.id, bustMat, canvas, tex });
+        });
+
+        if (shouldAnimate) {
+          nozzle = new THREE.Group();
+          const cone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.048, 0.13, 24),
+            new THREE.MeshStandardMaterial({ color: 0xb9c4d8, metalness: 0.9, roughness: 0.25 }),
+          );
+          cone.rotation.x = Math.PI;
+          cone.position.y = 0.065;
+          const tip = new THREE.Mesh(
+            new THREE.SphereGeometry(0.018, 14, 14),
+            new THREE.MeshBasicMaterial({ color: 0x6ea8ff }),
+          );
+          nozzle.add(cone, tip);
+          root.add(nozzle);
+          instanceGeo.setDrawRange(0, 0);
+        } else {
+          instanceGeo.setDrawRange(0, totalIdx);
+        }
+
+        // Güncel prop değerlerini uygula
+        currentId = initial.current.sizeId;
+        currentText = initial.current.text;
+        currentColor = initial.current.color;
+        applyVisuals();
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!disposed) {
+          setLoading(false);
+          onError?.();
+        }
+      });
+
+    const totalW = single ? 2.15 : 5.4;
     let interacted = false;
-    el.addEventListener("pointerdown", () => {
+    const onDown = () => {
       interacted = true;
-    });
+      controls.autoRotate = false;
+    };
+    el.addEventListener("pointerdown", onDown);
 
     stage.onFrame((t) => {
       const h = Math.tan((camera.fov * Math.PI) / 360);
-      const dist = Math.max(totalW / 2 / (h * camera.aspect), 5.2);
+      const minDist = single ? 3.85 : 5.1;
+      const dist = Math.max(totalW / 2 / (h * camera.aspect), minDist);
       const dir = camera.position.clone().sub(controls.target).normalize();
       if (Math.abs(camera.position.distanceTo(controls.target) - dist) > 0.05) {
         camera.position.copy(controls.target).addScaledVector(dir, dist);
       }
-      if (!interacted && !stage.reduced) root.rotation.y = Math.sin(t * 0.5) * 0.5;
-      else if (interacted) root.rotation.y *= 0.96;
+
+      if (!single) {
+        if (!interacted && !stage.reduced) root.rotation.y = Math.sin(t * 0.45) * 0.35;
+        else if (interacted) root.rotation.y *= 0.96;
+      }
+
+      if (shouldAnimate && instanceGeo && nozzle) {
+        if (printStart < 0) printStart = t;
+        const p = Math.min(1, (t - printStart) / DURATION);
+        if (p < 1) {
+          const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const drawTris = Math.max(1, Math.floor((e * totalIdx) / 3));
+          instanceGeo.setDrawRange(0, drawTris * 3);
+          const [rx, rz] = sampleContour(e);
+          const angle = t * 30;
+          nozzle.position.set(
+            Math.cos(angle) * rx * singleScale,
+            (plinthH + e) * singleScale,
+            Math.sin(angle) * rz * singleScale,
+          );
+        } else if (nozzle.visible) {
+          instanceGeo.setDrawRange(0, totalIdx);
+          nozzle.position.y += 0.045;
+          nozzle.scale.multiplyScalar(0.9);
+          if (nozzle.scale.x < 0.05) nozzle.visible = false;
+        }
+      }
     });
 
     return () => {
+      disposed = true;
       api.current = null;
+      el.removeEventListener("pointerdown", onDown);
       items.forEach((it) => it.tex.dispose());
       stage.dispose();
     };
-  }, [single, onError]);
+  }, [single, animatePrint, onError]);
 
   return (
-    <div
-      ref={host}
-      className="h-full w-full cursor-grab active:cursor-grabbing"
-      role="img"
-      aria-label="Seçtiğiniz boyuta göre 3 boyutlu örnek büst önizlemesi"
-    />
+    <div className="relative h-full w-full">
+      <div
+        ref={host}
+        className="h-full w-full cursor-grab active:cursor-grabbing"
+        role="img"
+        aria-label="Gerçek 3D portre büst modeli etkileşimli önizlemesi"
+      />
+      {loading && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-secondary/40 text-xs text-muted">
+          3D büst modeli yükleniyor...
+        </div>
+      )}
+    </div>
   );
 }
