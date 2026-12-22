@@ -1,0 +1,9 @@
+Bu dosyalari projeden SIL, sonra "npm install" calistir (three paketi eklendi):
+app/components/FeaturedProducts.tsx
+app/components/HeroSection.tsx
+app/components/HowItWorks.tsx
+app/components/MarketingModal.tsx
+app/components/PageWrapper.tsx
+app/components/ProductPriceSelector.tsx
+app/components/TrustBar.tsx
+app/components/WhySection.tsx

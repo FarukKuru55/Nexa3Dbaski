@@ -1,0 +1,156 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { clearCart, closeCart, setQty, useStore } from "@/lib/store";
+import { useDialog } from "@/lib/hooks";
+import { findProduct, formatTL, shopierFor, unitPrice, type Product } from "@/lib/products";
+import { buildWhatsAppLink } from "@/data/bust";
+
+type Line = { key: string; product: Product; option?: string; qty: number; unit: number };
+
+export default function CartDrawer() {
+  const { cart, cartOpen } = useStore();
+  useDialog(cartOpen, closeCart);
+
+  if (!cartOpen) return null;
+
+  const lines: Line[] = cart.flatMap((l) => {
+    const product = findProduct(l.slug);
+    return product
+      ? [{ key: l.key, product, option: l.option, qty: l.qty, unit: unitPrice(product, l.option) }]
+      : [];
+  });
+  const total = lines.reduce((n, l) => n + l.unit * l.qty, 0);
+
+  function orderMessage() {
+    const rows = lines.map(
+      (l) =>
+        `• ${l.qty} x ${l.product.name}${l.option ? ` (${l.option})` : ""} - ${formatTL(l.unit * l.qty)}`,
+    );
+    return ["Merhaba, sitenizden sipariş vermek istiyorum:", "", ...rows, "", `Toplam: ${formatTL(total)}`].join("\n");
+  }
+
+  return (
+    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Sepet">
+      <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeCart} />
+      <aside className="anim-drawer absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-border bg-background">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <h2 className="text-xl">Sepetiniz</h2>
+          <button
+            onClick={closeCart}
+            aria-label="Sepeti kapat"
+            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/[0.07]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {lines.length === 0 ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
+            <ShoppingBag className="h-10 w-10 text-muted" strokeWidth={1.2} />
+            <p className="text-lg">Sepetiniz boş</p>
+            <p className="max-w-xs text-sm text-muted">
+              Beğendiğiniz ürünleri sepete ekleyin, siparişi tek mesajla WhatsApp’tan iletin.
+            </p>
+            <Link
+              href="/urunler"
+              onClick={closeCart}
+              className="mt-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+            >
+              Mağazaya git
+            </Link>
+          </div>
+        ) : (
+          <>
+            <ul className="flex-1 divide-y divide-border overflow-y-auto px-5">
+              {lines.map((l) => {
+                const shopier = shopierFor(l.product, l.option);
+                return (
+                  <li key={l.key} className="flex gap-4 py-5">
+                    <Link
+                      href={`/urunler/${l.product.slug}`}
+                      onClick={closeCart}
+                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-[4px] bg-secondary"
+                    >
+                      <Image src={l.product.image} alt={l.product.name} fill className="object-cover" sizes="80px" />
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="line-clamp-2 text-[15px] font-medium leading-snug">{l.product.name}</p>
+                      {l.option && <p className="mt-0.5 text-sm text-muted">{l.option}</p>}
+                      <div className="mt-auto flex items-center justify-between pt-3">
+                        <div className="flex items-center rounded-full border border-border">
+                          <button
+                            onClick={() => setQty(l.key, l.qty - 1)}
+                            aria-label="Adedi azalt"
+                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/[0.07]"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="w-6 text-center text-sm tabular-nums" aria-live="polite">
+                            {l.qty}
+                          </span>
+                          <button
+                            onClick={() => setQty(l.key, l.qty + 1)}
+                            aria-label="Adedi artır"
+                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/[0.07]"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        <p className="font-semibold tabular-nums">{formatTL(l.unit * l.qty)}</p>
+                      </div>
+                      <div className="mt-2 flex gap-4 text-[13px]">
+                        {shopier && (
+                          <a
+                            href={shopier}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-muted underline underline-offset-4 hover:text-accent"
+                          >
+                            Shopier’de satın al
+                          </a>
+                        )}
+                        <button
+                          onClick={() => setQty(l.key, 0)}
+                          className="text-muted underline underline-offset-4 hover:text-foreground"
+                        >
+                          Kaldır
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="border-t border-border bg-secondary px-5 py-5">
+              <div className="flex items-baseline justify-between">
+                <span className="text-muted">Ara toplam</span>
+                <span className="text-2xl font-semibold tabular-nums">{formatTL(total)}</span>
+              </div>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                Kargo ve teslimat detayları sipariş mesajınızdan sonra netleşir. Ürünleri dilerseniz Shopier’den de tek tek alabilirsiniz.
+              </p>
+              <a
+                href={buildWhatsAppLink(orderMessage())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+              >
+                Siparişi WhatsApp’tan gönder
+              </a>
+              <button
+                onClick={clearCart}
+                className="mt-3 w-full text-center text-[13px] text-muted underline underline-offset-4 hover:text-foreground"
+              >
+                Sepeti temizle
+              </button>
+            </div>
+          </>
+        )}
+      </aside>
+    </div>
+  );
+}

@@ -76,7 +76,7 @@ export default function Iletisim() {
   return (
     <section className="relative min-h-screen px-4 pt-24 pb-12 md:px-8 md:pt-32 md:pb-20">
       <div className="pointer-events-none absolute -top-20 left-0 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[300px] rounded-full bg-accent/5 blur-[100px]" />
 
       <div className="relative z-10 mx-auto grid max-w-6xl gap-10 md:gap-16 md:grid-cols-2">
         <div className="flex flex-col justify-center">
@@ -84,13 +84,13 @@ export default function Iletisim() {
             İletişim
           </span>
           <h1 className="mb-4 font-heading text-3xl text-foreground md:text-5xl">
-            BİZE ULAŞIN
+            Bize ulaşın
           </h1>
           <p className="max-w-md text-base text-muted md:text-lg">
-            Özel tasarım talepleriniz, prototipleme ve seri üretim ihtiyaçlarınız için bizimle iletişime geçin.
+            Özel baskı talepleriniz, prototipleme ve kişiye özel hediye fikirleriniz için bize yazın.
           </p>
           <div className="mt-10 flex flex-col gap-5">
-            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-all hover:border-accent/30 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.15)]">
+            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-all hover:border-accent/30 hover:shadow-[0_0_20px_-5px_rgba(110,168,255,0.15)]">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10">
                 <MapPin className="h-5 w-5 text-accent" />
               </div>
@@ -99,7 +99,7 @@ export default function Iletisim() {
                 <p className="text-sm text-muted">Samsun, Türkiye</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-all hover:border-accent/30 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.15)]">
+            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-all hover:border-accent/30 hover:shadow-[0_0_20px_-5px_rgba(110,168,255,0.15)]">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10">
                 <MailIcon className="h-5 w-5 text-accent" />
               </div>
@@ -113,7 +113,7 @@ export default function Iletisim() {
                 </Link>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-all hover:border-accent/30 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.15)]">
+            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-all hover:border-accent/30 hover:shadow-[0_0_20px_-5px_rgba(110,168,255,0.15)]">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10">
                 <InstagramIcon className="h-5 w-5 text-accent" />
               </div>
@@ -153,7 +153,7 @@ export default function Iletisim() {
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <h2 className="mb-2 font-heading text-xl text-foreground">
-                Mesaj Gönderin
+                Mesaj gönderin
               </h2>
 
               {status === "error" && (
@@ -220,7 +220,7 @@ export default function Iletisim() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-dim hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.4)] disabled:opacity-50"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent py-3.5 text-sm font-semibold text-accent-ink transition-all hover:bg-accent-dim hover:shadow-[0_0_20px_-5px_rgba(110,168,255,0.4)] disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
                 {status === "loading" ? "Gönderiliyor..." : "Mesaj Gönder"}

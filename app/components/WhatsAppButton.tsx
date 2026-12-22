@@ -35,12 +35,11 @@ export default function WhatsAppButton() {
         href="https://wa.me/905466698179?text=Merhaba,%20%C3%B6zel%20bir%203D%20tasar%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-14 w-14 items-center justify-center rounded-full bg-green-500 shadow-lg shadow-green-500/30 transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-green-500/40"
+        className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] shadow-lg shadow-black/40 transition-transform duration-300 hover:scale-105"
         aria-label="WhatsApp ile iletişime geç"
       >
         <WhatsAppIcon className="h-7 w-7 text-white" />
       </Link>
-      <span className="pointer-events-none absolute -top-1 -left-1 h-4 w-4 animate-ping rounded-full bg-green-400 opacity-75" />
     </div>
   );
 }

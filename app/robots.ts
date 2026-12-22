@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://nexa3d.com.tr/sitemap.xml",
+    sitemap: "https://www.nexa3dbaski.com.tr/sitemap.xml",
   };
 }

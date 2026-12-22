@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import products from "@/data/products.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nexa3d.com.tr";
+  const baseUrl = "https://www.nexa3dbaski.com.tr";
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -16,6 +16,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/favoriler`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/ozel-bust`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/iletisim`,
