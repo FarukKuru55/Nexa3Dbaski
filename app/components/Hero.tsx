@@ -45,96 +45,31 @@ export default function Hero() {
   const show3d = mode === "3d" && !glFailed;
 
   const tabClass = (active: boolean) =>
-    `min-h-[36px] rounded-md px-3.5 text-[13px] font-medium transition-colors duration-150 ${
+    `min-h-[34px] rounded-md px-3 text-[13px] font-medium transition-colors duration-150 sm:min-h-[36px] sm:px-3.5 ${
       active
         ? "bg-foreground text-background"
         : "text-muted hover:text-foreground"
     }`;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-12 pt-8 md:px-8 md:pb-16 md:pt-14">
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Sol Sütun: Kişiye Özel Portre Büst Odaklı */}
-        <div className="lg:col-span-6">
+    <section className="mx-auto max-w-7xl px-4 pb-10 pt-5 md:px-8 md:pb-16 md:pt-14">
+      <div className="grid gap-y-4 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0">
+        {/* 1) Başlık Bloğu — Mobilde en üstte, görsel hemen altında görünsün */}
+        <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
             Kişiye Özel Üretim · Samsun Atölye
           </p>
 
-          <h1 className="mt-4 max-w-[15ch] text-[clamp(2.35rem,5.4vw,4.35rem)] font-medium leading-[0.98] tracking-[-0.04em] text-foreground">
+          <h1 className="mt-2.5 max-w-[15ch] text-[clamp(1.9rem,7.2vw,4.35rem)] font-medium leading-[1.02] tracking-[-0.04em] text-foreground lg:mt-4 lg:leading-[0.98]">
             İki fotoğraftan, kalıcı 3D portre büst.
           </h1>
-
-          <p className="mt-5 max-w-[33rem] text-base leading-relaxed text-foreground/75 sm:text-[17px]">
-            Önden ve yandan çekilmiş iki fotoğrafınızdan sıfırdan 3D modelleme yaparak portre
-            büstünüzü basıyoruz. İsteğe bağlı isme özel kaide, çiftli tasarımlar ve evcil hayvan
-            figürleri de üretiyoruz.
-          </p>
-
-          {/* Ölçü & Fiyat Özeti */}
-          <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-y border-border py-3.5 text-sm tabular-nums text-muted">
-            {bustSizes.map((s, idx) => (
-              <span key={s.id} className="inline-flex items-baseline gap-1.5">
-                <span className={s.popular ? "font-medium text-foreground" : ""}>
-                  {s.height}
-                  {s.popular && (
-                    <span className="ml-1 text-xs font-normal text-accent">(Önerilen)</span>
-                  )}
-                </span>
-                {idx < bustSizes.length - 1 && (
-                  <span aria-hidden="true" className="text-line">
-                    ·
-                  </span>
-                )}
-              </span>
-            ))}
-            <span aria-hidden="true" className="hidden text-line sm:inline">
-              —
-            </span>
-            <span className="w-full text-foreground sm:w-auto">
-              <strong className="font-semibold">{formatPrice(minPrice)}’den</strong> başlayan
-              fiyatlarla
-            </span>
-          </div>
-
-          {/* Aksiyon Butonları */}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href="/ozel-bust"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-7 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim"
-            >
-              Büstünü Tasarla
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={buildWhatsAppLink(defaultBustMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-line px-7 text-[15px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-white/[0.03]"
-            >
-              Fotoğraf Gönder
-            </a>
-          </div>
-
-          {/* Alt Güven Satırı */}
-          <ul className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-muted">
-            {trustItems.map((item, idx) => (
-              <li key={item} className="inline-flex items-center gap-4">
-                <span>{item}</span>
-                {idx < trustItems.length - 1 && (
-                  <span aria-hidden="true" className="hidden text-line sm:inline">
-                    ·
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        {/* Sağ Sütun: Gerçek Baskı + 3D Önizleme Vitrini */}
-        <div className="lg:col-span-6">
+        {/* 2) İnteraktif Büst Vitrini — Mobilde hemen başlığın altında (ilk ekranda görünür) */}
+        <div className="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
           <div className="overflow-hidden rounded-xl border border-border bg-secondary/70">
             {/* Üst Kontrol Şeridi */}
-            <div className="flex items-center justify-between gap-3 border-b border-border px-3.5 py-2.5 sm:px-4">
+            <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2 sm:px-4 sm:py-2.5">
               <div
                 className="inline-flex rounded-lg border border-border bg-background/80 p-0.5"
                 role="group"
@@ -163,14 +98,14 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => setReplay((n) => n + 1)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border px-3 text-[13px] text-muted transition-colors duration-150 hover:border-line hover:text-foreground"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-border px-2.5 text-xs text-muted transition-colors duration-150 hover:border-line hover:text-foreground sm:min-h-[36px] sm:px-3 sm:text-[13px]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Yeniden bas
                 </button>
               ) : (
-                <span className="hidden text-xs tabular-nums text-muted sm:inline">
-                  Atölye baskıları · 15–25 cm
+                <span className="text-[11px] tabular-nums text-muted sm:text-xs">
+                  15 · 20 · 25 cm
                 </span>
               )}
             </div>
@@ -179,7 +114,7 @@ export default function Hero() {
             <div
               className={`relative w-full overflow-hidden ${
                 show3d
-                  ? "aspect-[16/10] min-h-[300px] bg-secondary sm:min-h-[340px]"
+                  ? "aspect-[16/10] min-h-[240px] bg-secondary sm:min-h-[320px]"
                   : "aspect-[16/10] bg-[#cfc9c0]"
               }`}
             >
@@ -205,10 +140,10 @@ export default function Hero() {
               )}
             </div>
 
-            {/* 3D Renk Seçenekleri & Dürüst Bilgilendirme */}
+            {/* 3D Renk Seçenekleri & Bilgilendirme */}
             {show3d && (
-              <div className="border-t border-border bg-background/40 px-4 py-3 sm:px-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="border-t border-border bg-background/40 px-3.5 py-3 sm:px-5">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div
                     className="flex items-center gap-2"
                     role="radiogroup"
@@ -237,13 +172,14 @@ export default function Hero() {
                   </p>
                 </div>
                 <p className="mt-2 text-xs text-muted">
-                  Gerçek atölye 3D portre örneği · kendi büstünüz fotoğraflarınızdan sıfırdan modellenir.
+                  Gerçek atölye 3D portre örneği · kendi büstünüz fotoğraflarınızdan sıfırdan
+                  modellenir.
                 </p>
               </div>
             )}
 
-            {/* Kart Alt Bandı */}
-            <div className="flex flex-col gap-3 border-t border-border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            {/* Masaüstü Kart Alt Bandı (Mobilde altta zaten ana butonlar olduğu için tekrarı önle) */}
+            <div className="hidden items-center justify-between gap-3 border-t border-border px-5 py-3.5 lg:flex">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-foreground">
                   Kişiye Özel 3D Portre Büst
@@ -261,6 +197,75 @@ export default function Hero() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* 3) Detay, Fiyat ve Aksiyonlar — Mobilde fiyat+butonlar hemen görselin altında */}
+        <div className="order-3 flex flex-col lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+          {/* Açıklama: Masaüstünde üstte, mobilde butonların altında */}
+          <p className="order-3 mt-5 max-w-[33rem] text-[15px] leading-relaxed text-foreground/75 sm:text-[17px] lg:order-1 lg:mt-5">
+            Önden ve yandan çekilmiş iki fotoğrafınızdan sıfırdan 3D modelleme yaparak portre
+            büstünüzü basıyoruz. İsteğe bağlı isme özel kaide, çiftli tasarımlar ve evcil hayvan
+            figürleri de üretiyoruz.
+          </p>
+
+          {/* Ölçü & Fiyat Özeti */}
+          <div className="order-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-border pb-3.5 text-[13px] tabular-nums text-muted sm:text-sm lg:order-2 lg:mt-6 lg:border-y lg:py-3.5">
+            {bustSizes.map((s, idx) => (
+              <span key={s.id} className="inline-flex items-baseline gap-1.5">
+                <span className={s.popular ? "font-medium text-foreground" : ""}>
+                  {s.height}
+                  {s.popular && (
+                    <span className="ml-1 text-xs font-normal text-accent">(Önerilen)</span>
+                  )}
+                </span>
+                {idx < bustSizes.length - 1 && (
+                  <span aria-hidden="true" className="text-line">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))}
+            <span aria-hidden="true" className="hidden text-line sm:inline">
+              —
+            </span>
+            <span className="w-full text-foreground sm:w-auto">
+              <strong className="font-semibold">{formatPrice(minPrice)}’den</strong> başlayan
+              fiyatlarla
+            </span>
+          </div>
+
+          {/* Aksiyon Butonları — Mobilde yan yana (tek satır), masaüstünde ferah */}
+          <div className="order-2 mt-3.5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:items-center sm:gap-3 lg:order-3 lg:mt-7">
+            <Link
+              href="/ozel-bust"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-[14px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim sm:min-h-[48px] sm:gap-2 sm:px-7 sm:text-[15px]"
+            >
+              Büstünü Tasarla
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </Link>
+            <a
+              href={buildWhatsAppLink(defaultBustMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-line px-4 text-[14px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-white/[0.03] sm:min-h-[48px] sm:px-7 sm:text-[15px]"
+            >
+              Fotoğraf Gönder
+            </a>
+          </div>
+
+          {/* Alt Güven Satırı */}
+          <ul className="order-4 mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-muted sm:gap-x-4 sm:text-[13px] lg:mt-8">
+            {trustItems.map((item, idx) => (
+              <li key={item} className="inline-flex items-center gap-3 sm:gap-4">
+                <span>{item}</span>
+                {idx < trustItems.length - 1 && (
+                  <span aria-hidden="true" className="text-line">
+                    ·
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

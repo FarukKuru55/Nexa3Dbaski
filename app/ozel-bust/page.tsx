@@ -36,36 +36,57 @@ export default function OzelBustPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 md:px-8 md:pt-14 lg:pb-12">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 md:px-8 md:pt-14 lg:pb-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* İlk Ekran: Dengeli 2 Sütunlu Vitrin */}
-      <header className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-6">
+      {/* İlk Ekran: Mobilde görsel hemen başlığın altında, masaüstünde 2 sütunlu vitrin */}
+      <header className="grid gap-y-4 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0">
+        <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
             Kişiye Özel 3D Portre Büst
           </p>
 
-          <h1 className="mt-4 text-[clamp(2.25rem,5vw,4.1rem)] font-medium leading-[0.98] tracking-[-0.04em] text-foreground">
+          <h1 className="mt-2.5 text-[clamp(1.85rem,6.8vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.04em] text-foreground lg:mt-4 lg:leading-[0.98]">
             Fotoğrafınızdan, masanıza kalıcı bir portre.
           </h1>
+        </div>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/75 sm:text-[17px]">
+        <div className="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
+          <div className="overflow-hidden rounded-xl border border-border bg-secondary/70">
+            <div className="relative aspect-[16/10] w-full bg-[#cfc9c0]">
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-2.5 text-xs text-muted sm:py-3">
+              <span>Gerçek atölye baskıları</span>
+              <span className="tabular-nums text-foreground/80">15 · 20 · 25 cm</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="order-3 flex flex-col lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <p className="order-2 mt-4 max-w-xl text-[15px] leading-relaxed text-foreground/75 sm:text-[17px] lg:order-1 lg:mt-5">
             Telefon galerinizdeki iki fotoğraftan yüz hatları, saç dokusu, mimik ve gözlük gibi
             karakteristik detayları koruyarak sıfırdan 3D portre büst hazırlıyoruz.
           </p>
 
-          <p className="mt-4 text-[13px] leading-relaxed text-muted">
+          <p className="order-3 mt-3 text-[12px] leading-relaxed text-muted sm:text-[13px] lg:order-2 lg:mt-4">
             {occasions.join(" · ")}
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <div className="order-1 mt-1 flex flex-wrap items-center gap-x-5 gap-y-3 lg:order-3 lg:mt-7">
             <a
               href="#tasarla"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-7 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim"
+              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim sm:min-h-[48px] sm:flex-none sm:px-7"
             >
               Büstünü Tasarla
               <ArrowDown className="h-4 w-4" />
@@ -79,28 +100,9 @@ export default function OzelBustPage() {
             </p>
           </div>
         </div>
-
-        <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-xl border border-border bg-secondary/70">
-            <div className="relative aspect-[16/10] w-full bg-[#cfc9c0]">
-              <Image
-                src={cover.src}
-                alt={cover.alt}
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
-            <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 text-xs text-muted">
-              <span>Gerçek atölye baskıları</span>
-              <span className="tabular-nums text-foreground/80">15 · 20 · 25 cm</span>
-            </div>
-          </div>
-        </div>
       </header>
 
-      <div className="layer-rule mt-12 md:mt-16" />
+      <div className="layer-rule mt-10 md:mt-16" />
 
       {/* 3 Adımlı Tasarlayıcı */}
       <section id="tasarla" className="scroll-mt-20 pt-10 md:pt-14">

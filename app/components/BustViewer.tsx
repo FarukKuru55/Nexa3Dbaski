@@ -151,7 +151,7 @@ export default function BustViewer({
     const { scene, controls, camera } = stage;
 
     // Yüz hatlarını ve gölgeleri netleştiren yumuşak dolgu ışığı
-    const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.45);
+    const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.26);
     fillLight.position.set(-2.6, 1.6, 3.2);
     scene.add(fillLight);
 
@@ -216,7 +216,7 @@ export default function BustViewer({
       items.forEach((it) => {
         const active = single || it.id === currentId;
         it.bustMat.color.set(active ? currentColor : "#353c4a");
-        it.bustMat.emissive.set(active ? 0x05070d : 0x000000);
+        it.bustMat.emissive.set(0x000000);
         drawPlaque(it.canvas, active ? currentText : "", fontFamily);
         it.tex.needsUpdate = true;
       });
@@ -288,6 +288,7 @@ export default function BustViewer({
             metalness: 0.0,
             clearcoat: 0.06,
             clearcoatRoughness: 0.78,
+            envMapIntensity: 0.45,
             side: THREE.DoubleSide,
           });
 
