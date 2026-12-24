@@ -30,13 +30,13 @@ export default function Collections() {
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 md:p-7">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 text-white md:p-7">
                 <div>
-                  <h3 className="text-2xl md:text-4xl">{t.category}</h3>
-                  <p className="mt-1 text-sm text-foreground/75">{t.blurb}</p>
+                  <h3 className="text-2xl text-white md:text-4xl">{t.category}</h3>
+                  <p className="mt-1 text-sm text-white/80">{t.blurb}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background">
+                <span className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-foreground">
                   {count} ürün
                 </span>
               </div>

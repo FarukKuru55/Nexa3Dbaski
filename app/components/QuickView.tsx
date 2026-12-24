@@ -32,7 +32,7 @@ function QuickViewPanel({ product }: { product: Product }) {
       aria-modal="true"
       aria-label={`${product.name} hızlı bakış`}
     >
-      <div className="anim-fade absolute inset-0 bg-black/70" onClick={closeQuickView} />
+      <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeQuickView} />
       <div className="anim-pop relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-border bg-background md:grid-cols-2">
         <button
           onClick={closeQuickView}

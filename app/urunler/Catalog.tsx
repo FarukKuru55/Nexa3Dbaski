@@ -96,7 +96,7 @@ export default function Catalog() {
                 syncUrl("", cat);
               }}
               aria-label="Aramayı temizle"
-              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full hover:bg-white/[0.07]"
+              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
             >
               <X className="h-4 w-4" />
             </button>

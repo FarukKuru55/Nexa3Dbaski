@@ -46,8 +46,8 @@ function SearchPanel() {
 
   return (
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Ürün ara">
-      <div className="anim-fade absolute inset-0 bg-black/70" onClick={closeSearch} />
-      <div className="anim-pop relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-xl border border-border bg-background shadow-2xl">
+      <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeSearch} />
+      <div className="anim-pop relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_60px_-30px_rgba(20,20,19,0.35)]">
         <div className="flex items-center gap-3 border-b border-border px-5">
           <Search className="h-5 w-5 shrink-0 text-muted" />
           <input
@@ -65,7 +65,7 @@ function SearchPanel() {
           <button
             onClick={closeSearch}
             aria-label="Aramayı kapat"
-            className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white/[0.07]"
+            className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -118,7 +118,7 @@ function SearchPanel() {
                     onClick={() => go(p.slug)}
                     onMouseEnter={() => setActive(i)}
                     className={`flex w-full items-center gap-4 px-5 py-3 text-left transition-colors ${
-                      i === active ? "bg-white/[0.06]" : ""
+                      i === active ? "bg-foreground/[0.05]" : ""
                     }`}
                   >
                     <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-[3px] bg-secondary">

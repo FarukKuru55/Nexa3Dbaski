@@ -114,8 +114,8 @@ export default function Hero() {
             <div
               className={`relative w-full overflow-hidden ${
                 show3d
-                  ? "aspect-[16/10] min-h-[240px] bg-secondary sm:min-h-[320px]"
-                  : "aspect-[16/10] bg-[#cfc9c0]"
+                  ? "aspect-[16/10] min-h-[240px] bg-stage sm:min-h-[320px]"
+                  : "aspect-[16/10] bg-secondary"
               }`}
             >
               {show3d ? (
@@ -160,7 +160,7 @@ export default function Hero() {
                         onClick={() => setFinish(f)}
                         className={`h-7 w-7 rounded-full border-2 transition-transform duration-150 ${
                           f.id === finish.id
-                            ? "scale-110 border-accent"
+                            ? "scale-110 border-bronze"
                             : "border-line hover:scale-105"
                         }`}
                         style={{ backgroundColor: f.hex }}
@@ -190,7 +190,7 @@ export default function Hero() {
               </div>
               <Link
                 href="/ozel-bust"
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line px-4 text-[13px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-white/[0.03]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line px-4 text-[13px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/[0.04]"
               >
                 Ön Değerlendirme Al
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ export default function Hero() {
                 <span className={s.popular ? "font-medium text-foreground" : ""}>
                   {s.height}
                   {s.popular && (
-                    <span className="ml-1 text-xs font-normal text-accent">(Önerilen)</span>
+                    <span className="ml-1 text-xs font-normal text-bronze">(Önerilen)</span>
                   )}
                 </span>
                 {idx < bustSizes.length - 1 && (
@@ -247,7 +247,7 @@ export default function Hero() {
               href={buildWhatsAppLink(defaultBustMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-line px-4 text-[14px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-white/[0.03] sm:min-h-[48px] sm:px-7 sm:text-[15px]"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-line px-4 text-[14px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/[0.04] sm:min-h-[48px] sm:px-7 sm:text-[15px]"
             >
               Fotoğraf Gönder
             </a>

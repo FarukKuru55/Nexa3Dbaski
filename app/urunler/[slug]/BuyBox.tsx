@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Heart, Minus, Plus } from "lucide-react";
 import { addToCart, toggleFav, useStore } from "@/lib/store";
-import { shopierFor, type Product } from "@/lib/products";
+import { shopierFor, parsePrice, formatTL, type Product } from "@/lib/products";
 import { buildWhatsAppLink } from "@/data/bust";
 
 export default function BuyBox({ product }: { product: Product }) {
@@ -17,6 +17,17 @@ export default function BuyBox({ product }: { product: Product }) {
   const price = option ? option.price : product.price;
   const shopier = shopierFor(product, option?.label);
   const ask = buildWhatsAppLink(`Merhaba, "${product.name}" hakkında bilgi almak istiyorum.`);
+  const total = formatTL(parsePrice(price) * qty);
+  const havale = buildWhatsAppLink(
+    [
+      "Merhaba, Havale / EFT ile sipariş vermek istiyorum:",
+      "",
+      `• ${qty} x ${product.name}${option ? ` (${option.label})` : ""} - ${total}`,
+      "",
+      `Toplam: ${total}`,
+      "IBAN bilgisini paylaşabilir misiniz?",
+    ].join("\n"),
+  );
 
   return (
     <div className="mt-6">
@@ -59,7 +70,7 @@ export default function BuyBox({ product }: { product: Product }) {
           <button
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             aria-label="Adedi azalt"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/[0.07]"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -67,14 +78,18 @@ export default function BuyBox({ product }: { product: Product }) {
           <button
             onClick={() => setQty((q) => Math.min(20, q + 1))}
             aria-label="Adedi artır"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/[0.07]"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
           >
             <Plus className="h-4 w-4" />
           </button>
         </div>
         <button
           onClick={() => addToCart(product.slug, option?.label, qty)}
-          className="h-13 flex-1 rounded-full bg-accent text-base font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+          className={`h-13 flex-1 rounded-full text-base font-semibold transition-colors ${
+            shopier
+              ? "border border-line text-foreground hover:border-foreground/50 hover:bg-foreground/[0.04]"
+              : "bg-accent text-accent-ink hover:bg-accent-dim"
+          }`}
         >
           Sepete ekle
         </button>
@@ -88,26 +103,39 @@ export default function BuyBox({ product }: { product: Product }) {
         </button>
       </div>
 
-      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+      <div className="mt-3 flex flex-col gap-2">
         {shopier && (
           <a
             href={shopier}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 flex-1 items-center justify-center rounded-full border border-line text-[15px] font-medium transition-colors hover:border-accent hover:text-accent"
+            className="flex h-13 items-center justify-center gap-2 rounded-full bg-accent text-base font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
           >
-            Shopier’de satın al
+            Kart ile Güvenli Öde
+            <span className="text-sm font-normal text-accent-ink/70">· Shopier</span>
           </a>
         )}
+        <a
+          href={havale}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-12 items-center justify-center rounded-full border border-line text-[15px] font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-foreground/[0.04]"
+        >
+          Havale / EFT ile Sipariş Ver
+        </a>
+      </div>
+
+      <p className="mt-3 text-[13px] leading-relaxed text-muted">
+        Havale / EFT seçeneğinde sipariş özetiniz WhatsApp’tan iletilir, IBAN bilgisi size yanıt olarak gönderilir.{" "}
         <a
           href={ask}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 flex-1 items-center justify-center rounded-full border border-line text-[15px] font-medium transition-colors hover:border-accent hover:text-accent"
+          className="text-foreground underline decoration-line underline-offset-4 hover:decoration-foreground"
         >
-          WhatsApp’tan sor
+          Ürün hakkında soru sor
         </a>
-      </div>
+      </p>
     </div>
   );
 }

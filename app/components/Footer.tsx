@@ -10,7 +10,7 @@ const heading = "mb-4 text-sm font-medium text-foreground";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-border bg-secondary/90">
+    <footer className="mt-24 border-t border-border bg-secondary">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-14 md:px-8 md:pt-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>

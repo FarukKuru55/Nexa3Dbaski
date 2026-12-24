@@ -42,7 +42,7 @@ export default function BustBand() {
 
         <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
           {processSteps.map((step) => (
-            <li key={step.number} className="bg-background/90 p-6 sm:p-7">
+            <li key={step.number} className="bg-card p-6 sm:p-7">
               <span className="font-mono text-xs font-medium tabular-nums text-accent">
                 {step.number}
               </span>
@@ -69,7 +69,7 @@ export default function BustBand() {
             </p>
             <Link
               href="/ozel-bust#tasarla"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-white/[0.03]"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/[0.04]"
             >
               Özel Çalışma İçin Bilgi Al
               <ArrowRight className="h-4 w-4" />
@@ -80,7 +80,7 @@ export default function BustBand() {
             {bustCustomTypes.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-border bg-card/50 p-5"
+                className="rounded-xl border border-border bg-card p-5"
               >
                 <h4 className="text-base font-medium text-foreground">{item.title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>

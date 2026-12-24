@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { WHATSAPP_NUMBER } from "@/data/bust";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -35,10 +36,10 @@ export default function WhatsAppButton() {
       }}
     >
       <Link
-        href="https://wa.me/905466698179?text=Merhaba,%20%C3%B6zel%20bir%203D%20tasar%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=Merhaba,%20%C3%B6zel%20bir%203D%20tasar%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] shadow-lg shadow-black/40 transition-transform duration-200 hover:scale-105 md:h-14 md:w-14"
+        className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] shadow-[0_8px_24px_-8px_rgba(20,20,19,0.35)] transition-transform duration-200 hover:scale-105 md:h-14 md:w-14"
         aria-label="WhatsApp ile iletişime geç"
       >
         <WhatsAppIcon className="h-6 w-6 text-white md:h-7 md:w-7" />

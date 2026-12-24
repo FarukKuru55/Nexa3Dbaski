@@ -29,7 +29,14 @@ export default function CartDrawer() {
       (l) =>
         `• ${l.qty} x ${l.product.name}${l.option ? ` (${l.option})` : ""} - ${formatTL(l.unit * l.qty)}`,
     );
-    return ["Merhaba, sitenizden sipariş vermek istiyorum:", "", ...rows, "", `Toplam: ${formatTL(total)}`].join("\n");
+    return [
+      "Merhaba, Havale / EFT ile sipariş vermek istiyorum:",
+      "",
+      ...rows,
+      "",
+      `Toplam: ${formatTL(total)}`,
+      "IBAN bilgisini paylaşabilir misiniz?",
+    ].join("\n");
   }
 
   return (
@@ -41,7 +48,7 @@ export default function CartDrawer() {
           <button
             onClick={closeCart}
             aria-label="Sepeti kapat"
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/[0.07]"
+            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -84,7 +91,7 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQty(l.key, l.qty - 1)}
                             aria-label="Adedi azalt"
-                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/[0.07]"
+                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -94,7 +101,7 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQty(l.key, l.qty + 1)}
                             aria-label="Adedi artır"
-                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/[0.07]"
+                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -107,9 +114,9 @@ export default function CartDrawer() {
                             href={shopier}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-muted underline underline-offset-4 hover:text-accent"
+                            className="text-foreground underline decoration-line underline-offset-4 hover:decoration-foreground"
                           >
-                            Shopier’de satın al
+                            Kart ile öde · Shopier
                           </a>
                         )}
                         <button
@@ -131,15 +138,16 @@ export default function CartDrawer() {
                 <span className="text-2xl font-semibold tabular-nums">{formatTL(total)}</span>
               </div>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                Kargo ve teslimat detayları sipariş mesajınızdan sonra netleşir. Ürünleri dilerseniz Shopier’den de tek tek alabilirsiniz.
+                Kartla ödeme için her ürünün altındaki “Kart ile öde · Shopier” bağlantısını kullanın. Havale / EFT
+                tercih ederseniz sepet özetiniz WhatsApp’tan iletilir, IBAN ve kargo bilgisi yanıt olarak gönderilir.
               </p>
               <a
                 href={buildWhatsAppLink(orderMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card text-[15px] font-medium text-foreground transition-colors hover:border-foreground/50"
               >
-                Siparişi WhatsApp’tan gönder
+                Havale / EFT ile Sipariş Ver
               </a>
               <button
                 onClick={clearCart}

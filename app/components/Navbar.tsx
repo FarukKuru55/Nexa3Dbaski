@@ -35,7 +35,7 @@ export default function Navbar() {
   }, []);
 
   const iconBtn =
-    "relative flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-white/[0.07]";
+    "relative flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/[0.05]";
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">

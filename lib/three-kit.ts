@@ -23,7 +23,7 @@ export function createStage(container: HTMLElement, o: Options): Stage {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.95;
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;";
   container.appendChild(renderer.domElement);
 
@@ -31,14 +31,17 @@ export function createStage(container: HTMLElement, o: Options): Stage {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.75;
+  scene.environmentIntensity = 0.55;
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  // Sıcak stüdyo ışığı: belirgin ana ışık + nötr kontur ışığı (açık zeminde form okunurluğu)
+  const key = new THREE.DirectionalLight(0xfff6ec, 1.9);
   key.position.set(3, 5, 4);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x6ea8ff, 1.1);
-  rim.position.set(-4, 2, -3);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.7);
+  rim.position.set(-4, 2.5, -3);
   scene.add(rim);
+  const ambient = new THREE.HemisphereLight(0xffffff, 0x8a837a, 0.25);
+  scene.add(ambient);
 
   const camera = new THREE.PerspectiveCamera(o.fov ?? 32, 1, 0.1, 50);
   camera.position.set(...o.cam);
@@ -122,14 +125,15 @@ function disposeMaterial(m: THREE.Material) {
   m.dispose();
 }
 
-/** Nesnenin altındaki yumuşak temas gölgesi. */
+/** Nesnenin altındaki yumuşak temas gölgesi (açık stüdyo zemini için sıcak ton). */
 export function shadowPlane(radius: number) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const ctx = c.getContext("2d")!;
   const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(0,0,0,0.65)");
-  g.addColorStop(1, "rgba(0,0,0,0)");
+  g.addColorStop(0, "rgba(40,32,24,0.55)");
+  g.addColorStop(0.45, "rgba(40,32,24,0.22)");
+  g.addColorStop(1, "rgba(40,32,24,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   const tex = new THREE.CanvasTexture(c);

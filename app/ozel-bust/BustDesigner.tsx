@@ -126,7 +126,7 @@ export default function BustDesigner() {
   }
 
   const inputClass =
-    "w-full min-h-[48px] rounded-lg border border-border bg-secondary px-4 py-3 text-base text-foreground outline-none transition-colors duration-150 placeholder:text-muted focus:border-accent";
+    "w-full min-h-[48px] rounded-lg border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition-colors duration-150 placeholder:text-muted focus:border-accent";
 
   const previewBody = (
     <>
@@ -276,7 +276,7 @@ export default function BustDesigner() {
                       className={`flex min-h-[76px] items-center justify-between gap-4 rounded-xl border px-4 py-4 text-left transition-colors duration-150 sm:px-5 ${
                         selected
                           ? "border-accent bg-secondary"
-                          : "border-border bg-secondary/40 hover:border-line"
+                          : "border-border bg-card hover:border-line"
                       }`}
                     >
                       <span className="min-w-0">
@@ -286,7 +286,7 @@ export default function BustDesigner() {
                           </span>
                           <span className="text-sm text-muted">{s.name}</span>
                           {s.popular && (
-                            <span className="text-xs font-medium text-accent">
+                            <span className="text-xs font-medium text-bronze">
                               · Önerilen
                             </span>
                           )}
@@ -329,7 +329,7 @@ export default function BustDesigner() {
                         className={`min-h-[68px] rounded-xl border px-4 py-3.5 text-left transition-colors duration-150 ${
                           selected
                             ? "border-accent bg-secondary"
-                            : "border-border bg-secondary/40 hover:border-line"
+                            : "border-border bg-card hover:border-line"
                         }`}
                       >
                         <span className="block text-[15px] font-medium text-foreground">
@@ -362,7 +362,7 @@ export default function BustDesigner() {
                         className={`flex min-h-[48px] items-center gap-2.5 rounded-lg border px-3 text-left text-xs font-medium transition-colors duration-150 ${
                           selected
                             ? "border-accent bg-secondary text-foreground"
-                            : "border-border bg-secondary/40 text-muted hover:border-line hover:text-foreground"
+                            : "border-border bg-card text-muted hover:border-line hover:text-foreground"
                         }`}
                       >
                         <span
@@ -389,7 +389,7 @@ export default function BustDesigner() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-muted">
-                  İsim, tarih veya kısa bir not ekleyebilirsiniz.
+                  Kaidenin ön yüzüne işlenecek isim, tarih veya kısa bir not ekleyin. Boş bırakırsanız büst kaidesiz üretilir.
                 </p>
                 <input
                   id="base-text"

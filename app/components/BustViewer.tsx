@@ -74,14 +74,14 @@ function loadBustGeometry(): Promise<THREE.BufferGeometry> {
 
 function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#161a24";
+  ctx.fillStyle = "#1e1e1c";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
   ctx.lineWidth = 3;
   ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
   if (!text.trim()) return;
   let size = 96;
-  ctx.fillStyle = "#eceff6";
+  ctx.fillStyle = "#f4f1ea";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   do {
@@ -150,8 +150,8 @@ export default function BustViewer({
 
     const { scene, controls, camera } = stage;
 
-    // Yüz hatlarını ve gölgeleri netleştiren yumuşak dolgu ışığı
-    const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.26);
+    // Yüz hatlarını ve gölgeleri netleştiren yumuşak dolgu ışığı (kontrast için düşük tutulur)
+    const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.18);
     fillLight.position.set(-2.6, 1.6, 3.2);
     scene.add(fillLight);
 
@@ -177,14 +177,14 @@ export default function BustViewer({
     if (single) {
       const bed = new THREE.Mesh(
         new THREE.CylinderGeometry(0.95, 0.95, 0.036, 80),
-        new THREE.MeshStandardMaterial({ color: 0x151823, roughness: 0.65, metalness: 0.25 }),
+        new THREE.MeshStandardMaterial({ color: 0xd9d3c9, roughness: 0.85, metalness: 0.0 }),
       );
       bed.position.y = -0.02;
       root.add(bed);
 
       const bedRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.95, 0.005, 8, 96),
-        new THREE.MeshBasicMaterial({ color: 0x6ea8ff }),
+        new THREE.MeshBasicMaterial({ color: 0x8f877c }),
       );
       bedRing.rotation.x = Math.PI / 2;
       bedRing.position.y = -0.002;
@@ -215,7 +215,7 @@ export default function BustViewer({
     const applyVisuals = () => {
       items.forEach((it) => {
         const active = single || it.id === currentId;
-        it.bustMat.color.set(active ? currentColor : "#353c4a");
+        it.bustMat.color.set(active ? currentColor : "#c9c3b9");
         it.bustMat.emissive.set(0x000000);
         drawPlaque(it.canvas, active ? currentText : "", fontFamily);
         it.tex.needsUpdate = true;
@@ -263,9 +263,9 @@ export default function BustViewer({
           tex.anisotropy = 4;
 
           const plainMat = new THREE.MeshStandardMaterial({
-            color: 0x161a24,
-            roughness: 0.62,
-            metalness: 0.08,
+            color: 0x1e1e1c,
+            roughness: 0.7,
+            metalness: 0.05,
           });
           const faceMat = new THREE.MeshStandardMaterial({
             map: tex,
@@ -284,11 +284,11 @@ export default function BustViewer({
 
           const bustMat = new THREE.MeshPhysicalMaterial({
             color: currentColor,
-            roughness: 0.62,
+            roughness: 0.58,
             metalness: 0.0,
-            clearcoat: 0.06,
-            clearcoatRoughness: 0.78,
-            envMapIntensity: 0.45,
+            clearcoat: 0.04,
+            clearcoatRoughness: 0.8,
+            envMapIntensity: 0.35,
             side: THREE.DoubleSide,
           });
 
@@ -304,13 +304,13 @@ export default function BustViewer({
           nozzle = new THREE.Group();
           const cone = new THREE.Mesh(
             new THREE.ConeGeometry(0.048, 0.13, 24),
-            new THREE.MeshStandardMaterial({ color: 0xb9c4d8, metalness: 0.9, roughness: 0.25 }),
+            new THREE.MeshStandardMaterial({ color: 0x8a8a86, metalness: 0.85, roughness: 0.3 }),
           );
           cone.rotation.x = Math.PI;
           cone.position.y = 0.065;
           const tip = new THREE.Mesh(
             new THREE.SphereGeometry(0.018, 14, 14),
-            new THREE.MeshBasicMaterial({ color: 0x6ea8ff }),
+            new THREE.MeshBasicMaterial({ color: 0x1e1e1c }),
           );
           nozzle.add(cone, tip);
           root.add(nozzle);
@@ -388,7 +388,7 @@ export default function BustViewer({
   }, [single, animatePrint, onError]);
 
   return (
-    <div className="relative h-full w-full">
+    <div className="relative h-full w-full bg-stage">
       <div
         ref={host}
         className="h-full w-full cursor-grab active:cursor-grabbing"
@@ -396,7 +396,7 @@ export default function BustViewer({
         aria-label="Gerçek 3D portre büst modeli etkileşimli önizlemesi"
       />
       {loading && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-secondary/40 text-xs text-muted">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stage/70 text-xs text-muted">
           3D büst modeli yükleniyor...
         </div>
       )}

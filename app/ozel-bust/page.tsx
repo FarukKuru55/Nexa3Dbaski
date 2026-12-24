@@ -56,7 +56,7 @@ export default function OzelBustPage() {
 
         <div className="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
           <div className="overflow-hidden rounded-xl border border-border bg-secondary/70">
-            <div className="relative aspect-[16/10] w-full bg-[#cfc9c0]">
+            <div className="relative aspect-[16/10] w-full bg-secondary">
               <Image
                 src={cover.src}
                 alt={cover.alt}
@@ -83,15 +83,15 @@ export default function OzelBustPage() {
             {occasions.join(" · ")}
           </p>
 
-          <div className="order-1 mt-1 flex flex-wrap items-center gap-x-5 gap-y-3 lg:order-3 lg:mt-7">
+          <div className="order-1 mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-5 lg:order-3 lg:mt-7">
             <a
               href="#tasarla"
-              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim sm:min-h-[48px] sm:flex-none sm:px-7"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-6 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim sm:min-h-[48px] sm:w-auto sm:shrink-0 sm:px-7"
             >
               Büstünü Tasarla
               <ArrowDown className="h-4 w-4" />
             </a>
-            <p className="text-sm tabular-nums text-muted">
+            <p className="text-center text-sm tabular-nums text-muted sm:text-left">
               Tekli büstler{" "}
               <span className="font-medium text-foreground">
                 {formatPrice(minPrice)}’den

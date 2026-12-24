@@ -68,7 +68,7 @@ export default function ProductCard({
         onPointerMove={tilt}
         onPointerLeave={untilt}
         style={{ transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))" }}
-        className="layer-texture relative aspect-[5/6] overflow-hidden rounded-[4px] bg-secondary shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out will-change-transform">
+        className="layer-texture relative aspect-[5/6] overflow-hidden rounded-[4px] bg-secondary shadow-[0_14px_32px_-22px_rgba(20,20,19,0.35)] transition-transform duration-200 ease-out will-change-transform">
         <Link
           href={`/urunler/${product.slug}`}
           className="absolute inset-0"

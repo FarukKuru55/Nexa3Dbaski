@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import GridBackground from "@/app/components/GridBackground";
 import AnnouncementBar from "@/app/components/AnnouncementBar";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
@@ -55,8 +54,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background" suppressHydrationWarning={true}>
-        <GridBackground />
-        <div className="relative z-10 flex flex-1 flex-col">
+        <div className="relative flex flex-1 flex-col">
           <AnnouncementBar />
           <Navbar />
           <main className="flex-1">{children}</main>
