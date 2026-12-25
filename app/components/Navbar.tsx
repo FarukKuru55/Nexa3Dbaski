@@ -10,6 +10,7 @@ import { openCart, openSearch, useStore } from "@/lib/store";
 const navLinks = [
   { label: "Mağaza", href: "/urunler" },
   { label: "Kişiye özel büst", href: "/ozel-bust" },
+  { label: "3D Tablo", href: "/ozel-tablo" },
   { label: "Atölye", href: "/#atolye" },
   { label: "İletişim", href: "/iletisim" },
 ];
@@ -44,14 +45,14 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-7 md:flex" aria-label="Ana menü">
+        <nav className="ml-4 hidden items-center gap-5 md:flex lg:ml-6 lg:gap-7" aria-label="Ana menü">
           {navLinks.map((l) => {
             const active = l.href === pathname || (l.href !== "/" && !l.href.includes("#") && pathname.startsWith(l.href));
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`text-[15px] transition-colors hover:text-foreground ${
+                className={`whitespace-nowrap text-[14px] transition-colors hover:text-foreground lg:text-[15px] ${
                   active ? "text-foreground" : "text-muted"
                 }`}
               >
@@ -64,13 +65,13 @@ export default function Navbar() {
         <div className="ml-auto flex items-center gap-1">
           <button
             onClick={openSearch}
-            className="hidden h-10 items-center gap-2 rounded-full border border-border px-4 text-sm text-muted transition-colors hover:border-accent/40 hover:text-foreground md:flex"
+            className="hidden h-10 items-center gap-2 rounded-full border border-border px-4 text-sm text-muted transition-colors hover:border-accent/40 hover:text-foreground lg:flex"
             aria-label="Ürün ara"
           >
             <Search className="h-4 w-4" />
             Ürün ara
           </button>
-          <button onClick={openSearch} className={`${iconBtn} md:hidden`} aria-label="Ürün ara">
+          <button onClick={openSearch} className={`${iconBtn} lg:hidden`} aria-label="Ürün ara">
             <Search className="h-5 w-5" />
           </button>
           <Link href="/favoriler" className={iconBtn} aria-label={`Favoriler (${favs.length})`}>

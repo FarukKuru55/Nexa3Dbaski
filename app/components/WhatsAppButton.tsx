@@ -22,8 +22,9 @@ export default function WhatsAppButton() {
     return () => clearTimeout(timer);
   }, []);
 
-  // /ozel-bust sayfasında mobilde altta sabit aksiyon çubuğu olduğu için çakışmayı önle
-  const hideOnMobile = pathname?.startsWith("/ozel-bust");
+  // Sabit mobil aksiyon çubuğu olan sayfalarda çakışmayı önle
+  const hideOnMobile =
+    pathname?.startsWith("/ozel-bust") || pathname?.startsWith("/ozel-tablo");
 
   return (
     <div

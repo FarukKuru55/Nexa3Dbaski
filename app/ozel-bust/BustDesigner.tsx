@@ -396,7 +396,7 @@ export default function BustDesigner() {
                   value={baseText}
                   onChange={(e) => setBaseText(e.target.value)}
                   maxLength={24}
-                  placeholder="Örn: Ayşe · 2026"
+                  placeholder="Örn: isim · 2026"
                   className={`${inputClass} mt-3`}
                 />
               </div>

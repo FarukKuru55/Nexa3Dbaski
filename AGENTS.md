@@ -12,7 +12,7 @@ Nexa3D Baskı (nexa3dbaski.com.tr), Samsun merkezli 3D baskı ve kişiye özel p
 ## Hizmetler ve iş modeli
 - **Katalog ürünleri:** Shopier üzerinden satılır (`data/products.json` içindeki `shopierLink`).
 - **`/ozel-bust` (kişiye özel portre büst):** Online ödeme YOK. Ön değerlendirme WhatsApp / Instagram DM üzerinden yapılır.
-- **`/ozel-tablo` (kişiye özel 3D kabartma HueForge tablo):** 24x24 cm, 650 TL'den başlayan fiyat, tarayıcıda canlı fotoğraf önizlemesi.
+- **`/ozel-tablo` (kişiye özel 3D kabartma HueForge tablo):** 24x24 cm 600 TL (+75 TL mat siyah çerçeve, 20x20 cm 450 TL / 24x32 cm 800 TL), otomatik 4 renkli önizleme + karakter/konsept talep formu (baskı öncesi 4 renkli tasarım onayı).
   - **Ödeme: Kart (Shopier) + Havale/EFT hibrit akış.** Kartla ödeme Shopier üzerinden, alternatif olarak Havale/EFT ile ödeme sunulur. İki yöntem de kullanıcıya açıkça gösterilir.
 - Telefon/WhatsApp numarası tek kaynaktan gelir: `data/bust.ts` içindeki `WHATSAPP_NUMBER`. Numarayı başka yere sabit yazma.
 

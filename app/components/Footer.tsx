@@ -39,6 +39,7 @@ export default function Footer() {
             <h4 className={heading}>Hizmetler</h4>
             <div className={col}>
               <Link href="/ozel-bust" className={link}>Kişiye özel 3D büst</Link>
+              <Link href="/ozel-tablo" className={link}>3D Tablo</Link>
               <Link href="/iletisim" className={link}>Özel baskı teklifi</Link>
               <Link href="/#atolye" className={link}>Nasıl çalışıyoruz</Link>
             </div>

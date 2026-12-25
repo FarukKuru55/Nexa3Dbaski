@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Hero from "@/app/components/Hero";
+import HueForgePromoBand from "@/app/components/HueForgePromoBand";
 import Collections from "@/app/components/Collections";
 import BustBand from "@/app/components/BustBand";
 import Workshop from "@/app/components/Workshop";
@@ -11,7 +12,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
+      <HueForgePromoBand />
+      <div className="mx-auto max-w-7xl px-4 pt-10 md:px-8 md:pt-14">
         <div className="layer-rule" />
       </div>
       <section className="mx-auto max-w-7xl px-4 pt-16 md:px-8 md:pt-24">

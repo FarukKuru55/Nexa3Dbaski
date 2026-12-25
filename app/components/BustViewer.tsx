@@ -74,14 +74,14 @@ function loadBustGeometry(): Promise<THREE.BufferGeometry> {
 
 function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#1e1e1c";
+  ctx.fillStyle = "#262522";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.strokeStyle = "rgba(242,239,233,0.14)";
   ctx.lineWidth = 3;
   ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
   if (!text.trim()) return;
   let size = 96;
-  ctx.fillStyle = "#f4f1ea";
+  ctx.fillStyle = "#f2efe9";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   do {
@@ -177,14 +177,14 @@ export default function BustViewer({
     if (single) {
       const bed = new THREE.Mesh(
         new THREE.CylinderGeometry(0.95, 0.95, 0.036, 80),
-        new THREE.MeshStandardMaterial({ color: 0xd9d3c9, roughness: 0.85, metalness: 0.0 }),
+        new THREE.MeshStandardMaterial({ color: 0x1c1b19, roughness: 0.8, metalness: 0.05 }),
       );
       bed.position.y = -0.02;
       root.add(bed);
 
       const bedRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.95, 0.005, 8, 96),
-        new THREE.MeshBasicMaterial({ color: 0x8f877c }),
+        new THREE.MeshBasicMaterial({ color: 0x8c7a66 }),
       );
       bedRing.rotation.x = Math.PI / 2;
       bedRing.position.y = -0.002;
@@ -215,7 +215,7 @@ export default function BustViewer({
     const applyVisuals = () => {
       items.forEach((it) => {
         const active = single || it.id === currentId;
-        it.bustMat.color.set(active ? currentColor : "#c9c3b9");
+        it.bustMat.color.set(active ? currentColor : "#3a3834");
         it.bustMat.emissive.set(0x000000);
         drawPlaque(it.canvas, active ? currentText : "", fontFamily);
         it.tex.needsUpdate = true;
@@ -263,7 +263,7 @@ export default function BustViewer({
           tex.anisotropy = 4;
 
           const plainMat = new THREE.MeshStandardMaterial({
-            color: 0x1e1e1c,
+            color: 0x262522,
             roughness: 0.7,
             metalness: 0.05,
           });
@@ -310,7 +310,7 @@ export default function BustViewer({
           cone.position.y = 0.065;
           const tip = new THREE.Mesh(
             new THREE.SphereGeometry(0.018, 14, 14),
-            new THREE.MeshBasicMaterial({ color: 0x1e1e1c }),
+            new THREE.MeshBasicMaterial({ color: 0xd4a373 }),
           );
           nozzle.add(cone, tip);
           root.add(nozzle);

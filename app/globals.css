@@ -2,9 +2,9 @@
 
 /*
   Nexa3D Baskı tasarım sistemi
-  Aydınlık, sıcak stüdyo/galeri teması: kırık beyaz zemin, beyaz yüzeyler,
-  kömür siyahı tipografi ve ince 1px çerçeveler. Kobalt yalnızca aktif
-  durumlarda ve "Önerilen" vurgusunda az miktarda kullanılır.
+  Koyu atölye / galeri teması: sıcak mat kömür zemin, hafif yükselen
+  yüzeyler, sıcak kemik beyazı tipografi ve ince 1px çerçeveler. Bronz vurgu
+  yalnızca "Önerilen" ve aktif renk halkasında kullanılır. Izgara ve glow yok.
 */
 
 :root {

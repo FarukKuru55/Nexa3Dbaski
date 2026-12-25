@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import BustDesigner from "./BustDesigner";
 import {
   bustFaqs,
@@ -10,6 +11,7 @@ import {
   formatPrice,
   occasions,
 } from "@/data/bust";
+import { hueforgeSizes } from "@/data/hueforge";
 
 export const metadata: Metadata = {
   title: "Kişiye özel 3D portre büst | Nexa3D Baskı",
@@ -24,6 +26,7 @@ export default function OzelBustPage() {
     alt: "Kişiye özel 3D portre büst örnekleri",
   };
   const minPrice = Math.min(...bustSizes.map((s) => s.price));
+  const tabloSize = hueforgeSizes.find((s) => s.popular) ?? hueforgeSizes[0];
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -121,6 +124,23 @@ export default function OzelBustPage() {
         </div>
 
         <BustDesigner />
+
+        <Link
+          href="/ozel-tablo"
+          className="group mt-6 flex flex-col gap-2 rounded-xl border border-border px-4 py-4 transition-colors duration-150 hover:border-line sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+        >
+          <span className="text-sm leading-relaxed text-muted">
+            Daha ekonomik bir kişiye özel hediye mi arıyorsunuz?{" "}
+            <span className="text-foreground">
+              Kendi fotoğrafınızdan {tabloSize.label.replace(" cm", "").replace(/ /g, "")} cm 3D Kabartma Tablo —{" "}
+              <span className="tabular-nums">{formatPrice(tabloSize.price)}</span>
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-foreground">
+            Hemen Dene
+            <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </section>
 
       {/* Neden Kişiye Özel? */}
