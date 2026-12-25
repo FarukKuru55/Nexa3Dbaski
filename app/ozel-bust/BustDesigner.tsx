@@ -126,7 +126,7 @@ export default function BustDesigner() {
   }
 
   const inputClass =
-    "w-full min-h-[48px] rounded-lg border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition-colors duration-150 placeholder:text-muted focus:border-accent";
+    "w-full min-h-[48px] rounded-lg border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition-colors duration-150 placeholder:text-muted focus:border-steel";
 
   const previewBody = (
     <>
@@ -152,7 +152,7 @@ export default function BustDesigner() {
         </>
       ) : (
         <>
-          <div className="h-[250px] sm:h-[300px]">
+          <div className="h-[250px] overflow-hidden rounded-lg border border-border sm:h-[300px]">
             <BustViewer
               sizeId={sizeId}
               text={baseText}
@@ -230,7 +230,7 @@ export default function BustDesigner() {
                     aria-current={active ? "step" : undefined}
                     className={`flex min-h-[44px] w-full items-center gap-2.5 rounded-lg border px-3 text-left text-sm transition-colors duration-150 ${
                       active
-                        ? "border-accent/60 bg-secondary text-foreground"
+                        ? "border-steel/60 bg-secondary text-foreground"
                         : "border-transparent text-muted hover:border-border hover:text-foreground"
                     }`}
                   >
@@ -239,7 +239,7 @@ export default function BustDesigner() {
                         active
                           ? "border-accent bg-accent font-semibold text-accent-ink"
                           : done
-                            ? "border-accent text-accent"
+                            ? "border-steel text-steel"
                             : "border-line text-muted"
                       }`}
                     >
@@ -273,10 +273,10 @@ export default function BustDesigner() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setSizeId(s.id)}
-                      className={`flex min-h-[76px] items-center justify-between gap-4 rounded-xl border px-4 py-4 text-left transition-colors duration-150 sm:px-5 ${
+                      className={`steel-panel flex min-h-[76px] items-center justify-between gap-4 rounded-xl px-4 py-4 text-left transition-colors duration-150 sm:px-5 ${
                         selected
-                          ? "border-accent bg-secondary"
-                          : "border-border bg-card hover:border-line"
+                          ? "border-steel bg-card"
+                          : "bg-secondary/70 hover:border-line"
                       }`}
                     >
                       <span className="min-w-0">
@@ -286,7 +286,7 @@ export default function BustDesigner() {
                           </span>
                           <span className="text-sm text-muted">{s.name}</span>
                           {s.popular && (
-                            <span className="text-xs font-medium text-bronze">
+                            <span className="text-xs font-medium text-steel">
                               · Önerilen
                             </span>
                           )}
@@ -326,10 +326,10 @@ export default function BustDesigner() {
                         role="radio"
                         aria-checked={selected}
                         onClick={() => setKind(k.id)}
-                        className={`min-h-[68px] rounded-xl border px-4 py-3.5 text-left transition-colors duration-150 ${
+                        className={`steel-panel min-h-[68px] rounded-xl px-4 py-3.5 text-left transition-colors duration-150 ${
                           selected
-                            ? "border-accent bg-secondary"
-                            : "border-border bg-card hover:border-line"
+                            ? "border-steel bg-card"
+                            : "bg-secondary/70 hover:border-line"
                         }`}
                       >
                         <span className="block text-[15px] font-medium text-foreground">
@@ -361,8 +361,8 @@ export default function BustDesigner() {
                         onClick={() => setFinishId(f.id)}
                         className={`flex min-h-[48px] items-center gap-2.5 rounded-lg border px-3 text-left text-xs font-medium transition-colors duration-150 ${
                           selected
-                            ? "border-accent bg-secondary text-foreground"
-                            : "border-border bg-card text-muted hover:border-line hover:text-foreground"
+                            ? "border-steel bg-card text-foreground"
+                            : "border-border bg-secondary/70 text-muted hover:border-line hover:text-foreground"
                         }`}
                       >
                         <span
@@ -454,8 +454,8 @@ export default function BustDesigner() {
                 />
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-border bg-secondary/60 p-4 text-sm text-muted">
-                <Camera className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <div className="steel-panel flex items-start gap-3 rounded-xl bg-secondary/70 p-4 text-sm text-muted">
+                <Camera className="mt-0.5 h-4 w-4 shrink-0 text-steel" />
                 <p>
                   Fotoğrafları bu sayfaya yüklemiyoruz. İyi ışık alan{" "}
                   <span className="text-foreground">1 adet tam önden</span> ve{" "}
@@ -515,17 +515,17 @@ export default function BustDesigner() {
               type="button"
               onClick={() => setMobilePreviewOpen((v) => !v)}
               aria-expanded={mobilePreviewOpen}
-              className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-border bg-secondary/60 px-4 text-sm font-medium text-foreground"
+              className="steel-panel flex min-h-[48px] w-full items-center justify-between rounded-xl bg-secondary/80 px-4 text-sm font-medium text-foreground"
             >
               <span>Canlı 3D önizleme ve özet</span>
               <ChevronDown
-                className={`h-4 w-4 text-muted transition-transform duration-150 ${
+                className={`h-4 w-4 text-steel transition-transform duration-150 ${
                   mobilePreviewOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
             {mobilePreviewOpen && (
-              <div className="mt-3 rounded-xl border border-border bg-secondary p-4">
+              <div className="steel-panel mt-3 rounded-xl bg-secondary p-4">
                 {previewBody}
               </div>
             )}
@@ -537,7 +537,7 @@ export default function BustDesigner() {
           className="hidden lg:sticky lg:top-24 lg:block lg:self-start"
           aria-label="Canlı sipariş önizlemesi"
         >
-          <div className="rounded-xl border border-border bg-secondary/80 p-6">
+          <div className="steel-panel rounded-xl bg-secondary p-6">
             <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
               <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
                 Canlı Önizleme

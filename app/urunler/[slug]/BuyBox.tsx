@@ -31,13 +31,13 @@ export default function BuyBox({ product }: { product: Product }) {
 
   return (
     <div className="mt-6">
-      <p className="flex items-baseline gap-3">
-        <span className="text-3xl font-semibold tabular-nums">{price}</span>
+      <p className="flex flex-wrap items-baseline gap-3">
+        <span className="text-3xl font-semibold tabular-nums text-foreground">{price}</span>
         {product.oldPrice && !option && (
           <span className="text-lg tabular-nums text-muted line-through">{product.oldPrice}</span>
         )}
         {product.discountBadge && !option && (
-          <span className="rounded-full bg-foreground px-2.5 py-1 text-xs font-semibold text-background">
+          <span className="rounded-md bg-accent px-2.5 py-1 text-xs font-semibold tabular-nums text-accent-ink">
             {product.discountBadge.replace("İndirim", "indirim")}
           </span>
         )}
@@ -46,70 +46,86 @@ export default function BuyBox({ product }: { product: Product }) {
       {options.length > 0 && (
         <fieldset className="mt-6">
           <legend className="mb-2 text-sm text-muted">Seçenek</legend>
-          <div className="flex gap-2" role="radiogroup">
+          <div className="flex gap-2.5" role="radiogroup">
             {options.map((o, i) => (
               <button
                 key={o.label}
+                type="button"
                 role="radio"
                 aria-checked={i === optIdx}
                 onClick={() => setOptIdx(i)}
-                className={`flex-1 rounded-lg border px-4 py-3 text-left transition-colors ${
-                  i === optIdx ? "border-accent bg-accent/10" : "border-border hover:border-accent/40"
+                className={`steel-panel flex-1 rounded-xl px-4 py-3 text-left transition-colors ${
+                  i === optIdx
+                    ? "border-steel bg-card"
+                    : "bg-secondary/70 hover:border-line"
                 }`}
               >
                 <span className="block text-sm text-muted">{o.label}</span>
-                <span className="block text-lg font-semibold tabular-nums">{o.price}</span>
+                <span className="block text-lg font-semibold tabular-nums text-foreground">
+                  {o.price}
+                </span>
               </button>
             ))}
           </div>
         </fieldset>
       )}
 
-      <div className="mt-6 flex gap-3">
-        <div className="flex h-13 items-center rounded-full border border-border">
+      <div className="mt-6 flex gap-2.5">
+        <div className="flex h-12 items-center rounded-lg border border-border bg-secondary">
           <button
+            type="button"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             aria-label="Adedi azalt"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+            className="flex h-11 w-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-card"
           >
             <Minus className="h-4 w-4" />
           </button>
-          <span className="w-8 text-center tabular-nums" aria-live="polite">{qty}</span>
+          <span className="w-8 text-center text-sm font-medium tabular-nums" aria-live="polite">
+            {qty}
+          </span>
           <button
+            type="button"
             onClick={() => setQty((q) => Math.min(20, q + 1))}
             aria-label="Adedi artır"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+            className="flex h-11 w-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-card"
           >
             <Plus className="h-4 w-4" />
           </button>
         </div>
         <button
+          type="button"
           onClick={() => addToCart(product.slug, option?.label, qty)}
-          className={`h-13 flex-1 rounded-full text-base font-semibold transition-colors ${
+          className={`h-12 flex-1 rounded-lg text-[15px] font-semibold transition-colors ${
             shopier
-              ? "border border-line text-foreground hover:border-foreground/50 hover:bg-foreground/[0.04]"
+              ? "border border-line bg-secondary/70 text-foreground hover:border-steel hover:text-steel"
               : "bg-accent text-accent-ink hover:bg-accent-dim"
           }`}
         >
           Sepete ekle
         </button>
         <button
+          type="button"
           onClick={() => toggleFav(product.slug)}
           aria-pressed={fav}
           aria-label={fav ? "Favorilerden çıkar" : "Favorilere ekle"}
-          className="flex h-13 w-13 items-center justify-center rounded-full border border-border transition-colors hover:border-accent/50"
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+            fav
+              ? "border-steel bg-card"
+              : "border-border bg-secondary/70 hover:border-line"
+          }`}
         >
-          <Heart className={`h-5 w-5 ${fav ? "fill-accent text-accent" : ""}`} />
+          <Heart className={`h-5 w-5 ${fav ? "fill-steel text-steel" : "text-foreground"}`} />
         </button>
       </div>
 
-      <div className="mt-3 flex flex-col gap-2">
+      {/* Hibrit Ödeme Kutusu: Kart (Shopier) + Havale/EFT */}
+      <div className="steel-panel mt-4 flex flex-col gap-2.5 rounded-xl bg-secondary p-4">
         {shopier && (
           <a
             href={shopier}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-13 items-center justify-center gap-2 rounded-full bg-accent text-base font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+            className="flex h-12 items-center justify-center gap-2 rounded-lg bg-accent text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
           >
             Kart ile Güvenli Öde
             <span className="text-sm font-normal text-accent-ink/70">· Shopier</span>
@@ -119,23 +135,23 @@ export default function BuyBox({ product }: { product: Product }) {
           href={havale}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 items-center justify-center rounded-full border border-line text-[15px] font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-foreground/[0.04]"
+          className="flex h-11 items-center justify-center rounded-lg border border-line bg-card/60 text-sm font-medium text-foreground transition-colors hover:border-steel hover:text-steel"
         >
           Havale / EFT ile Sipariş Ver
         </a>
+        <p className="pt-1 text-xs leading-relaxed text-muted">
+          Havale / EFT seçeneğinde sipariş özetiniz WhatsApp’tan iletilir, IBAN bilgisi yanıt olarak
+          gönderilir.{" "}
+          <a
+            href={ask}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline decoration-steel/70 underline-offset-4 hover:text-steel"
+          >
+            Ürün hakkında soru sor
+          </a>
+        </p>
       </div>
-
-      <p className="mt-3 text-[13px] leading-relaxed text-muted">
-        Havale / EFT seçeneğinde sipariş özetiniz WhatsApp’tan iletilir, IBAN bilgisi size yanıt olarak gönderilir.{" "}
-        <a
-          href={ask}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-foreground underline decoration-line underline-offset-4 hover:decoration-foreground"
-        >
-          Ürün hakkında soru sor
-        </a>
-      </p>
     </div>
   );
 }

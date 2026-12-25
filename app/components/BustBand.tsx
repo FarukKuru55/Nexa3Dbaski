@@ -10,24 +10,24 @@ const processSteps = [
   },
   {
     number: "02",
-    title: "Modelleme",
-    desc: "Saç dokusu, mimik ve gözlük gibi detayları koruyarak dijital 3D portrenizi sıfırdan hazırlayalım.",
+    title: "Modelleme & Onay",
+    desc: "Saç dokusu, mimik ve gözlük gibi detayları koruyarak dijital 3D portrenizi sıfırdan hazırlayıp onayınıza sunalım.",
   },
   {
     number: "03",
-    title: "Baskı",
+    title: "Katmanlı Baskı",
     desc: "Onaylanan modeli katman katman basıp kalite kontrol sonrası özenli paketle adresinize ulaştıralım.",
   },
 ];
 
 export default function BustBand() {
   return (
-    <section className="border-y border-border bg-secondary/50">
+    <section className="border-y border-border bg-secondary/60">
       <div className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
         {/* Nasıl Çalışır? */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
               Büst Üretim Süreci
             </p>
             <h2 className="mt-2 text-3xl tracking-[-0.03em] md:text-4xl">
@@ -40,13 +40,16 @@ export default function BustBand() {
           </p>
         </div>
 
-        <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
+        <ol className="steel-panel mt-8 grid gap-px overflow-hidden rounded-xl bg-border md:grid-cols-3">
           {processSteps.map((step) => (
-            <li key={step.number} className="bg-card p-6 sm:p-7">
-              <span className="font-mono text-xs font-medium tabular-nums text-accent">
-                {step.number}
-              </span>
-              <h3 className="mt-3 text-xl font-medium tracking-[-0.02em] text-foreground">
+            <li key={step.number} className="bg-card/80 p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-medium tabular-nums text-steel">
+                  {step.number}
+                </span>
+                <span aria-hidden="true" className="h-px w-8 bg-border" />
+              </div>
+              <h3 className="mt-4 text-xl font-medium tracking-[-0.02em] text-foreground">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{step.desc}</p>
@@ -69,7 +72,7 @@ export default function BustBand() {
             </p>
             <Link
               href="/ozel-bust#tasarla"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/[0.04]"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-steel hover:text-steel"
             >
               Özel Çalışma İçin Bilgi Al
               <ArrowRight className="h-4 w-4" />
@@ -80,7 +83,7 @@ export default function BustBand() {
             {bustCustomTypes.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-border bg-card p-5"
+                className="steel-panel rounded-xl bg-card/70 p-5"
               >
                 <h4 className="text-base font-medium text-foreground">{item.title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>

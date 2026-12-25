@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import AnnouncementBar from "@/app/components/AnnouncementBar";
@@ -18,16 +18,9 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const title = "Nexa3D Baskı | Samsun 3D baskı, dekor ve kişiye özel hediyeler";
+const title = "Nexa3D Baskı | Samsun 3D baskı, portre büst ve 3D kabartma tablo";
 const description =
-  "Samsun'da tasarlanıp basılan vazolar, saksılar, kişiye özel hediyeler ve fotoğraftan 3D portre büst. Hızlı teslimat, Türkiye'ye kargo.";
+  "Samsun'da tasarlanıp basılan 3D dekor ürünleri, fotoğraftan kişiye özel 3D portre büst, 4 renkli 3D kabartma tablo ve STL/STEP özel baskı. Türkiye'ye kargo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,7 +45,7 @@ export default function RootLayout({
     <html
       lang="tr"
       data-scroll-behavior="smooth"
-      className={`${bricolage.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background" suppressHydrationWarning={true}>
         <div className="relative flex flex-1 flex-col">

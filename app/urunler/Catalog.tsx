@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import ProductCard from "@/app/components/ProductCard";
@@ -23,7 +24,9 @@ export default function Catalog() {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const initialCat = params.get("kategori");
-  const [cat, setCat] = useState<string>(initialCat && categories.includes(initialCat) ? initialCat : "Tümü");
+  const [cat, setCat] = useState<string>(
+    initialCat && categories.includes(initialCat) ? initialCat : "Tümü",
+  );
   const [sort, setSort] = useState<Sort>("onerilen");
   const [maxPrice, setMaxPrice] = useState(MAX);
 
@@ -60,25 +63,31 @@ export default function Catalog() {
   }
 
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-sm transition-colors ${
+    `min-h-[38px] rounded-lg border px-3.5 py-2 text-sm transition-colors ${
       active
-        ? "border-accent bg-accent text-accent-ink font-semibold"
-        : "border-border text-foreground hover:border-accent/50"
+        ? "border-accent bg-accent font-semibold text-accent-ink"
+        : "border-border bg-secondary/70 text-foreground/85 hover:border-steel/60 hover:text-foreground"
     }`;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-8 pt-10 md:px-8 md:pt-16">
+    <section className="mx-auto max-w-7xl px-4 pb-8 pt-8 md:px-8 md:pt-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-5xl md:text-7xl">Mağaza</h1>
-        <p className="text-muted" aria-live="polite">
+        <div>
+          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
+            Atölye Kataloğu
+          </p>
+          <h1 className="mt-2 text-4xl tracking-[-0.04em] sm:text-5xl md:text-6xl">Mağaza</h1>
+        </div>
+        <p className="text-sm tabular-nums text-muted" aria-live="polite">
           {list.length} ürün
         </p>
       </div>
-      <div className="layer-rule mt-8" />
+      <div className="layer-rule mt-7" />
 
-      <div className="mt-8 grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
+      <div className="mt-7 grid gap-3 md:grid-cols-[1fr_auto] md:items-center">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             value={q}
             onChange={(e) => {
@@ -87,16 +96,17 @@ export default function Catalog() {
             }}
             placeholder="Ürün ara"
             aria-label="Ürün ara"
-            className="h-12 w-full rounded-full border border-border bg-secondary pl-12 pr-11 text-base outline-none transition-colors placeholder:text-muted focus:border-accent"
+            className="h-12 w-full rounded-lg border border-border bg-secondary pl-11 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-muted focus:border-steel"
           />
           {q && (
             <button
+              type="button"
               onClick={() => {
                 setQ("");
                 syncUrl("", cat);
               }}
               aria-label="Aramayı temizle"
-              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg hover:bg-card"
             >
               <X className="h-4 w-4" />
             </button>
@@ -107,7 +117,7 @@ export default function Catalog() {
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
           aria-label="Sıralama"
-          className="h-12 rounded-full border border-border bg-secondary px-5 text-sm outline-none focus:border-accent"
+          className="h-12 w-full rounded-lg border border-border bg-secondary px-4 text-sm text-foreground outline-none focus:border-steel md:w-auto"
         >
           {Object.entries(sortLabels).map(([v, l]) => (
             <option key={v} value={v}>
@@ -117,11 +127,12 @@ export default function Catalog() {
         </select>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Kategori">
           {["Tümü", ...categories].map((c) => (
             <button
               key={c}
+              type="button"
               aria-pressed={cat === c}
               onClick={() => {
                 setCat(c);
@@ -134,9 +145,12 @@ export default function Catalog() {
           ))}
         </div>
 
-        <label className="flex items-center gap-3 text-sm text-muted">
+        <label className="flex max-w-full flex-wrap items-center gap-3 text-sm text-muted">
           <span className="whitespace-nowrap">
-            En fazla <span className="font-semibold tabular-nums text-foreground">{formatTL(maxPrice)}</span>
+            En fazla{" "}
+            <span className="font-semibold tabular-nums text-foreground">
+              {formatTL(maxPrice)}
+            </span>
           </span>
           <input
             type="range"
@@ -146,12 +160,16 @@ export default function Catalog() {
             value={maxPrice}
             onChange={(e) => setMaxPrice(Number(e.target.value))}
             aria-label="En yüksek fiyat"
-            className="w-40 accent-[var(--color-accent)]"
+            className="z-scrubber w-36 sm:w-40"
           />
         </label>
 
         {filtersActive && (
-          <button onClick={reset} className="text-sm text-muted underline underline-offset-4 hover:text-accent">
+          <button
+            type="button"
+            onClick={reset}
+            className="text-sm text-muted underline decoration-line underline-offset-4 hover:text-steel"
+          >
             Filtreleri temizle
           </button>
         )}
@@ -164,18 +182,25 @@ export default function Catalog() {
           ))}
         </div>
       ) : (
-        <div className="mx-auto mt-20 max-w-md text-center">
-          <p className="text-2xl">Aramanızla eşleşen ürün yok</p>
-          <p className="mt-3 text-muted">
+        <div className="steel-panel mx-auto mt-16 max-w-md rounded-xl bg-secondary p-8 text-center">
+          <p className="text-xl font-medium text-foreground">Aramanızla eşleşen ürün yok</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
             Filtreleri gevşetmeyi deneyin. Aradığınız bir ürün yoksa özel baskı olarak üretebiliriz.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
-            <button onClick={reset} className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink hover:bg-accent-dim">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={reset}
+              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-accent-dim"
+            >
               Filtreleri temizle
             </button>
-            <a href="/iletisim" className="rounded-full border border-line px-6 py-3 text-sm hover:border-accent hover:text-accent">
+            <Link
+              href="/iletisim"
+              className="rounded-lg border border-line px-5 py-2.5 text-sm text-foreground hover:border-steel hover:text-steel"
+            >
               Teklif iste
-            </a>
+            </Link>
           </div>
         </div>
       )}

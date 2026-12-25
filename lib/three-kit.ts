@@ -18,12 +18,16 @@ type Options = {
   target: [number, number, number];
 };
 
-/** Şeffaf arka planlı, ortam ışıklı, imleçle döndürülebilir basit bir sahne kurar. WebGL yoksa hata fırlatır. */
+/** Şeffaf arka planlı, fırçalanmış çelik stüdyo ışıklı sahne. WebGL yoksa hata fırlatır. */
 export function createStage(container: HTMLElement, o: Options): Stage {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 1.02;
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;";
   container.appendChild(renderer.domElement);
 
@@ -31,16 +35,18 @@ export function createStage(container: HTMLElement, o: Options): Stage {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.5;
+  scene.environmentIntensity = 0.48;
 
-  // Yumuşak üst-yan stüdyo ışığı: koyu zeminde açık büstlerin formu net okunur
-  const key = new THREE.DirectionalLight(0xfff3e6, 1.8);
-  key.position.set(2.6, 5.5, 3.6);
+  // Nötr-soğuk atölye ışığı: koyu gece çeliği zeminde tüm filament renkleri yüksek kontrastlı görünür
+  const key = new THREE.DirectionalLight(0xf7faff, 1.85);
+  key.position.set(2.6, 5.4, 3.8);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffe9d2, 0.55);
+
+  const rim = new THREE.DirectionalLight(0xbfd4ec, 0.65);
   rim.position.set(-4, 3, -3);
   scene.add(rim);
-  const ambient = new THREE.HemisphereLight(0xfff8ef, 0x1a1917, 0.3);
+
+  const ambient = new THREE.HemisphereLight(0xf0f5fb, 0x0d1422, 0.32);
   scene.add(ambient);
 
   const camera = new THREE.PerspectiveCamera(o.fov ?? 32, 1, 0.1, 50);
@@ -125,15 +131,15 @@ function disposeMaterial(m: THREE.Material) {
   m.dispose();
 }
 
-/** Nesnenin altındaki yumuşak temas gölgesi (koyu stüdyo zemini için). */
+/** Nesnenin altındaki yumuşak temas gölgesi (derin gece çeliği sahnesi için). */
 export function shadowPlane(radius: number) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const ctx = c.getContext("2d")!;
   const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(0,0,0,0.7)");
-  g.addColorStop(0.45, "rgba(0,0,0,0.3)");
-  g.addColorStop(1, "rgba(0,0,0,0)");
+  g.addColorStop(0, "rgba(2,5,12,0.78)");
+  g.addColorStop(0.48, "rgba(2,5,12,0.34)");
+  g.addColorStop(1, "rgba(2,5,12,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   const tex = new THREE.CanvasTexture(c);

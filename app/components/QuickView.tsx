@@ -33,7 +33,7 @@ function QuickViewPanel({ product }: { product: Product }) {
       aria-label={`${product.name} hızlı bakış`}
     >
       <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeQuickView} />
-      <div className="anim-pop relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-border bg-background md:grid-cols-2">
+      <div className="anim-pop steel-panel relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl bg-background md:grid-cols-2">
         <button
           onClick={closeQuickView}
           aria-label="Kapat"
@@ -80,7 +80,7 @@ function QuickViewPanel({ product }: { product: Product }) {
               <span className="tabular-nums text-muted line-through">{product.oldPrice}</span>
             )}
           </p>
-          <p className="line-clamp-5 font-serif text-[17px] leading-relaxed text-foreground/85">
+          <p className="line-clamp-5 text-[15px] leading-relaxed text-foreground/80">
             {product.description}
           </p>
 
@@ -107,7 +107,7 @@ function QuickViewPanel({ product }: { product: Product }) {
             <div className="flex gap-2">
               <button
                 onClick={() => addToCart(product.slug, option?.label)}
-                className="h-12 flex-1 rounded-full bg-accent text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+                className="h-12 flex-1 rounded-lg bg-accent text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
               >
                 Sepete ekle
               </button>

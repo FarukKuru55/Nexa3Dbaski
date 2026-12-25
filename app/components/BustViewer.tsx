@@ -74,14 +74,14 @@ function loadBustGeometry(): Promise<THREE.BufferGeometry> {
 
 function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#262522";
+  ctx.fillStyle = "#131e2f";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "rgba(242,239,233,0.14)";
+  ctx.strokeStyle = "rgba(180,198,224,0.22)";
   ctx.lineWidth = 3;
   ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
   if (!text.trim()) return;
   let size = 96;
-  ctx.fillStyle = "#f2efe9";
+  ctx.fillStyle = "#e8eef7";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   do {
@@ -95,6 +95,7 @@ type Api = {
   select: (id: string) => void;
   setText: (t: string) => void;
   setColor: (hex: string) => void;
+  setProgress: (p: number | null) => void;
 };
 
 export default function BustViewer({
@@ -103,6 +104,9 @@ export default function BustViewer({
   single = false,
   color = "#f4f4f2",
   animatePrint = false,
+  /** null: otomatik baskı animasyonu, 0..1: manuel Z-ekseni katman tarama */
+  manualProgress = null,
+  onProgress,
   onError,
 }: {
   sizeId: string;
@@ -110,12 +114,19 @@ export default function BustViewer({
   single?: boolean;
   color?: string;
   animatePrint?: boolean;
+  manualProgress?: number | null;
+  onProgress?: (p: number) => void;
   onError?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
-  const initial = useRef({ sizeId, text, color });
+  const initial = useRef({ sizeId, text, color, manualProgress });
+  const onProgressRef = useRef(onProgress);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    onProgressRef.current = onProgress;
+  }, [onProgress]);
 
   useEffect(() => {
     initial.current.sizeId = sizeId;
@@ -131,6 +142,11 @@ export default function BustViewer({
     initial.current.color = color;
     api.current?.setColor(color);
   }, [color]);
+
+  useEffect(() => {
+    initial.current.manualProgress = manualProgress;
+    api.current?.setProgress(manualProgress);
+  }, [manualProgress]);
 
   useEffect(() => {
     const el = host.current;
@@ -150,8 +166,8 @@ export default function BustViewer({
 
     const { scene, controls, camera } = stage;
 
-    // Yüz hatlarını ve gölgeleri netleştiren yumuşak dolgu ışığı (kontrast için düşük tutulur)
-    const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.18);
+    // Yüz hatlarını netleştiren yumuşak yan dolgu ışığı
+    const fillLight = new THREE.DirectionalLight(0xeef4fc, 0.22);
     fillLight.position.set(-2.6, 1.6, 3.2);
     scene.add(fillLight);
 
@@ -162,7 +178,7 @@ export default function BustViewer({
       controls.maxAzimuthAngle = 0.95;
     } else {
       controls.autoRotate = !stage.reduced;
-      controls.autoRotateSpeed = 0.85;
+      controls.autoRotateSpeed = 0.75;
     }
 
     const fontFamily = getComputedStyle(document.body).fontFamily || "sans-serif";
@@ -174,30 +190,44 @@ export default function BustViewer({
     root.position.x = single ? 0 : -0.25;
     scene.add(root);
 
+    // Tekli Hero sahnesinde fare hareketine yumuşak paralaks tepkisi veren iç grup
+    const parallaxGroup = new THREE.Group();
+    root.add(parallaxGroup);
+
     if (single) {
+      // Fırçalanmış koyu çelik baskı tablası
       const bed = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.95, 0.95, 0.036, 80),
-        new THREE.MeshStandardMaterial({ color: 0x1c1b19, roughness: 0.8, metalness: 0.05 }),
+        new THREE.CylinderGeometry(0.96, 0.98, 0.038, 80),
+        new THREE.MeshStandardMaterial({ color: 0x0e1524, roughness: 0.55, metalness: 0.35 }),
       );
       bed.position.y = -0.02;
-      root.add(bed);
+      parallaxGroup.add(bed);
 
+      // Teknik çelik kalibrasyon halkaları (#7FA6D1 dış halka + sönük iç halka)
       const bedRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.95, 0.005, 8, 96),
-        new THREE.MeshBasicMaterial({ color: 0x8c7a66 }),
+        new THREE.TorusGeometry(0.955, 0.0055, 8, 96),
+        new THREE.MeshBasicMaterial({ color: 0x7fa6d1 }),
       );
       bedRing.rotation.x = Math.PI / 2;
-      bedRing.position.y = -0.002;
-      root.add(bedRing);
+      bedRing.position.y = -0.001;
+      parallaxGroup.add(bedRing);
+
+      const innerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.68, 0.003, 6, 72),
+        new THREE.MeshBasicMaterial({ color: 0x2a3b55 }),
+      );
+      innerRing.rotation.x = Math.PI / 2;
+      innerRing.position.y = -0.001;
+      parallaxGroup.add(innerRing);
     }
 
-    root.add(shadowPlane(single ? 1.25 : 4.2));
+    parallaxGroup.add(shadowPlane(single ? 1.25 : 4.2));
 
     let disposed = false;
     let instanceGeo: THREE.BufferGeometry | null = null;
     let totalIdx = 0;
     let nozzle: THREE.Group | null = null;
-    const shouldAnimate = animatePrint && single && !stage.reduced;
+    const canScrubOrAnimate = animatePrint && single;
     const singleScale = 1.65;
     const plinthH = 0.16;
 
@@ -211,15 +241,42 @@ export default function BustViewer({
     let currentId = initial.current.sizeId;
     let currentText = initial.current.text;
     let currentColor = initial.current.color;
+    let currentManual: number | null = initial.current.manualProgress;
 
     const applyVisuals = () => {
       items.forEach((it) => {
         const active = single || it.id === currentId;
-        it.bustMat.color.set(active ? currentColor : "#3a3834");
+        it.bustMat.color.set(active ? currentColor : "#273347");
         it.bustMat.emissive.set(0x000000);
         drawPlaque(it.canvas, active ? currentText : "", fontFamily);
         it.tex.needsUpdate = true;
       });
+    };
+
+    const applyLayerProgress = (p: number, timeForAngle: number) => {
+      if (!instanceGeo) return;
+      const clamped = Math.min(1, Math.max(0, p));
+      if (clamped >= 0.999) {
+        instanceGeo.setDrawRange(0, totalIdx);
+      } else {
+        const drawTris = Math.floor((clamped * totalIdx) / 3);
+        instanceGeo.setDrawRange(0, drawTris * 3);
+      }
+      if (nozzle) {
+        if (clamped > 0.005 && clamped < 0.995) {
+          nozzle.visible = true;
+          nozzle.scale.setScalar(1);
+          const [rx, rz] = sampleContour(clamped);
+          const angle = timeForAngle;
+          nozzle.position.set(
+            Math.cos(angle) * rx * singleScale,
+            (plinthH + clamped) * singleScale,
+            Math.sin(angle) * rz * singleScale,
+          );
+        } else if (currentManual !== null) {
+          nozzle.visible = false;
+        }
+      }
     };
 
     api.current = {
@@ -235,10 +292,17 @@ export default function BustViewer({
         currentColor = hex;
         applyVisuals();
       },
+      setProgress: (p) => {
+        currentManual = p;
+        if (p !== null) {
+          applyLayerProgress(p, p * 44);
+        }
+      },
     };
 
     let printStart = -1;
-    const DURATION = 2.6;
+    let lastReported = -1;
+    const DURATION = 2.8;
 
     loadBustGeometry()
       .then((masterGeo) => {
@@ -263,14 +327,14 @@ export default function BustViewer({
           tex.anisotropy = 4;
 
           const plainMat = new THREE.MeshStandardMaterial({
-            color: 0x262522,
-            roughness: 0.7,
-            metalness: 0.05,
+            color: 0x131e2f,
+            roughness: 0.6,
+            metalness: 0.16,
           });
           const faceMat = new THREE.MeshStandardMaterial({
             map: tex,
-            roughness: 0.55,
-            metalness: 0.05,
+            roughness: 0.52,
+            metalness: 0.1,
           });
           const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.68, plinthH, 0.54), [
             plainMat,
@@ -296,30 +360,43 @@ export default function BustViewer({
           bust.position.y = plinthH;
 
           g.add(plinth, bust);
-          root.add(g);
+          parallaxGroup.add(g);
           items.push({ id: s.id, bustMat, canvas, tex });
         });
 
-        if (shouldAnimate) {
+        if (canScrubOrAnimate) {
           nozzle = new THREE.Group();
+          const collar = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.056, 0.056, 0.05, 24),
+            new THREE.MeshStandardMaterial({ color: 0x1c2b42, metalness: 0.6, roughness: 0.35 }),
+          );
+          collar.position.y = 0.14;
           const cone = new THREE.Mesh(
-            new THREE.ConeGeometry(0.048, 0.13, 24),
-            new THREE.MeshStandardMaterial({ color: 0x8a8a86, metalness: 0.85, roughness: 0.3 }),
+            new THREE.ConeGeometry(0.05, 0.12, 24),
+            new THREE.MeshStandardMaterial({ color: 0xbcc8db, metalness: 0.88, roughness: 0.24 }),
           );
           cone.rotation.x = Math.PI;
-          cone.position.y = 0.065;
+          cone.position.y = 0.06;
           const tip = new THREE.Mesh(
-            new THREE.SphereGeometry(0.018, 14, 14),
-            new THREE.MeshBasicMaterial({ color: 0xd4a373 }),
+            new THREE.SphereGeometry(0.017, 14, 14),
+            new THREE.MeshBasicMaterial({ color: 0x7fa6d1 }),
           );
-          nozzle.add(cone, tip);
-          root.add(nozzle);
-          instanceGeo.setDrawRange(0, 0);
+          nozzle.add(collar, cone, tip);
+          parallaxGroup.add(nozzle);
+
+          if (currentManual !== null) {
+            applyLayerProgress(currentManual, currentManual * 44);
+          } else if (stage.reduced) {
+            instanceGeo.setDrawRange(0, totalIdx);
+            nozzle.visible = false;
+            onProgressRef.current?.(1);
+          } else {
+            instanceGeo.setDrawRange(0, 0);
+          }
         } else {
           instanceGeo.setDrawRange(0, totalIdx);
         }
 
-        // Güncel prop değerlerini uygula
         currentId = initial.current.sizeId;
         currentText = initial.current.text;
         currentColor = initial.current.color;
@@ -335,13 +412,43 @@ export default function BustViewer({
 
     const totalW = single ? 2.15 : 5.4;
     let interacted = false;
+    let pointerDragging = false;
+    let targetPx = 0;
+    let targetPy = 0;
+
     const onDown = () => {
       interacted = true;
+      pointerDragging = true;
       controls.autoRotate = false;
     };
-    el.addEventListener("pointerdown", onDown);
+    const onUp = () => {
+      pointerDragging = false;
+    };
+    const parallaxScope = (single ? el.closest("section") : null) ?? el;
+    const onMove = (e: Event) => {
+      if (!single || stage.reduced || pointerDragging) return;
+      const pe = e as PointerEvent;
+      if (pe.pointerType !== "mouse") return;
+      const rect = parallaxScope.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((pe.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((pe.clientY - rect.top) / rect.height) * 2 - 1;
+      targetPx = Math.max(-1, Math.min(1, nx));
+      targetPy = Math.max(-1, Math.min(1, ny));
+    };
+    const onLeave = () => {
+      targetPx = 0;
+      targetPy = 0;
+    };
 
-    stage.onFrame((t) => {
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
+    if (single) {
+      parallaxScope.addEventListener("pointermove", onMove);
+      parallaxScope.addEventListener("pointerleave", onLeave);
+    }
+
+    stage.onFrame((t, dt) => {
       const h = Math.tan((camera.fov * Math.PI) / 360);
       const minDist = single ? 3.85 : 5.1;
       const dist = Math.max(totalW / 2 / (h * camera.aspect), minDist);
@@ -350,30 +457,40 @@ export default function BustViewer({
         camera.position.copy(controls.target).addScaledVector(dir, dist);
       }
 
+      if (single && !stage.reduced) {
+        const smooth = 1 - Math.exp(-Math.min(dt, 0.05) * 4.5);
+        const goalRotY = pointerDragging ? 0 : targetPx * 0.22;
+        const goalRotX = pointerDragging ? 0 : targetPy * 0.075;
+        parallaxGroup.rotation.y += (goalRotY - parallaxGroup.rotation.y) * smooth;
+        parallaxGroup.rotation.x += (goalRotX - parallaxGroup.rotation.x) * smooth;
+      }
+
       if (!single) {
         if (!interacted && !stage.reduced) root.rotation.y = Math.sin(t * 0.45) * 0.35;
         else if (interacted) root.rotation.y *= 0.96;
       }
 
-      if (shouldAnimate && instanceGeo && nozzle) {
+      if (canScrubOrAnimate && instanceGeo && nozzle && currentManual === null && !stage.reduced) {
         if (printStart < 0) printStart = t;
         const p = Math.min(1, (t - printStart) / DURATION);
         if (p < 1) {
           const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          const drawTris = Math.max(1, Math.floor((e * totalIdx) / 3));
-          instanceGeo.setDrawRange(0, drawTris * 3);
-          const [rx, rz] = sampleContour(e);
-          const angle = t * 30;
-          nozzle.position.set(
-            Math.cos(angle) * rx * singleScale,
-            (plinthH + e) * singleScale,
-            Math.sin(angle) * rz * singleScale,
-          );
-        } else if (nozzle.visible) {
-          instanceGeo.setDrawRange(0, totalIdx);
-          nozzle.position.y += 0.045;
-          nozzle.scale.multiplyScalar(0.9);
-          if (nozzle.scale.x < 0.05) nozzle.visible = false;
+          applyLayerProgress(e, t * 28);
+          if (Math.abs(e - lastReported) >= 0.012) {
+            lastReported = e;
+            onProgressRef.current?.(e);
+          }
+        } else {
+          if (lastReported < 1) {
+            lastReported = 1;
+            onProgressRef.current?.(1);
+          }
+          if (nozzle.visible) {
+            instanceGeo.setDrawRange(0, totalIdx);
+            nozzle.position.y += 0.045;
+            nozzle.scale.multiplyScalar(0.9);
+            if (nozzle.scale.x < 0.05) nozzle.visible = false;
+          }
         }
       }
     });
@@ -382,6 +499,11 @@ export default function BustViewer({
       disposed = true;
       api.current = null;
       el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      if (single) {
+        parallaxScope.removeEventListener("pointermove", onMove);
+        parallaxScope.removeEventListener("pointerleave", onLeave);
+      }
       items.forEach((it) => it.tex.dispose());
       stage.dispose();
     };
@@ -395,9 +517,25 @@ export default function BustViewer({
         role="img"
         aria-label="Gerçek 3D portre büst modeli etkileşimli önizlemesi"
       />
+      {/* 4 köşe teknik kalibrasyon işaretleri (+) */}
+      {single && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 flex flex-col justify-between text-[13px] font-light leading-none text-steel/55 select-none"
+        >
+          <div className="flex justify-between">
+            <span>+</span>
+            <span>+</span>
+          </div>
+          <div className="flex justify-between">
+            <span>+</span>
+            <span>+</span>
+          </div>
+        </div>
+      )}
       {loading && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stage/70 text-xs text-muted">
-          3D büst modeli yükleniyor...
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stage/80 text-xs tabular-nums text-muted">
+          3D büst modeli yükleniyor…
         </div>
       )}
     </div>

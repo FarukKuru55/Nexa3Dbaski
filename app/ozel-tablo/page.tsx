@@ -56,7 +56,8 @@ export default function OzelTabloPage() {
 
       <header className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-7">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
             Kişiye Özel 3D Kabartma Tablo
           </p>
           <h1 className="mt-2.5 text-[clamp(1.85rem,6.4vw,3.9rem)] font-medium leading-[1.02] tracking-[-0.04em] text-foreground lg:mt-4 lg:leading-[0.98]">
@@ -91,14 +92,14 @@ export default function OzelTabloPage() {
 
       {/* Üretim süreci */}
       <section className="mt-20 border-t border-border pt-14 md:mt-24 md:pt-16">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
           Üretim Süreci
         </p>
         <h2 className="mt-2 text-3xl tracking-[-0.03em] md:text-4xl">Nasıl hazırlanıyor?</h2>
-        <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
+        <ol className="steel-panel mt-8 grid gap-px overflow-hidden rounded-xl bg-border md:grid-cols-3">
           {hueforgeSteps.map((step) => (
-            <li key={step.number} className="bg-card p-6 sm:p-7">
-              <span className="font-mono text-xs font-medium tabular-nums text-muted">
+            <li key={step.number} className="bg-card/80 p-6 sm:p-7">
+              <span className="font-mono text-xs font-medium tabular-nums text-steel">
                 {step.number}
               </span>
               <h3 className="mt-3 text-xl font-medium tracking-[-0.02em] text-foreground">
@@ -125,7 +126,7 @@ export default function OzelTabloPage() {
                 <span>{f.q}</span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-xl text-muted transition-transform duration-150 group-open:rotate-45 group-open:text-foreground"
+                  className="shrink-0 text-xl text-muted transition-transform duration-150 group-open:rotate-45 group-open:text-steel"
                 >
                   +
                 </span>

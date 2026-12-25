@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 const details = [
   { label: "Üretim", value: "Samsun’daki atölyemizde 3D yazıcıda basılır." },
   { label: "Teslimat", value: "Samsun içi 24 saatte, diğer şehirlere kargo." },
-  { label: "Ödeme", value: "Shopier güvencesiyle yapılır." },
+  { label: "Ödeme", value: "Kart (Shopier) veya Havale/EFT ile ödeme." },
 ];
 
 export default async function ProductDetail({ params }: ProductPageProps) {
@@ -69,28 +69,36 @@ export default async function ProductDetail({ params }: ProductPageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav aria-label="Konum" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-        <Link href="/" className="hover:text-accent">Ana sayfa</Link>
+        <Link href="/" className="hover:text-steel">Ana sayfa</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/urunler" className="hover:text-accent">Mağaza</Link>
+        <Link href="/urunler" className="hover:text-steel">Mağaza</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/urunler?kategori=${encodeURIComponent(product.category)}`} className="hover:text-accent">
+        <Link href={`/urunler?kategori=${encodeURIComponent(product.category)}`} className="hover:text-steel">
           {product.category}
         </Link>
       </nav>
 
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-7">
-          <ProductGallery images={productImages(product)} name={product.name} />
+          <ProductGallery
+            images={productImages(product)}
+            name={product.name}
+            modelUrl={product.modelUrl}
+          />
         </div>
 
         <div className="md:col-span-5">
           <div className="md:sticky md:top-24">
-            <p className="text-sm text-muted">{product.category}</p>
-            <h1 className="mt-2 text-4xl leading-[1.02] md:text-5xl">{product.name}</h1>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
+              {product.category}
+            </p>
+            <h1 className="mt-2 text-3xl leading-[1.04] tracking-[-0.03em] sm:text-4xl md:text-5xl">
+              {product.name}
+            </h1>
 
             <BuyBox product={product} />
 
-            <p className="mt-8 whitespace-pre-wrap font-serif text-[1.1rem] leading-relaxed text-foreground/85">
+            <p className="mt-8 whitespace-pre-wrap text-[15px] leading-relaxed text-foreground/80">
               {product.description}
             </p>
 

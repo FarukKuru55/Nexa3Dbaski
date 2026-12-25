@@ -16,6 +16,8 @@ export type Product = {
   image: string;
   /** Birden fazla fotoğraf varsa galeride gösterilir. */
   images?: string[];
+  /** Varsa ürün sayfasında etkileşimli 3D görüntüleyici açılır (ör. "/models/vazo.glb"). */
+  modelUrl?: string;
   category: string;
   filterTag: string;
   description: string;

@@ -47,7 +47,7 @@ function SearchPanel() {
   return (
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Ürün ara">
       <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeSearch} />
-      <div className="anim-pop relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_60px_-30px_rgba(20,20,19,0.35)]">
+      <div className="anim-pop steel-panel relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-xl bg-secondary shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]">
         <div className="flex items-center gap-3 border-b border-border px-5">
           <Search className="h-5 w-5 shrink-0 text-muted" />
           <input
@@ -81,7 +81,7 @@ function SearchPanel() {
                     key={c}
                     href={`/urunler?kategori=${encodeURIComponent(c)}`}
                     onClick={closeSearch}
-                    className="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50 hover:text-accent"
+                    className="rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-steel/60 hover:text-foreground"
                   >
                     {c}
                   </Link>
@@ -89,9 +89,16 @@ function SearchPanel() {
                 <Link
                   href="/ozel-bust"
                   onClick={closeSearch}
-                  className="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50 hover:text-accent"
+                  className="rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-steel/60 hover:text-foreground"
                 >
                   Kişiye özel büst
+                </Link>
+                <Link
+                  href="/ozel-tablo"
+                  onClick={closeSearch}
+                  className="rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-steel/60 hover:text-foreground"
+                >
+                  3D Kabartma Tablo
                 </Link>
               </div>
             </div>
