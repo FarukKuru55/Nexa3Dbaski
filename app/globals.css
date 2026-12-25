@@ -1,36 +1,35 @@
 @import "tailwindcss";
 
 /*
-  Nexa3D Baskı tasarım sistemi
-  Koyu atölye / galeri teması: sıcak mat kömür zemin, hafif yükselen
-  yüzeyler, sıcak kemik beyazı tipografi ve ince 1px çerçeveler. Bronz vurgu
-  yalnızca "Önerilen" ve aktif renk halkasında kullanılır. Izgara ve glow yok.
+  Nexa3D Baskı tasarım sistemi — Fırçalanmış Çelik / 3D Extruder
+  Derin gece çeliği zemin, üst kenarda ince 1px metalik pah yansıması,
+  fırçalanmış gümüş-beyaz tipografi ve tek teknik çelik vurgu (#7FA6D1).
 */
 
 :root {
-  --background: #111110;
-  --foreground: #f2efe9;
+  --background: #070b14;
+  --foreground: #e8eef7;
 }
 
 @theme inline {
-  --color-primary: #111110;
-  --color-secondary: #181715;
-  --color-card: #1f1e1b;
-  --color-accent: #ede8df;
-  --color-accent-dim: #dcd5c9;
-  --color-accent-ink: #111110;
-  --color-bronze: #d4a373;
-  --color-stage: #161513;
-  --color-background: #111110;
-  --color-foreground: #f2efe9;
-  --color-muted: #9d9a93;
-  --color-border: rgba(242, 239, 233, 0.1);
-  --color-line: rgba(242, 239, 233, 0.22);
+  --color-primary: #070b14;
+  --color-secondary: #0e1524;
+  --color-card: #131e2f;
+  --color-accent: #dce4f0;
+  --color-accent-dim: #c7d3e4;
+  --color-accent-ink: #070b14;
+  --color-steel: #7fa6d1;
+  --color-stage: #0a101d;
+  --color-background: #070b14;
+  --color-foreground: #e8eef7;
+  --color-muted: #838ea0;
+  --color-border: rgba(180, 198, 224, 0.12);
+  --color-line: rgba(180, 198, 224, 0.24);
 
   --font-sans: var(--font-bricolage);
   --font-heading: var(--font-bricolage);
   --font-mono: var(--font-bricolage);
-  --font-serif: var(--font-newsreader);
+  --font-serif: var(--font-bricolage);
 }
 
 @layer base {
@@ -60,13 +59,12 @@
 
   p { text-wrap: pretty; }
 
-  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-  .font-serif { font-optical-sizing: auto; }
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 
-  ::selection { background: rgb(212 163 115 / 0.28); color: var(--color-foreground); }
+  ::selection { background: rgb(127 166 209 / 0.26); color: var(--color-foreground); }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-steel);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -74,14 +72,20 @@
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: var(--background); }
   ::-webkit-scrollbar-thumb {
-    background: rgb(242 239 233 / 0.2);
+    background: rgb(180 198 224 / 0.2);
     border: 2px solid var(--background);
     border-radius: 6px;
   }
-  ::-webkit-scrollbar-thumb:hover { background: rgb(242 239 233 / 0.36); }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(127 166 209 / 0.45); }
 }
 
-/* Katman çizgisi: üç ince çizgi, bölüm ayırıcı */
+/* Fırçalanmış çelik panel: ince 1px çerçeve + üst kenar metalik pah yansıması */
+.steel-panel {
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 rgb(232 238 247 / 0.08);
+}
+
+/* Katman ayırıcı: 3D baskı katmanlarından doğan üç ince çelik çizgi */
 .layer-rule {
   height: 7px;
   background: repeating-linear-gradient(
@@ -91,7 +95,7 @@
   );
 }
 
-/* Görsel üstü katman dokusu */
+/* Görsel üstü hafif katman dokusu (hover'da belirir) */
 .layer-texture::after {
   content: "";
   position: absolute;
@@ -100,36 +104,53 @@
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 5px,
-    rgb(0 0 0 / 0.28) 5px 6px
+    rgb(7 11 20 / 0.22) 5px 6px
   );
-  mix-blend-mode: multiply;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
 }
 .group:hover .layer-texture::after,
 .layer-texture:hover::after { opacity: 1; }
 
-/* Hero: ürün alttan yukarıya katman katman basılır */
-@keyframes print-up {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+/* Ürün kartı masaüstü metalik kenar parıltısı */
+.steel-sheen {
+  background: radial-gradient(
+    240px circle at var(--sx, 50%) var(--sy, 0%),
+    rgb(220 228 240 / 0.14),
+    transparent 65%
+  );
 }
-@keyframes nozzle-up {
-  0% { top: 100%; opacity: 1; }
-  96% { top: 0%; opacity: 1; }
-  100% { top: 0%; opacity: 0; }
+
+/* Z-ekseni teknik sürgüsü */
+.z-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-border);
+  cursor: pointer;
 }
-.print-reveal {
-  animation: print-up var(--print-duration, 2.4s) steps(48, end) both;
+.z-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  border: 1px solid var(--color-steel);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  transition: transform 0.15s ease;
 }
-.nozzle-line {
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  height: 2px;
-  background: var(--color-foreground);
-  animation: nozzle-up var(--print-duration, 2.4s) steps(48, end) both;
-  pointer-events: none;
+.z-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+.z-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  border: 1px solid var(--color-steel);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
 }
 
 @keyframes drawer-in {
@@ -148,7 +169,7 @@
 .anim-fade { animation: fade-in 0.2s ease-out both; }
 .anim-pop { animation: pop-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Yükleme ekranlarında kullanılan animasyonlar */
+/* Yükleme ekranlarında kullanılan animasyonlar (app/loading.tsx ile uyumlu) */
 @keyframes glow-pulse {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 0.8; }
@@ -165,8 +186,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .print-reveal { animation: none; }
-  .nozzle-line { display: none; }
   .anim-drawer, .anim-fade, .anim-pop { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

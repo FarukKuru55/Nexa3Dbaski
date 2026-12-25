@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import BustDesigner from "./BustDesigner";
+import BustProcessRail from "./BustProcessRail";
 import {
   bustFaqs,
   bustImages,
@@ -45,10 +46,11 @@ export default function OzelBustPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* İlk Ekran: Mobilde görsel hemen başlığın altında, masaüstünde 2 sütunlu vitrin */}
+      {/* İlk Ekran: Mobilde Başlık → Gerçek Baskı Görseli → Buton/Fiyat */}
       <header className="grid gap-y-4 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0">
         <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
             Kişiye Özel 3D Portre Büst
           </p>
 
@@ -58,20 +60,20 @@ export default function OzelBustPage() {
         </div>
 
         <div className="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
-          <div className="overflow-hidden rounded-xl border border-border bg-secondary/70">
-            <div className="relative aspect-[16/10] w-full bg-secondary">
+          <div className="steel-panel overflow-hidden rounded-xl bg-secondary">
+            <div className="relative aspect-[16/10] w-full bg-stage">
               <Image
                 src={cover.src}
                 alt={cover.alt}
                 fill
-                priority
+                preload
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-2.5 text-xs text-muted sm:py-3">
+            <div className="flex items-center justify-between gap-4 border-t border-border bg-card/40 px-4 py-2.5 text-xs text-muted sm:py-3">
               <span>Gerçek atölye baskıları</span>
-              <span className="tabular-nums text-foreground/80">15 · 20 · 25 cm</span>
+              <span className="tabular-nums text-foreground/85">15 · 20 · 25 cm</span>
             </div>
           </div>
         </div>
@@ -111,7 +113,7 @@ export default function OzelBustPage() {
       <section id="tasarla" className="scroll-mt-20 pt-10 md:pt-14">
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
               Ön Değerlendirme
             </p>
             <h2 className="mt-1.5 text-3xl tracking-[-0.03em] md:text-4xl">
@@ -127,21 +129,25 @@ export default function OzelBustPage() {
 
         <Link
           href="/ozel-tablo"
-          className="group mt-6 flex flex-col gap-2 rounded-xl border border-border px-4 py-4 transition-colors duration-150 hover:border-line sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+          className="steel-panel group mt-6 flex flex-col gap-2 rounded-xl bg-secondary/70 px-4 py-4 transition-colors duration-150 hover:border-steel/50 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
         >
           <span className="text-sm leading-relaxed text-muted">
             Daha ekonomik bir kişiye özel hediye mi arıyorsunuz?{" "}
             <span className="text-foreground">
-              Kendi fotoğrafınızdan {tabloSize.label.replace(" cm", "").replace(/ /g, "")} cm 3D Kabartma Tablo —{" "}
+              Kendi fotoğrafınızdan {tabloSize.label.replace(" cm", "").replace(/ /g, "")} cm 3D
+              Kabartma Tablo —{" "}
               <span className="tabular-nums">{formatPrice(tabloSize.price)}</span>
             </span>
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-foreground">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-steel">
             Hemen Dene
             <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
         </Link>
       </section>
+
+      {/* Scroll ile ilerleyen 4 adımlı Z-ekseni üretim süreci */}
+      <BustProcessRail />
 
       {/* Neden Kişiye Özel? */}
       <section className="mt-20 grid gap-10 border-t border-border pt-14 md:mt-24 md:grid-cols-12 md:pt-16">
@@ -192,7 +198,7 @@ export default function OzelBustPage() {
                 <span>{f.q}</span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-xl text-muted transition-transform duration-150 group-open:rotate-45 group-open:text-accent"
+                  className="shrink-0 text-xl text-muted transition-transform duration-150 group-open:rotate-45 group-open:text-steel"
                 >
                   +
                 </span>

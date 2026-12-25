@@ -42,7 +42,7 @@ export default function CartDrawer() {
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Sepet">
       <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeCart} />
-      <aside className="anim-drawer absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-border bg-background">
+      <aside className="anim-drawer steel-panel absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-y-0 border-r-0 bg-background">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="text-xl">Sepetiniz</h2>
           <button
@@ -64,7 +64,7 @@ export default function CartDrawer() {
             <Link
               href="/urunler"
               onClick={closeCart}
-              className="mt-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+              className="mt-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
             >
               Mağazaya git
             </Link>
@@ -145,7 +145,7 @@ export default function CartDrawer() {
                 href={buildWhatsAppLink(orderMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card text-[15px] font-medium text-foreground transition-colors hover:border-foreground/50"
+                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-line bg-card text-[15px] font-medium text-foreground transition-colors hover:border-foreground/50"
               >
                 Havale / EFT ile Sipariş Ver
               </a>

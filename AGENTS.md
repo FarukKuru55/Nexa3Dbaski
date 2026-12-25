@@ -17,15 +17,17 @@ Nexa3D Baskı (nexa3dbaski.com.tr), Samsun merkezli 3D baskı ve kişiye özel p
 - Telefon/WhatsApp numarası tek kaynaktan gelir: `data/bust.ts` içindeki `WHATSAPP_NUMBER`. Numarayı başka yere sabit yazma.
 
 ## Tasarım dili
-- Koyu atölye / galeri teması: sıcak mat kömür zemin, hafif yükselen yüzeyler, sıcak kemik beyazı tipografi. Palet (`app/globals.css` ile aynı tutulur):
-  - `#111110` zemin, `#181715` ikincil yüzey, `#1F1E1B` kart yüzeyi, `#F2EFE9` metin, `#9D9A93` ikincil metin.
-  - Çerçeve `rgba(242,239,233,0.10)`, belirgin çizgi `rgba(242,239,233,0.22)`.
-  - Ana buton mat fildişi `#EDE8DF` (üzerinde `#111110` metin), hover `#DCD5C9`.
-  - 3D sahne zemini `#161513`.
-  - Vurgu: yalnızca "Önerilen" ve aktif renk halkasında sakin bronz/kehribar `#D4A373`.
-- İnce 1px çerçeveler; hiyerarşi tipografi ve boşlukla kurulur (Apple / Teenage Engineering çizgisinde sade).
-- `GridBackground` ve ızgara dokusu kullanılmaz; lacivert + neon mavi "AI şablonu" görünümüne dönülmez.
-- **YASAK:** büyük neon/blur glow topları, Sparkles ikonlu rozetler, gereksiz pill kalabalığı ve klişe AI reklam metinleri.
+- **Fırçalanmış Çelik / 3D Extruder (Hassas Tezgâh / Slicer Atölyesi)** teması: derin gece çeliği zemin, üst kenarda ince 1px metalik pah yansıması, fırçalanmış gümüş-beyaz tipografi. Palet (`app/globals.css` ile aynı tutulur):
+  - `#070B14` zemin, `#0E1524` ikincil yüzey, `#131E2F` yükselen panel/kart yüzeyi.
+  - `#E8EEF7` ana metin, `#838EA0` ikincil metin.
+  - Çerçeve `rgba(180, 198, 224, 0.12)`, belirgin çizgi `rgba(180, 198, 224, 0.24)`.
+  - Ana buton `#DCE4F0` (üzerinde `#070B14` metin), hover `#C7D3E4`.
+  - 3D sahne zemini `#0A101D`.
+  - Tek teknik vurgu rengi: `#7FA6D1` (yalnızca aktif durumlarda, katman/Z-ekseni göstergesinde ve "Önerilen" etiketinde).
+- Tipografi: Tüm sitede yalnızca `Bricolage Grotesque` + teknik rakamlarda `tabular-nums` (serif `Newsreader` kullanılmaz).
+- İnce 1px çerçeveler ve logodaki nozul/katman formu tasarım dilini oluşturur.
+- `GridBackground` ve ızgara dokusu kullanılmaz.
+- **YASAK:** mor-mavi gradient, büyük neon/blur glow topları (`blur-[100px]`), `Sparkles` ikonlu rozetler, her yerde cam efekti, gereksiz pill kalabalığı ve klişe AI reklam metinleri.
 
 ## Mobil / responsive
 - Mobil öncelikli (responsive) tasarım zorunludur.

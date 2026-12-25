@@ -25,7 +25,10 @@ export default function Navbar() {
     function onKey(e: KeyboardEvent) {
       const target = e.target as HTMLElement | null;
       const typing =
-        target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable);
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         openSearch();
@@ -36,27 +39,35 @@ export default function Navbar() {
   }, []);
 
   const iconBtn =
-    "relative flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/[0.05]";
+    "relative flex h-10 w-10 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-border hover:bg-secondary";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8">
         <Link href="/" aria-label="Nexa3D Baskı ana sayfa" className="shrink-0">
           <Logo />
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-5 md:flex lg:ml-6 lg:gap-7" aria-label="Ana menü">
+        <nav className="ml-4 hidden items-center gap-5 md:flex lg:ml-8 lg:gap-7" aria-label="Ana menü">
           {navLinks.map((l) => {
-            const active = l.href === pathname || (l.href !== "/" && !l.href.includes("#") && pathname.startsWith(l.href));
+            const active =
+              l.href === pathname ||
+              (l.href !== "/" && !l.href.includes("#") && pathname.startsWith(l.href));
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`whitespace-nowrap text-[14px] transition-colors hover:text-foreground lg:text-[15px] ${
-                  active ? "text-foreground" : "text-muted"
+                className={`relative py-1 whitespace-nowrap text-[14px] transition-colors lg:text-[15px] ${
+                  active ? "font-medium text-foreground" : "text-muted hover:text-foreground"
                 }`}
               >
                 {l.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-steel"
+                  />
+                )}
               </Link>
             );
           })}
@@ -64,25 +75,40 @@ export default function Navbar() {
 
         <div className="ml-auto flex items-center gap-1">
           <button
+            type="button"
             onClick={openSearch}
-            className="hidden h-10 items-center gap-2 rounded-full border border-border px-4 text-sm text-muted transition-colors hover:border-accent/40 hover:text-foreground lg:flex"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-border bg-secondary/70 px-3.5 text-sm text-muted transition-colors hover:border-line hover:text-foreground lg:flex"
             aria-label="Ürün ara"
           >
-            <Search className="h-4 w-4" />
-            Ürün ara
+            <Search className="h-3.5 w-3.5" />
+            <span>Ürün ara</span>
+            <kbd className="ml-1 rounded border border-border px-1.5 py-0.5 text-[10px] tabular-nums text-muted">
+              /
+            </kbd>
           </button>
-          <button onClick={openSearch} className={`${iconBtn} lg:hidden`} aria-label="Ürün ara">
+          <button
+            type="button"
+            onClick={openSearch}
+            className={`${iconBtn} lg:hidden`}
+            aria-label="Ürün ara"
+          >
             <Search className="h-5 w-5" />
           </button>
           <Link href="/favoriler" className={iconBtn} aria-label={`Favoriler (${favs.length})`}>
             <Heart className="h-5 w-5" />
             {favs.length > 0 && <Badge n={favs.length} />}
           </Link>
-          <button onClick={openCart} className={iconBtn} aria-label={`Sepet (${cartCount})`}>
+          <button
+            type="button"
+            onClick={openCart}
+            className={iconBtn}
+            aria-label={`Sepet (${cartCount})`}
+          >
             <ShoppingBag className="h-5 w-5" />
             {cartCount > 0 && <Badge n={cartCount} />}
           </button>
           <button
+            type="button"
             className={`${iconBtn} md:hidden`}
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menü"
@@ -94,18 +120,29 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav className="anim-fade border-t border-border bg-background md:hidden" aria-label="Mobil menü">
+        <nav
+          className="anim-fade border-t border-border bg-secondary md:hidden"
+          aria-label="Mobil menü"
+        >
           <div className="mx-auto flex max-w-7xl flex-col px-4 py-2">
-            {navLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-border py-4 text-lg text-foreground last:border-0"
-              >
-                {l.label}
-              </Link>
-            ))}
+            {navLinks.map((l) => {
+              const active =
+                l.href === pathname ||
+                (l.href !== "/" && !l.href.includes("#") && pathname.startsWith(l.href));
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center justify-between border-b border-border py-4 text-base last:border-0 ${
+                    active ? "font-medium text-foreground" : "text-foreground/85"
+                  }`}
+                >
+                  <span>{l.label}</span>
+                  {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />}
+                </Link>
+              );
+            })}
           </div>
         </nav>
       )}
@@ -115,7 +152,7 @@ export default function Navbar() {
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-semibold text-accent-ink">
+    <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-steel px-1 text-[11px] font-semibold tabular-nums text-accent-ink">
       {n}
     </span>
   );
