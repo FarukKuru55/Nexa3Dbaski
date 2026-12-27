@@ -34,3 +34,6 @@ export function useMediaQuery(query: string) {
 
 /** Azaltılmış hareket tercihi. framer-motion sürümünden farkı: sunucu çıktısıyla uyuşmazlık yaratmaz. */
 export const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
+
+/** Ana sayfa sahnelerinin iki sütunlu düzene geçtiği genişlik (Tailwind `md`). */
+export const WIDE_QUERY = "(min-width: 768px)";
