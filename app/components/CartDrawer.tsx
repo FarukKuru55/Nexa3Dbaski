@@ -43,14 +43,14 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Sepet">
-      <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeCart} />
-      <aside className="anim-drawer steel-panel absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-y-0 border-r-0 bg-background">
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-xl">Sepetiniz</h2>
+      <div className="anim-fade absolute inset-0 bg-[#04070d]/75 md:backdrop-blur-sm" onClick={closeCart} />
+      <aside className="anim-drawer glass-solid absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-y-0 border-r-0">
+        <div className="flex items-center justify-between border-b border-line py-3 pl-5 pr-3">
+          <h2 className="text-2xl font-semibold tracking-[-0.035em]">Sepetiniz</h2>
           <button
             onClick={closeCart}
             aria-label="Sepeti kapat"
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.06]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -58,15 +58,17 @@ export default function CartDrawer() {
 
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
-            <ShoppingBag className="h-10 w-10 text-muted" strokeWidth={1.2} />
-            <p className="text-lg">Sepetiniz boş</p>
-            <p className="max-w-xs text-sm text-muted">
+            <span className="well flex h-20 w-20 items-center justify-center">
+              <ShoppingBag className="h-8 w-8 text-steel" strokeWidth={1.4} />
+            </span>
+            <p className="text-xl font-medium tracking-[-0.02em]">Sepetiniz boş</p>
+            <p className="max-w-xs text-sm leading-relaxed text-foreground/65">
               Beğendiğiniz ürünleri sepete ekleyin, siparişi tek mesajla WhatsApp’tan iletin.
             </p>
             <Link
               href="/urunler"
               onClick={closeCart}
-              className="mt-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+              className="btn btn-primary mt-2"
             >
               Mağazaya git
             </Link>
@@ -81,20 +83,21 @@ export default function CartDrawer() {
                     <Link
                       href={`/urunler/${l.product.slug}`}
                       onClick={closeCart}
-                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-[4px] bg-secondary"
+                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-line bg-secondary"
                     >
                       <Image src={l.product.image} alt={l.product.name} fill className="object-cover" sizes="80px" />
+                      <span aria-hidden="true" className="studio-light" />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <p className="line-clamp-2 text-[15px] font-medium leading-snug">{l.product.name}</p>
                       {l.option && <p className="mt-0.5 text-sm text-muted">{l.option}</p>}
                       {l.note && <p className="mt-0.5 truncate text-sm text-muted">“{l.note}”</p>}
                       <div className="mt-auto flex items-center justify-between pt-3">
-                        <div className="flex items-center rounded-full border border-border">
+                        <div className="well flex items-center rounded-lg">
                           <button
                             onClick={() => setQty(l.key, l.qty - 1)}
                             aria-label="Adedi azalt"
-                            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+                            className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.07]"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -104,7 +107,7 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQty(l.key, l.qty + 1)}
                             aria-label="Adedi artır"
-                            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+                            className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.07]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -117,14 +120,14 @@ export default function CartDrawer() {
                             href={shopier}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-10 flex-1 items-center justify-center whitespace-nowrap rounded-lg border border-line bg-card px-2 font-medium text-foreground transition-colors hover:border-steel"
+                            className="btn btn-secondary min-h-[44px] flex-1 whitespace-nowrap px-2 text-[13px]"
                           >
                             Kart ile öde · Shopier
                           </a>
                         )}
                         <button
                           onClick={() => setQty(l.key, 0)}
-                          className="h-10 px-2 text-muted underline underline-offset-4 hover:text-foreground"
+                          className="h-11 px-2 text-foreground/65 underline underline-offset-4 hover:text-foreground"
                         >
                           Kaldır
                         </button>
@@ -135,12 +138,12 @@ export default function CartDrawer() {
               })}
             </ul>
 
-            <div className="border-t border-border bg-secondary px-5 py-4">
+            <div className="border-t border-line bg-background/45 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-muted">Ara toplam</span>
+                <span className="text-foreground/65">Ara toplam</span>
                 <span className="text-2xl font-semibold tabular-nums">{formatTL(total)}</span>
               </div>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">
+              <p className="mt-2 text-[13px] leading-relaxed text-foreground/65">
                 Kartla ödemede her ürünü kendi butonundan ayrı ödeyin; adedi Shopier’de kontrol edin. Havale /
                 EFT’de sepet özetiniz WhatsApp’tan iletilir, IBAN yanıt olarak gelir.
               </p>
@@ -148,13 +151,13 @@ export default function CartDrawer() {
                 href={buildWhatsAppLink(orderMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-line bg-card text-[15px] font-medium text-foreground transition-colors hover:border-foreground/50"
+                className="btn btn-primary mt-4 w-full"
               >
                 Havale / EFT ile Sipariş Ver
               </a>
               <button
                 onClick={clearCart}
-                className="mt-1 min-h-[40px] w-full text-center text-[13px] text-muted underline underline-offset-4 hover:text-foreground"
+                className="mt-1 min-h-[44px] w-full text-center text-[13px] text-foreground/65 underline underline-offset-4 hover:text-foreground"
               >
                 Sepeti temizle
               </button>

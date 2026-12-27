@@ -1,20 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-/** Bölüm başına spot ışığı. Anahtarlar, bölümlerdeki `data-studio` değerleriyle eşleşir. */
-const SPOTS = {
-  bust: "radial-gradient(58% 62% at 68% 40%, rgb(74 112 166 / 0.4), transparent 72%), radial-gradient(34% 42% at 90% 18%, rgb(214 160 104 / 0.13), transparent 74%)",
-  baski: "radial-gradient(60% 60% at 26% 48%, rgb(188 146 104 / 0.2), transparent 72%), radial-gradient(44% 50% at 88% 62%, rgb(74 112 166 / 0.26), transparent 72%)",
-  tablo: "radial-gradient(52% 60% at 70% 50%, rgb(166 44 48 / 0.27), transparent 72%), radial-gradient(46% 54% at 12% 40%, rgb(74 112 166 / 0.24), transparent 72%)",
-  raf: "radial-gradient(56% 58% at 50% 52%, rgb(96 138 192 / 0.36), transparent 72%)",
-  atolye: "radial-gradient(60% 52% at 50% 60%, rgb(70 128 146 / 0.27), transparent 72%), radial-gradient(40% 44% at 92% 20%, rgb(74 112 166 / 0.24), transparent 72%)",
-} as const;
-
-type Spot = keyof typeof SPOTS;
+import { SPOTS, type Spot } from "@/lib/studio";
 
 /**
- * Ana sayfa stüdyo zemini: baskı tablası ızgarası, bölüme göre renk değiştiren spot ve fareyi izleyen
+ * Ana sayfa stüdyo zemini: baskı tablası ızgarası, bölüme (`data-studio`) göre renk değiştiren spot ve fareyi izleyen
  * ortam ışığı. Yalnızca hazır gradyanların opaklığı/konumu değişir, blur filtresi kullanılmaz.
  */
 export default function StudioBackdrop() {

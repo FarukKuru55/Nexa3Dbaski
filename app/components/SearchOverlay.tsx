@@ -46,10 +46,10 @@ function SearchPanel() {
 
   return (
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Ürün ara">
-      <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeSearch} />
-      <div className="anim-pop steel-panel relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-xl bg-secondary shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]">
-        <div className="flex items-center gap-3 border-b border-border px-5">
-          <Search className="h-5 w-5 shrink-0 text-muted" />
+      <div className="anim-fade absolute inset-0 bg-[#04070d]/75 md:backdrop-blur-sm" onClick={closeSearch} />
+      <div className="anim-pop glass-solid relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl">
+        <div className="flex items-center gap-3 border-b border-line pl-5 pr-3 transition-shadow focus-within:shadow-[inset_0_-1px_0_#9fc3ec]">
+          <Search className="h-5 w-5 shrink-0 text-steel" />
           <input
             autoFocus
             value={q}
@@ -60,12 +60,12 @@ function SearchPanel() {
             onKeyDown={onKeyDown}
             placeholder="Vazo, anahtarlık, saksı…"
             aria-label="Ürün ara"
-            className="h-16 flex-1 bg-transparent text-lg text-foreground outline-none placeholder:text-muted"
+            className="h-16 min-w-0 flex-1 bg-transparent text-lg text-foreground outline-none placeholder:text-muted"
           />
           <button
             onClick={closeSearch}
             aria-label="Aramayı kapat"
-            className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.06]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -74,14 +74,14 @@ function SearchPanel() {
         <div className="max-h-[60vh] overflow-y-auto">
           {!q.trim() && (
             <div className="p-5">
-              <p className="mb-3 text-sm text-muted">Kategoriler</p>
+              <p className="mb-3 text-sm text-foreground/65">Kategoriler</p>
               <div className="flex flex-wrap gap-2">
                 {categories.map((c) => (
                   <Link
                     key={c}
                     href={`/urunler?kategori=${encodeURIComponent(c)}`}
                     onClick={closeSearch}
-                    className="rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-steel/60 hover:text-foreground"
+                    className="choice inline-flex items-center px-4 text-sm"
                   >
                     {c}
                   </Link>
@@ -89,14 +89,14 @@ function SearchPanel() {
                 <Link
                   href="/ozel-bust"
                   onClick={closeSearch}
-                  className="rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-steel/60 hover:text-foreground"
+                  className="choice inline-flex items-center px-4 text-sm"
                 >
                   Kişiye özel büst
                 </Link>
                 <Link
                   href="/ozel-tablo"
                   onClick={closeSearch}
-                  className="rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-steel/60 hover:text-foreground"
+                  className="choice inline-flex items-center px-4 text-sm"
                 >
                   3D Kabartma Tablo
                 </Link>
@@ -125,15 +125,16 @@ function SearchPanel() {
                     onClick={() => go(p.slug)}
                     onMouseEnter={() => setActive(i)}
                     className={`flex w-full items-center gap-4 px-5 py-3 text-left transition-colors ${
-                      i === active ? "bg-foreground/[0.05]" : ""
+                      i === active ? "bg-[linear-gradient(to_right,rgba(127,166,209,0.18),transparent)]" : ""
                     }`}
                   >
-                    <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-[3px] bg-secondary">
+                    <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-md border border-line bg-secondary">
                       <Image src={p.image} alt="" fill className="object-cover" sizes="48px" />
+                      <span aria-hidden="true" className="studio-light" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium">{p.name}</span>
-                      <span className="block text-sm text-muted">{p.category}</span>
+                      <span className="block text-sm text-foreground/60">{p.category}</span>
                     </span>
                     <span className="font-semibold tabular-nums">{p.price}</span>
                   </button>

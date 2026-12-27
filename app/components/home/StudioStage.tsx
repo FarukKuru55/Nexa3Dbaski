@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ScanLine } from "lucide-react";
-import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { animate, motion, type AnimationPlaybackControls, useMotionValue, useScroll, useTransform } from "framer-motion";
 import {
   buildWhatsAppLink,
   bustFinishes,
@@ -23,12 +23,24 @@ const minPrice = Math.min(...bustSizes.map((s) => s.price));
 /** Büstün çevresindeki teknik etiketler (md ve üstü). */
 const HUD = [
   { text: "0.12mm Katman", pos: "left-[45%] top-[17%]" },
-  { text: "2 Fotoğraftan 3D", pos: "right-[4%] top-[33%] xl:right-[7%]" },
+  { text: "2 Fotoğraftan 3D", pos: "right-12 top-[4%] lg:right-16 lg:top-[30%] xl:right-[max(5rem,calc(50vw-42rem))]" },
   {
     text: `${bustSizes.map((s) => s.id).join(" · ")} cm · ${formatPrice(minPrice)}’den`,
-    pos: "right-[4%] bottom-[13%] xl:right-[7%]",
+    pos: "right-12 bottom-[13%] lg:right-16 xl:right-[max(5rem,calc(50vw-42rem))]",
   },
 ];
+
+/** Taramanın durduğu an: gövde basılmış, baş henüz dilimleyici kafesinde. */
+const SCAN_HOLD = 0.63;
+/** Taramanın baştan sona süresi (sn). */
+const SCAN_SECONDS = 5;
+
+const VIEWS = [
+  { id: "tarama", label: "Katmanlı Tarama" },
+  { id: "pla", label: "Mat PLA Baskı" },
+] as const;
+
+type View = (typeof VIEWS)[number]["id"];
 
 /** Sahne bu cihazda kendiliğinden açılsın mı? Değilse gerçek baskı fotoğrafı kalır. */
 function canAutoplay3d(wide: boolean) {
@@ -57,7 +69,8 @@ export default function StudioStage() {
   const [mounted3d, setMounted3d] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [steel, setSteel] = useState(false);
+  const [view, setView] = useState<View>("pla");
+  const [finish, setFinish] = useState(bustFinishes[0]);
 
   // Geniş ekranda model sayfa yüklenince iner. Telefonda ilk dokunuşa/kaydırmaya kadar yalnızca hafif afiş durur.
   useEffect(() => {
@@ -101,21 +114,40 @@ export default function StudioStage() {
     return wide ? manual : reduced ? 0 : scroll;
   });
 
+  const running = useRef<AnimationPlaybackControls | null>(null);
   const runScan = useCallback(
-    (toSteel: boolean) => {
-      setSteel(toSteel);
-      if (reduced) scan.set(toSteel ? 1 : 0);
-      else animate(scan, toSteel ? 1 : 0, { duration: 5, ease: "linear" });
+    (to: number) => {
+      running.current?.stop();
+      if (reduced) {
+        scan.set(to);
+        return;
+      }
+      // Bitmiş baskı (1) ile başlangıç (0) aynı karedir; yeni tarama baştan başlar
+      if (scan.get() >= to) scan.set(0);
+      running.current = animate(scan, to, {
+        duration: (to - scan.get()) * SCAN_SECONDS,
+        ease: "linear",
+      });
     },
     [reduced, scan],
   );
+  useEffect(() => () => running.current?.stop(), []);
 
   const autoScanned = useRef(false);
+  const selectView = (next: View) => {
+    autoScanned.current = true;
+    if (next === view) return;
+    setView(next);
+    runScan(next === "tarama" ? SCAN_HOLD : 1);
+  };
+
+  // Açılışta bir kez: büst taranır ve mat PLA olarak yeniden basılır
   useEffect(() => {
     if (!ready || !wide || reduced || autoScanned.current) return;
     const timer = setTimeout(() => {
+      if (autoScanned.current) return;
       autoScanned.current = true;
-      runScan(true);
+      runScan(1);
     }, 1400);
     return () => clearTimeout(timer);
   }, [ready, wide, reduced, runScan]);
@@ -196,6 +228,7 @@ export default function StudioStage() {
             >
               <BustScene
                 progress={sceneProgress}
+                color={finish.hex}
                 paused={!show3d}
                 lite={!wide}
                 onReady={handleReady}
@@ -275,15 +308,53 @@ export default function StudioStage() {
               </button>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => runScan(!steel)}
-            disabled={!ready || !show3d}
-            className="mt-5 hidden min-h-[44px] items-center gap-2.5 self-start text-[15px] font-medium text-foreground/85 transition-colors duration-150 hover:text-steel disabled:opacity-40 md:inline-flex"
+          {/* Baskı süreci ve filament rengi (telefonda tarama kaydırmayla ilerler) */}
+          <div
+            className={`mt-4 hidden flex-wrap items-center gap-x-5 gap-y-1 self-start transition-opacity duration-300 md:flex ${
+              ready && show3d ? "" : "pointer-events-none opacity-40"
+            }`}
           >
-            <ScanLine className="h-5 w-5 text-steel" />
-            {steel ? "Tara: seramiğe döndür" : "Tara: çeliğe dönüştür"}
-          </button>
+            <div role="group" aria-label="Baskı süreci" className="flex gap-5">
+              {VIEWS.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => selectView(v.id)}
+                  disabled={!ready || !show3d}
+                  aria-pressed={view === v.id}
+                  className={`min-h-[44px] whitespace-nowrap text-[15px] font-medium underline decoration-2 underline-offset-8 transition-colors duration-150 ${
+                    view === v.id
+                      ? "text-foreground decoration-steel"
+                      : "text-foreground/65 decoration-transparent hover:text-foreground"
+                  }`}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+            <div role="group" aria-label="Filament rengi" className="-ml-2 flex items-center">
+              {bustFinishes.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFinish(f)}
+                  disabled={!ready || !show3d}
+                  aria-pressed={finish.id === f.id}
+                  aria-label={f.name}
+                  title={f.name}
+                  className="group grid h-11 w-10 place-items-center"
+                >
+                  <span
+                    className={`h-6 w-6 rounded-full outline-2 outline-offset-2 transition-[outline-color] duration-150 ${
+                      finish.id === f.id ? "outline-steel" : "outline-transparent group-hover:outline-line"
+                    }`}
+                    style={{ backgroundColor: f.hex }}
+                  />
+                </button>
+              ))}
+              <span className="ml-2 whitespace-nowrap text-[13px] text-foreground/75">{finish.name}</span>
+            </div>
+          </div>
         </motion.div>
 
         {/* Cam teknik etiketler */}
@@ -293,7 +364,7 @@ export default function StudioStage() {
               key={h.text}
               className={`absolute whitespace-nowrap rounded-lg border border-line bg-[#0E1524]/55 px-3.5 py-2 text-[13px] font-medium tabular-nums text-foreground shadow-[inset_0_1px_0_rgba(232,238,247,0.16),0_12px_30px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md transition-transform duration-500 ease-out ${h.pos}`}
               style={{
-                transform: `translate(calc(var(--mx, 0) * ${12 + i * 6}px), calc(var(--my, 0) * ${8 + i * 4}px))`,
+                transform: `translate(calc(var(--mx, 0) * ${8 + i * 4}px), calc(var(--my, 0) * ${6 + i * 3}px))`,
               }}
             >
               {h.text}

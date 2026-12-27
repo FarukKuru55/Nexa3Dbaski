@@ -1,26 +1,23 @@
 import Link from "next/link";
 import { InstagramIcon, MailIcon } from "./SocialIcons";
-import { LogoMark } from "@/app/components/Logo";
+import BrandLogo from "@/app/components/BrandMark";
 import { categories, products } from "@/lib/products";
 import { buildWhatsAppLink, defaultBustMessage } from "@/data/bust";
 
 const col = "flex flex-col gap-3 text-[15px]";
-const link = "text-muted transition-colors hover:text-foreground";
-const heading = "mb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-foreground/90";
+const link = "text-foreground/65 transition-colors hover:text-steel";
+const heading = "mb-4 text-[15px] font-semibold tracking-[-0.01em] text-foreground";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-border bg-secondary">
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-14 md:px-8 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
-              Samsun 3D Baskı Atölyesi
-            </p>
-            <p className="mt-3 text-2xl font-medium leading-snug tracking-[-0.03em] text-foreground md:text-[1.75rem]">
+    <footer className="mt-16 border-t border-line bg-[radial-gradient(60%_90%_at_82%_0%,rgba(74,112,166,0.2),transparent_72%),linear-gradient(to_bottom,#111b2c,#0a101d)] shadow-[inset_0_1px_0_rgba(232,238,247,0.09)] md:mt-24">
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 md:px-8 md:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-12">
+          <div className="col-span-2 md:col-span-1">
+            <p className="text-2xl font-semibold leading-[1.1] tracking-[-0.035em] text-foreground md:text-[1.75rem]">
               Katman katman tasarlanır, kontrol edilir ve basılır.
             </p>
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-foreground/65">
               Dekoratif vazolar, kişiye özel portre büstler, 4 renkli 3D kabartma tablolar ve
               STL/STEP özel baskılar tek çatı altında üretilir.
             </p>
@@ -65,7 +62,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h4 className={heading}>İletişim</h4>
             <div className={col}>
               <a
@@ -95,15 +92,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="layer-rule mt-14" />
+        <div className="layer-rule mt-10 md:mt-14" />
 
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="flex items-center gap-4 text-accent/85">
-            <LogoMark className="h-14 w-14 md:h-20 md:w-20" />
-            <span className="text-[clamp(2.6rem,9.5vw,6.2rem)] font-semibold leading-none tracking-[0.02em] text-foreground/90">
-              NEXA<span className="text-steel">3D</span>
-            </span>
-          </div>
+          <BrandLogo className="text-[clamp(2.6rem,9.5vw,6.2rem)]" />
           <p className="text-xs text-muted">
             © 2026 Nexa3D Baskı · Kart (Shopier) ve Havale/EFT ödeme seçenekleri.
           </p>

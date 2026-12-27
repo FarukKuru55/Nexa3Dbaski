@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CreditCard, Layers, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import ProductGallery from "./ProductGallery";
 import BuyBox from "./BuyBox";
 import ProductCard from "@/app/components/ProductCard";
+import StudioPage from "@/app/components/StudioPage";
 import { ogImage } from "@/lib/og";
 import { SITE_URL, findProduct, productImages, products } from "@/lib/products";
 
@@ -34,9 +36,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 const details = [
-  { label: "Üretim", value: "Samsun’daki atölyemizde 3D yazıcıda basılır." },
-  { label: "Teslimat", value: "Samsun içi 24 saatte, diğer şehirlere kargo." },
-  { label: "Ödeme", value: "Kart (Shopier) veya Havale/EFT ile ödeme." },
+  { icon: Layers, label: "Üretim", value: "Samsun’daki atölyemizde 3D yazıcıda basılır." },
+  { icon: Truck, label: "Teslimat", value: "Samsun içi 24 saatte, diğer şehirlere kargo." },
+  { icon: CreditCard, label: "Ödeme", value: "Kart (Shopier) veya Havale/EFT ile ödeme." },
 ];
 
 export default async function ProductDetail({ params }: ProductPageProps) {
@@ -66,21 +68,34 @@ export default async function ProductDetail({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 md:px-8 md:pt-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <StudioPage spot="raf">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
-      <nav aria-label="Konum" className="mb-4 md:mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-        <Link href="/" className="hover:text-steel">Ana sayfa</Link>
+      <nav
+        aria-label="Konum"
+        className="mb-3 flex flex-wrap items-center gap-2 text-sm text-foreground/65 md:mb-5"
+      >
+        <Link href="/" className="py-1 transition-colors hover:text-steel">
+          Ana sayfa
+        </Link>
         <span aria-hidden="true">/</span>
-        <Link href="/urunler" className="hover:text-steel">Mağaza</Link>
+        <Link href="/urunler" className="py-1 transition-colors hover:text-steel">
+          Mağaza
+        </Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/urunler?kategori=${encodeURIComponent(product.category)}`} className="hover:text-steel">
+        <Link
+          href={`/urunler?kategori=${encodeURIComponent(product.category)}`}
+          className="py-1 transition-colors hover:text-steel"
+        >
           {product.category}
         </Link>
       </nav>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-14">
-        <div className="md:col-span-7">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-8 lg:gap-10">
+        <div className="md:sticky md:top-[5.5rem] md:col-span-6 md:self-start lg:col-span-7">
           <ProductGallery
             images={productImages(product)}
             name={product.name}
@@ -88,25 +103,28 @@ export default async function ProductDetail({ params }: ProductPageProps) {
           />
         </div>
 
-        <div className="md:col-span-5">
-          <div className="md:sticky md:top-24">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
-              {product.category}
-            </p>
-            <h1 className="mt-2 text-3xl leading-[1.04] tracking-[-0.03em] sm:text-4xl md:text-5xl">
+        <div className="md:col-span-6 lg:col-span-5">
+          <div>
+            <h1 className="text-[clamp(1.7rem,7.4vw,2.2rem)] font-semibold leading-[1.02] tracking-[-0.04em] lg:text-[2.6rem]">
               {product.name}
             </h1>
 
             <BuyBox product={product} />
 
-            <p className="mt-8 whitespace-pre-wrap text-[15px] leading-relaxed text-foreground/80">
+            <p className="mt-6 whitespace-pre-wrap text-[15px] leading-relaxed text-foreground/80">
               {product.description}
             </p>
 
-            <dl className="mt-8 border-t border-border">
+            <dl className="glass mt-6 divide-y divide-border px-4 sm:px-5">
               {details.map((d) => (
-                <div key={d.label} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-border py-3.5 text-[15px]">
-                  <dt className="text-muted">{d.label}</dt>
+                <div
+                  key={d.label}
+                  className="grid grid-cols-[6.75rem_1fr] gap-3 py-3.5 text-[15px] leading-snug"
+                >
+                  <dt className="flex items-center gap-2 self-start text-foreground/65">
+                    <d.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-steel" />
+                    {d.label}
+                  </dt>
                   <dd>{d.value}</dd>
                 </div>
               ))}
@@ -115,14 +133,14 @@ export default async function ProductDetail({ params }: ProductPageProps) {
         </div>
       </div>
 
-      <section className="mt-24">
-        <h2 className="mb-8 text-3xl md:text-4xl">Bunlara da göz atın</h2>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+      <section className="mt-16 md:mt-24">
+        <h2 className="section-title mb-5 md:mb-8">Bunlara da göz atın</h2>
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {related.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
-    </div>
+    </StudioPage>
   );
 }

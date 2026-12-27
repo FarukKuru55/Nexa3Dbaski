@@ -1,13 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { useReducedMotion } from "@/lib/hooks";
 
 const BUST_FLOW_STEPS = [
@@ -91,29 +85,22 @@ export default function BustProcessRail() {
   return (
     <section
       ref={sectionRef}
-      className="relative mt-20 grid gap-10 border-t border-border pt-14 md:mt-24 md:grid-cols-12 md:pt-16"
+      className="relative mt-16 grid gap-8 md:mt-24 md:grid-cols-12 md:gap-10"
       aria-label="Portre büst üretim süreci"
     >
       <div className="md:col-span-5">
-        <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
-          Üretim Akışı · Z-Ekseni
-        </p>
-        <h2 className="mt-2 text-3xl tracking-[-0.03em] md:text-4xl">
-          Fotoğraftan masanıza 4 adım
-        </h2>
-        <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-          Ön değerlendirmeden baskı onayına kadar tüm süreci WhatsApp üzerinden şeffaf biçimde
-          birlikte ilerletiyoruz.
-        </p>
+        <div className="md:sticky md:top-28">
+          <h2 className="section-title">Fotoğraftan masanıza 4 adım</h2>
+          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-foreground/70">
+            Ön değerlendirmeden baskı onayına kadar tüm süreci WhatsApp üzerinden şeffaf biçimde
+            birlikte ilerletiyoruz.
+          </p>
+        </div>
       </div>
 
       {/* Dikey Z-ekseni çizgisi + 4 adım */}
       <div className="relative flex gap-5 sm:gap-7 md:col-span-7">
-        <div
-          aria-hidden="true"
-          className="relative my-3 flex w-7 shrink-0 justify-center sm:w-8"
-        >
+        <div aria-hidden="true" className="relative my-3 flex w-7 shrink-0 justify-center sm:w-8">
           <div className="h-full w-px bg-border" />
           <motion.div
             className="absolute top-0 w-[2px] rounded-full bg-steel"
@@ -136,21 +123,17 @@ export default function BustProcessRail() {
             return (
               <li
                 key={step.number}
-                className={`steel-panel rounded-xl p-5 transition-colors duration-300 sm:p-6 ${
-                  isCurrent
-                    ? "border-steel/45 bg-card"
-                    : reached
-                      ? "bg-secondary/90"
-                      : "bg-secondary/45 opacity-75"
+                className={`glass p-5 transition-[border-color,opacity] duration-300 sm:p-6 ${
+                  isCurrent ? "border-steel/70" : reached ? "" : "opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className={`font-mono text-xs font-semibold tabular-nums transition-colors duration-300 ${
+                    className={`text-sm font-semibold tabular-nums transition-colors duration-300 ${
                       reached ? "text-steel" : "text-muted"
                     }`}
                   >
-                    ADIM {step.number}
+                    {step.number}
                   </span>
                   <span
                     aria-hidden="true"
@@ -159,12 +142,10 @@ export default function BustProcessRail() {
                     }`}
                   />
                 </div>
-                <h3 className="mt-2.5 text-lg font-medium tracking-[-0.02em] text-foreground sm:text-xl">
+                <h3 className="mt-2 text-lg font-medium tracking-[-0.02em] text-foreground sm:text-xl">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-[15px]">
-                  {step.desc}
-                </p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-foreground/70">{step.desc}</p>
               </li>
             );
           })}
