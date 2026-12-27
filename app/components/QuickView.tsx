@@ -32,17 +32,17 @@ function QuickViewPanel({ product }: { product: Product }) {
       aria-modal="true"
       aria-label={`${product.name} hızlı bakış`}
     >
-      <div className="anim-fade absolute inset-0 bg-black/60" onClick={closeQuickView} />
-      <div className="anim-pop steel-panel relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl bg-background md:grid-cols-2">
+      <div className="anim-fade absolute inset-0 bg-[#04070d]/75 md:backdrop-blur-sm" onClick={closeQuickView} />
+      <div className="anim-pop glass-solid relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl md:grid-cols-2">
         <button
           onClick={closeQuickView}
           aria-label="Kapat"
-          className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-background/85 backdrop-blur hover:bg-background"
+          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/85 transition-colors hover:border-steel"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div>
+        <div className="relative">
           <div className="relative aspect-square bg-secondary md:aspect-auto md:h-full md:min-h-[460px]">
             <Image
               src={images[idx]}
@@ -51,6 +51,7 @@ function QuickViewPanel({ product }: { product: Product }) {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
+            <span aria-hidden="true" className="studio-light" />
           </div>
           {images.length > 1 && (
             <div className="flex gap-2 p-3 md:absolute md:bottom-3 md:left-3 md:p-0">
@@ -60,8 +61,8 @@ function QuickViewPanel({ product }: { product: Product }) {
                   onClick={() => setIdx(i)}
                   aria-label={`Fotoğraf ${i + 1}`}
                   aria-pressed={i === idx}
-                  className={`relative h-14 w-14 overflow-hidden rounded-[3px] border-2 ${
-                    i === idx ? "border-accent" : "border-transparent opacity-80"
+                  className={`relative h-14 w-14 overflow-hidden rounded-lg border-2 ${
+                    i === idx ? "border-[#9fc3ec]" : "border-line opacity-80"
                   }`}
                 >
                   <Image src={src} alt="" fill className="object-cover" sizes="56px" />
@@ -72,8 +73,8 @@ function QuickViewPanel({ product }: { product: Product }) {
         </div>
 
         <div className="flex flex-col gap-4 p-6 md:p-8">
-          <p className="text-sm text-muted">{product.category}</p>
-          <h2 className="text-3xl leading-tight">{product.name}</h2>
+          <p className="pr-12 text-sm text-foreground/65">{product.category}</p>
+          <h2 className="text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.035em]">{product.name}</h2>
           <p className="flex items-baseline gap-3">
             <span className="text-2xl font-semibold tabular-nums">{price}</span>
             {product.oldPrice && !option && (
@@ -92,11 +93,9 @@ function QuickViewPanel({ product }: { product: Product }) {
                   role="radio"
                   aria-checked={i === optIdx}
                   onClick={() => setOptIdx(i)}
-                  className={`flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                    i === optIdx ? "border-accent bg-accent/10" : "border-border hover:border-accent/40"
-                  }`}
+                  className="choice flex-1 px-3 py-2.5"
                 >
-                  <span className="block text-sm text-muted">{o.label}</span>
+                  <span className="block text-sm text-foreground/65">{o.label}</span>
                   <span className="block font-semibold tabular-nums">{o.price}</span>
                 </button>
               ))}
@@ -107,7 +106,7 @@ function QuickViewPanel({ product }: { product: Product }) {
             <div className="flex gap-2">
               <button
                 onClick={() => addToCart(product.slug, option?.label)}
-                className="h-12 flex-1 rounded-lg bg-accent text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+                className="btn btn-primary flex-1"
               >
                 Sepete ekle
               </button>
@@ -116,7 +115,7 @@ function QuickViewPanel({ product }: { product: Product }) {
             <Link
               href={`/urunler/${product.slug}`}
               onClick={closeQuickView}
-              className="text-center text-sm text-muted underline underline-offset-4 hover:text-accent"
+              className="flex min-h-[44px] items-center justify-center text-sm text-foreground/70 underline decoration-steel/70 underline-offset-4 hover:text-steel"
             >
               Ürün sayfasını aç
             </Link>

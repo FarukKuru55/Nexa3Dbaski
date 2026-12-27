@@ -46,18 +46,12 @@ export default function ProductGallery({
     <div className="flex flex-col gap-3">
       {canShow3d && (
         <div className="flex items-center justify-between gap-3">
-          <div
-            role="group"
-            aria-label="Ürün görünüm modu"
-            className="inline-flex rounded-lg border border-border bg-secondary p-0.5"
-          >
+          <div role="group" aria-label="Ürün görünüm modu" className="well inline-flex p-0.5">
             <button
               type="button"
               aria-pressed={!show3d}
               onClick={() => setMode("foto")}
-              className={`min-h-[34px] rounded-md px-3 text-xs font-medium transition-colors ${
-                !show3d ? "bg-accent text-accent-ink" : "text-muted hover:text-foreground"
-              }`}
+              className="segment"
             >
               Fotoğraflar
             </button>
@@ -65,22 +59,18 @@ export default function ProductGallery({
               type="button"
               aria-pressed={show3d}
               onClick={() => setMode("3d")}
-              className={`min-h-[34px] rounded-md px-3 text-xs font-medium transition-colors ${
-                show3d ? "bg-accent text-accent-ink" : "text-muted hover:text-foreground"
-              }`}
+              className="segment"
             >
               3D Görünüm
             </button>
           </div>
-          {show3d && (
-            <span className="text-xs text-muted">Sürükleyerek döndürün</span>
-          )}
+          {show3d && <span className="text-xs text-muted">Sürükleyerek döndürün</span>}
         </div>
       )}
 
       {show3d && modelUrl ? (
-        <div className="steel-panel overflow-hidden rounded-xl bg-secondary">
-          <div className="relative aspect-square w-full overflow-hidden bg-stage md:aspect-[5/6]">
+        <div className="glass overflow-hidden">
+          <div className="relative aspect-square w-full overflow-hidden bg-stage md:aspect-square">
             <ProductModelViewer
               modelUrl={modelUrl}
               color={finish.hex}
@@ -88,8 +78,8 @@ export default function ProductGallery({
               onError={handleGlError}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background/70 px-4 py-3">
-            <div className="flex items-center gap-2" role="radiogroup" aria-label="Filament rengi">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-2">
+            <div className="-ml-2 flex items-center" role="radiogroup" aria-label="Filament rengi">
               {PRODUCT_FINISHES.map((f) => (
                 <button
                   key={f.id}
@@ -99,13 +89,17 @@ export default function ProductGallery({
                   aria-label={f.name}
                   title={f.name}
                   onClick={() => setFinish(f)}
-                  className={`h-6 w-6 rounded-full border-2 transition-transform duration-150 ${
-                    f.id === finish.id
-                      ? "scale-110 border-steel"
-                      : "border-line hover:scale-105"
-                  }`}
-                  style={{ backgroundColor: f.hex }}
-                />
+                  className="group flex h-11 w-11 items-center justify-center"
+                >
+                  <span
+                    className={`h-7 w-7 rounded-full border-2 transition-shadow duration-150 ${
+                      f.id === finish.id
+                        ? "border-[#9fc3ec] shadow-[0_0_16px_-1px_rgba(127,166,209,0.8)]"
+                        : "border-line group-hover:border-steel"
+                    }`}
+                    style={{ backgroundColor: f.hex }}
+                  />
+                </button>
               ))}
             </div>
             <span className="text-xs text-muted">
@@ -114,20 +108,27 @@ export default function ProductGallery({
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-3 md:flex-row-reverse">
-          <div className="steel-panel layer-texture relative aspect-square w-full overflow-hidden rounded-xl bg-secondary md:aspect-[5/6]">
-            <Image
-              key={images[idx]}
-              src={images[idx]}
-              alt={`${name} - fotoğraf ${idx + 1}`}
-              fill
-              preload
-              className="anim-fade object-cover"
-              sizes="(max-width: 768px) 100vw, 55vw"
-            />
+        <div className="flex flex-col gap-2.5">
+          <div className="glass p-1.5 sm:p-2">
+            <div className="layer-texture relative aspect-square w-full overflow-hidden rounded-[0.7rem] bg-secondary">
+              <Image
+                key={images[idx]}
+                src={images[idx]}
+                alt={`${name} - fotoğraf ${idx + 1}`}
+                fill
+                preload
+                className="anim-fade object-cover"
+                sizes="(max-width: 768px) 100vw, 55vw"
+              />
+              <span aria-hidden="true" className="studio-light" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-[0.7rem] shadow-[inset_0_0_0_1px_rgba(180,198,224,0.18),inset_0_1px_0_rgba(232,238,247,0.24)]"
+              />
+            </div>
           </div>
           {images.length > 1 && (
-            <div className="flex gap-2 md:flex-col" role="group" aria-label="Ürün fotoğrafları">
+            <div className="flex gap-2.5" role="group" aria-label="Ürün fotoğrafları">
               {images.map((src, i) => (
                 <button
                   key={src}
@@ -135,11 +136,14 @@ export default function ProductGallery({
                   onClick={() => setIdx(i)}
                   aria-label={`Fotoğraf ${i + 1}`}
                   aria-pressed={i === idx}
-                  className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-opacity ${
-                    i === idx ? "border-steel" : "border-transparent opacity-65 hover:opacity-100"
+                  className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-[opacity,border-color] ${
+                    i === idx
+                      ? "border-[#9fc3ec] shadow-[0_0_20px_-6px_rgba(127,166,209,0.9)]"
+                      : "border-line opacity-70 hover:opacity-100"
                   }`}
                 >
                   <Image src={src} alt="" fill className="object-cover" sizes="80px" />
+                  <span aria-hidden="true" className="studio-light" />
                 </button>
               ))}
             </div>

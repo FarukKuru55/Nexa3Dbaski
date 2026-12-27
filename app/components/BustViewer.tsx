@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { THREE, createStage, shadowPlane } from "@/lib/three-kit";
+import { THREE, createFdmPrintMaterial, createStage, shadowPlane, softboxLights } from "@/lib/three-kit";
+
+/** Seçili olmayan boylar: geri planda duran ama yüzü okunan mat taş grisi. */
+const IDLE_COLOR = "#8c8983";
+/** Kaide: mat koyu antrasit PLA. */
+const PLINTH_COLOR = "#343941";
+/** Santimetre başına görünen katman (gerçek 0.12 mm ekranda piksel altı kalır). */
+const LAYERS_PER_CM = 5;
 
 const MODEL_URL = "/models/bust-sample.glb";
 
@@ -72,12 +79,12 @@ function loadBustGeometry(): Promise<THREE.BufferGeometry> {
   return cachedGeometryPromise;
 }
 
-function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
+function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string, active = false) {
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#131e2f";
+  ctx.fillStyle = PLINTH_COLOR;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "rgba(180,198,224,0.22)";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = active ? "#7fa6d1" : "rgba(180,198,224,0.22)";
+  ctx.lineWidth = active ? 6 : 3;
   ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
   if (!text.trim()) return;
   let size = 96;
@@ -105,7 +112,7 @@ export default function BustViewer({
   sizeId,
   text,
   single = false,
-  color = "#f4f4f2",
+  color = "#EAE7E0",
   animatePrint = false,
   /** null: otomatik baskı animasyonu, 0..1: manuel Z-ekseni katman tarama */
   manualProgress = null,
@@ -170,10 +177,7 @@ export default function BustViewer({
 
     const { scene, controls, camera } = stage;
 
-    // Yüz hatlarını netleştiren yumuşak yan dolgu ışığı
-    const fillLight = new THREE.DirectionalLight(0xeef4fc, 0.22);
-    fillLight.position.set(-2.6, 1.6, 3.2);
-    scene.add(fillLight);
+    softboxLights(stage, { shadow: single ? 1.4 : 3.2, height: 2.2 });
 
     controls.minPolarAngle = 0.85;
     controls.maxPolarAngle = 1.72;
@@ -237,7 +241,7 @@ export default function BustViewer({
 
     const items: {
       id: string;
-      bustMat: THREE.MeshPhysicalMaterial;
+      bustMat: THREE.MeshStandardMaterial;
       canvas: HTMLCanvasElement;
       tex: THREE.CanvasTexture;
     }[] = [];
@@ -250,9 +254,8 @@ export default function BustViewer({
     const applyVisuals = () => {
       items.forEach((it) => {
         const active = single || it.id === currentId;
-        it.bustMat.color.set(active ? currentColor : "#273347");
-        it.bustMat.emissive.set(0x000000);
-        drawPlaque(it.canvas, active ? currentText : "", fontFamily);
+        it.bustMat.color.set(active ? currentColor : IDLE_COLOR);
+        drawPlaque(it.canvas, active ? currentText : "", fontFamily, active && !single);
         it.tex.needsUpdate = true;
       });
       stage.invalidate();
@@ -332,16 +335,9 @@ export default function BustViewer({
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = 4;
 
-          const plainMat = new THREE.MeshStandardMaterial({
-            color: 0x131e2f,
-            roughness: 0.6,
-            metalness: 0.16,
-          });
-          const faceMat = new THREE.MeshStandardMaterial({
-            map: tex,
-            roughness: 0.52,
-            metalness: 0.1,
-          });
+          const layers = s.cm * LAYERS_PER_CM;
+          const plainMat = createFdmPrintMaterial({ color: PLINTH_COLOR, layers, bump: 0.004 });
+          const faceMat = createFdmPrintMaterial({ color: 0xffffff, map: tex, layers, bump: 0.004 });
           const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.68, plinthH, 0.54), [
             plainMat,
             plainMat,
@@ -352,18 +348,11 @@ export default function BustViewer({
           ]);
           plinth.position.y = plinthH / 2;
 
-          const bustMat = new THREE.MeshPhysicalMaterial({
-            color: currentColor,
-            roughness: 0.58,
-            metalness: 0.0,
-            clearcoat: 0.04,
-            clearcoatRoughness: 0.8,
-            envMapIntensity: 0.35,
-            side: THREE.DoubleSide,
-          });
-
+          const bustMat = createFdmPrintMaterial({ color: currentColor, layers, bump: 0.004 });
           const bust = new THREE.Mesh(instanceGeo!, bustMat);
           bust.position.y = plinthH;
+          plinth.castShadow = plinth.receiveShadow = true;
+          bust.castShadow = bust.receiveShadow = true;
 
           g.add(plinth, bust);
           parallaxGroup.add(g);
@@ -530,7 +519,7 @@ export default function BustViewer({
   }, [single, animatePrint, onError]);
 
   return (
-    <div className="relative h-full w-full bg-stage">
+    <div className={`relative h-full w-full ${single ? "bg-stage" : ""}`}>
       <div
         ref={host}
         className="h-full w-full cursor-grab active:cursor-grabbing"
@@ -554,7 +543,7 @@ export default function BustViewer({
         </div>
       )}
       {loading && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stage/80 text-xs tabular-nums text-muted">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs tabular-nums text-foreground/70">
           3D büst modeli yükleniyor…
         </div>
       )}

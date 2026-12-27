@@ -17,10 +17,10 @@ export type BustFinish = {
 };
 
 export const bustFinishes: BustFinish[] = [
-  { id: "beyaz", name: "Beyaz", hex: "#f4f4f2" },
-  { id: "krem", name: "Ten Rengi", hex: "#ebd3be" },
-  { id: "gri", name: "Gri", hex: "#8d949c" },
-  { id: "kil", name: "Kahverengi / Kil", hex: "#9e674d" },
+  { id: "beyaz", name: "Beyaz", hex: "#EAE7E0" },
+  { id: "krem", name: "Ten Rengi", hex: "#D8B79A" },
+  { id: "gri", name: "Gri", hex: "#8C9197" },
+  { id: "kil", name: "Kahverengi / Kil", hex: "#8A634C" },
 ];
 
 export type BustSize = {

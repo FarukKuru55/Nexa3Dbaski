@@ -20,7 +20,7 @@ export function FavButton({ slug, className = "" }: { slug: string; className?: 
       }}
       aria-pressed={active}
       aria-label={active ? "Favorilerden çıkar" : "Favorilere ekle"}
-      className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/85 text-foreground md:backdrop-blur-sm transition-colors hover:border-line hover:bg-secondary ${className}`}
+      className={`flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-steel md:backdrop-blur-sm ${className}`}
     >
       <Heart className={`h-4 w-4 ${active ? "fill-steel text-steel" : ""}`} />
     </button>
@@ -79,7 +79,7 @@ export default function ProductCard({
   }
 
   return (
-    <article className="group relative flex flex-col">
+    <article className="glass glass-hover group relative flex flex-col p-1.5 sm:p-2">
       <div className="[perspective:1000px]">
         <div
           onPointerMove={onCardMove}
@@ -87,7 +87,7 @@ export default function ProductCard({
           style={{
             transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
           }}
-          className={`steel-panel layer-texture relative overflow-hidden rounded-xl bg-secondary shadow-[0_18px_38px_-26px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out md:will-change-transform ${
+          className={`layer-texture relative overflow-hidden rounded-[0.7rem] bg-secondary transition-transform duration-200 ease-out md:will-change-transform ${
             featured ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[5/6]"
           }`}
         >
@@ -132,6 +132,11 @@ export default function ProductCard({
                 }
               />
             )}
+            <span aria-hidden="true" className="studio-light" />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-[0.7rem] bg-gradient-to-t from-background/45 to-transparent to-30% shadow-[inset_0_0_0_1px_rgba(180,198,224,0.16),inset_0_1px_0_rgba(232,238,247,0.2)]"
+            />
           </Link>
 
           {product.discountBadge && (
@@ -141,11 +146,11 @@ export default function ProductCard({
           )}
           <FavButton slug={product.slug} className="absolute right-3 top-3 z-20" />
 
-          <div className="absolute inset-x-3 bottom-3 z-20 flex gap-2 transition-all duration-200 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
+          <div className="absolute inset-x-2 bottom-2 z-20 sm:inset-x-3 sm:bottom-3 flex gap-2 transition-all duration-200 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
             <button
               type="button"
               onClick={handleAdd}
-              className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-dim"
+              className="btn btn-primary min-h-[44px] flex-1 gap-1.5 px-2 text-sm"
             >
               {added ? (
                 <>
@@ -164,7 +169,7 @@ export default function ProductCard({
                 openQuickView(product.slug);
               }}
               aria-label={`${product.name} hızlı bak`}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background/85 text-foreground md:backdrop-blur-sm transition-colors hover:border-line hover:bg-secondary"
+              className="hidden h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-steel min-[480px]:flex md:backdrop-blur-sm"
             >
               <Eye className="h-4 w-4" />
             </button>
@@ -172,14 +177,14 @@ export default function ProductCard({
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-1 flex-col">
-        <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.12em] text-muted">
+      <div className="flex flex-1 flex-col px-1.5 pb-2 pt-3 sm:px-2.5">
+        <div className="flex items-center justify-between gap-2 text-xs text-foreground/60">
           <span>{product.category}</span>
           {secondImage && <span className="hidden text-steel md:inline">2 Açı</span>}
         </div>
         <h3
           className={`mt-1 line-clamp-2 font-medium leading-snug tracking-[-0.02em] text-foreground ${
-            featured ? "text-lg sm:text-xl" : "text-[16px] sm:text-[17px]"
+            featured ? "text-lg sm:text-xl" : "text-[15px] sm:text-[17px]"
           }`}
         >
           <Link href={`/urunler/${product.slug}`} className="transition-colors hover:text-steel">
@@ -191,7 +196,7 @@ export default function ProductCard({
             {product.price}
           </span>
           {product.oldPrice && (
-            <span className="text-sm tabular-nums text-muted line-through">
+            <span className="text-sm tabular-nums text-foreground/55 line-through">
               {product.oldPrice}
             </span>
           )}
