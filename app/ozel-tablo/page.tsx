@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import Image from "next/image";
 import type { Metadata } from "next";
 import HueForgeStudio from "./HueForgeStudio";
+import { ogImage } from "@/lib/og";
 import { formatPrice } from "@/data/bust";
 import {
   HUEFORGE_EXAMPLE_IMAGE,
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
     url: "/ozel-tablo",
     type: "website",
     locale: "tr_TR",
+    images: [ogImage("tablo", HUEFORGE_EXAMPLE_IMAGE)],
   },
 };
 
@@ -48,13 +51,13 @@ export default function OzelTabloPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-32 pt-5 md:px-8 md:pt-14 lg:pb-12">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-5 md:px-8 md:pt-14 lg:pb-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <header className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <header className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-7">
           <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
@@ -64,27 +67,42 @@ export default function OzelTabloPage() {
             Fotoğrafınızdan veya sevdiğiniz karakterden 4 renkli 3D tablo.
           </h1>
         </div>
-        <div className="lg:col-span-5">
-          <p className="max-w-xl text-[15px] leading-relaxed text-foreground/75 sm:text-[17px]">
-            Fotoğrafınızı yükleyip otomatik 4 renkli referans görünümünü anında deneyin ya da
-            istediğiniz karakter ve konsepti yazın; baskı öncesi onayınızla basalım.
-          </p>
-          <p className="mt-3 text-sm tabular-nums text-muted">
-            {popular.label}{" "}
-            <span className="font-medium text-foreground">{formatPrice(popular.price)}</span>
-            {" · "}
-            Çerçeve +{formatPrice(framePrice)}
-            {" · "}
-            {formatPrice(minPrice)}’den başlayan boyutlar
-          </p>
+        <div className="flex items-start gap-4 lg:col-span-5 lg:block">
+          {/* Mobil ilk ekranda gerçek baskı örneği */}
+          {sampleAvailable && (
+            <div className="steel-panel relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-lg bg-stage sm:w-36 lg:hidden">
+              <Image
+                src={HUEFORGE_EXAMPLE_IMAGE}
+                alt="Gerçek 4 renkli 3D kabartma tablo baskı örneği"
+                fill
+                preload
+                className="object-cover"
+                sizes="(max-width: 1023px) 144px, 1px"
+              />
+            </div>
+          )}
+          <div className="min-w-0">
+            <p className="max-w-xl text-sm leading-relaxed text-foreground/75 sm:text-[17px]">
+              Fotoğrafınızı yükleyip otomatik 4 renkli referans görünümünü anında deneyin ya da
+              istediğiniz karakter ve konsepti yazın; baskı öncesi onayınızla basalım.
+            </p>
+            <p className="mt-3 text-sm tabular-nums text-muted">
+              {popular.label}{" "}
+              <span className="font-medium text-foreground">{formatPrice(popular.price)}</span>
+              {" · "}
+              Çerçeve +{formatPrice(framePrice)}
+              {" · "}
+              {formatPrice(minPrice)}’den başlayan boyutlar
+            </p>
+          </div>
         </div>
       </header>
 
-      <div className="layer-rule mt-8 md:mt-12" />
+      <div className="layer-rule mt-5 md:mt-12" />
 
       <section
         id="tasarla"
-        className="scroll-mt-20 pt-8 md:pt-12"
+        className="scroll-mt-20 pt-5 md:pt-12"
         aria-label="3D kabartma tablo stüdyosu"
       >
         <HueForgeStudio hasSampleImage={sampleAvailable} />

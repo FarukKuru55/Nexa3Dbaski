@@ -20,7 +20,7 @@ export function FavButton({ slug, className = "" }: { slug: string; className?: 
       }}
       aria-pressed={active}
       aria-label={active ? "Favorilerden çıkar" : "Favorilere ekle"}
-      className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:border-line hover:bg-secondary ${className}`}
+      className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/85 text-foreground md:backdrop-blur-sm transition-colors hover:border-line hover:bg-secondary ${className}`}
     >
       <Heart className={`h-4 w-4 ${active ? "fill-steel text-steel" : ""}`} />
     </button>
@@ -87,7 +87,7 @@ export default function ProductCard({
           style={{
             transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
           }}
-          className={`steel-panel layer-texture relative overflow-hidden rounded-xl bg-secondary shadow-[0_18px_38px_-26px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out will-change-transform ${
+          className={`steel-panel layer-texture relative overflow-hidden rounded-xl bg-secondary shadow-[0_18px_38px_-26px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out md:will-change-transform ${
             featured ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[5/6]"
           }`}
         >
@@ -164,7 +164,7 @@ export default function ProductCard({
                 openQuickView(product.slug);
               }}
               aria-label={`${product.name} hızlı bak`}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:border-line hover:bg-secondary"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background/85 text-foreground md:backdrop-blur-sm transition-colors hover:border-line hover:bg-secondary"
             >
               <Eye className="h-4 w-4" />
             </button>

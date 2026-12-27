@@ -91,6 +91,9 @@ function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   ctx.fillText(text.trim(), canvas.width / 2, canvas.height / 2 + 4);
 }
 
+/** Üç boylu önizlemedeki bir tam salınımın süresi (sn). */
+const SWAY_PERIOD = (2 * Math.PI) / 0.45;
+
 type Api = {
   select: (id: string) => void;
   setText: (t: string) => void;
@@ -158,6 +161,7 @@ export default function BustViewer({
         fov: 28,
         cam: single ? [0, 1.38, 4.35] : [0, 1.45, 7.6],
         target: single ? [0, 0.96, 0] : [0, 1.0, 0],
+        onContextLost: () => onError?.(),
       });
     } catch {
       onError?.();
@@ -251,10 +255,12 @@ export default function BustViewer({
         drawPlaque(it.canvas, active ? currentText : "", fontFamily);
         it.tex.needsUpdate = true;
       });
+      stage.invalidate();
     };
 
     const applyLayerProgress = (p: number, timeForAngle: number) => {
       if (!instanceGeo) return;
+      stage.invalidate();
       const clamped = Math.min(1, Math.max(0, p));
       if (clamped >= 0.999) {
         instanceGeo.setDrawRange(0, totalIdx);
@@ -449,6 +455,7 @@ export default function BustViewer({
     }
 
     stage.onFrame((t, dt) => {
+      let active = false;
       const h = Math.tan((camera.fov * Math.PI) / 360);
       const minDist = single ? 3.85 : 5.1;
       const dist = Math.max(totalW / 2 / (h * camera.aspect), minDist);
@@ -463,11 +470,22 @@ export default function BustViewer({
         const goalRotX = pointerDragging ? 0 : targetPy * 0.075;
         parallaxGroup.rotation.y += (goalRotY - parallaxGroup.rotation.y) * smooth;
         parallaxGroup.rotation.x += (goalRotX - parallaxGroup.rotation.x) * smooth;
+        active =
+          Math.abs(goalRotY - parallaxGroup.rotation.y) +
+            Math.abs(goalRotX - parallaxGroup.rotation.x) >
+          0.0005;
       }
 
       if (!single) {
-        if (!interacted && !stage.reduced) root.rotation.y = Math.sin(t * 0.45) * 0.35;
-        else if (interacted) root.rotation.y *= 0.96;
+        // Dokunmatik cihazda tek bir tanıtım salınımı yapıp durur, masaüstünde sürer
+        const swaying = !interacted && !stage.reduced && (!stage.touch || t < SWAY_PERIOD);
+        if (swaying) {
+          root.rotation.y = Math.sin(t * 0.45) * 0.35;
+          active = true;
+        } else if (Math.abs(root.rotation.y) > 0.0005) {
+          root.rotation.y *= 0.96;
+          active = true;
+        }
       }
 
       if (canScrubOrAnimate && instanceGeo && nozzle && currentManual === null && !stage.reduced) {
@@ -490,9 +508,11 @@ export default function BustViewer({
             nozzle.position.y += 0.045;
             nozzle.scale.multiplyScalar(0.9);
             if (nozzle.scale.x < 0.05) nozzle.visible = false;
+            active = true;
           }
         }
       }
+      return active;
     });
 
     return () => {

@@ -23,6 +23,8 @@ export type Product = {
   description: string;
   shopierLink?: string;
   priceOptions?: PriceOption[];
+  /** Varsa ürün sayfasında baskıya yazılacak metin sorulur ve sipariş mesajına eklenir. */
+  personalization?: { label: string; placeholder: string };
 };
 
 export const products = raw as unknown as Product[];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
   ChevronDown,
   MessageCircle,
 } from "lucide-react";
+import { useMediaQuery } from "@/lib/hooks";
 import { InstagramIcon } from "@/app/components/SocialIcons";
 import {
   bustFinishes,
@@ -91,7 +92,33 @@ export default function BustDesigner() {
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
   const onGlError = useCallback(() => setNoGl(true), []);
+
+  // 3D önizleme yalnızca gerçekten görünen yerde kurulur; mobilde kullanıcı açana kadar model inmez
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+
+  // Mobil alt çubuk, tasarlayıcıya gelinmeden görünmez (ilk ekranda ikinci bir CTA oluşmaz)
+  const [barVisible, setBarVisible] = useState(false);
+  useEffect(() => {
+    const el = topRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => setBarVisible(e.isIntersecting || e.boundingClientRect.top < 0),
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  function goToStep(next: number) {
+    setStep(next);
+    // Yeni adım çizildikten sonra adım göstergesini ekranın üstüne getir
+    requestAnimationFrame(() => {
+      const top = topRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) topRef.current?.scrollIntoView({ block: "start" });
+    });
+  }
 
   const size = bustSizes.find((s) => s.id === sizeId) ?? bustSizes[1];
   const kindInfo = kinds.find((k) => k.id === kind) ?? kinds[0];
@@ -211,7 +238,10 @@ export default function BustDesigner() {
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+      <div
+        ref={topRef}
+        className="grid scroll-mt-20 grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12"
+      >
         {/* Sol: 3 Adımlı Seçim Akışı */}
         <div>
           {/* Tıklanabilir Adım Göstergesi */}
@@ -226,9 +256,9 @@ export default function BustDesigner() {
                 <li key={label}>
                   <button
                     type="button"
-                    onClick={() => setStep(i)}
+                    onClick={() => goToStep(i)}
                     aria-current={active ? "step" : undefined}
-                    className={`flex min-h-[44px] w-full items-center gap-2.5 rounded-lg border px-3 text-left text-sm transition-colors duration-150 ${
+                    className={`flex min-h-[44px] w-full items-center gap-1.5 rounded-lg border px-1.5 text-left text-[13px] sm:gap-2.5 sm:px-3 sm:text-sm transition-colors duration-150 ${
                       active
                         ? "border-steel/60 bg-secondary text-foreground"
                         : "border-transparent text-muted hover:border-border hover:text-foreground"
@@ -481,7 +511,7 @@ export default function BustDesigner() {
             {step > 0 && (
               <button
                 type="button"
-                onClick={() => setStep((s) => s - 1)}
+                onClick={() => goToStep(step - 1)}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-line px-6 text-[15px] font-medium text-foreground transition-colors duration-150 hover:border-foreground/50"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -491,7 +521,7 @@ export default function BustDesigner() {
             {step < 2 ? (
               <button
                 type="button"
-                onClick={() => setStep((s) => s + 1)}
+                onClick={() => goToStep(step + 1)}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-accent px-7 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim"
               >
                 Devam Et
@@ -524,7 +554,7 @@ export default function BustDesigner() {
                 }`}
               />
             </button>
-            {mobilePreviewOpen && (
+            {mobilePreviewOpen && !isDesktop && (
               <div className="steel-panel mt-3 rounded-xl bg-secondary p-4">
                 {previewBody}
               </div>
@@ -546,19 +576,24 @@ export default function BustDesigner() {
                 Adım {step + 1} / {stepNames.length}
               </span>
             </div>
-            {previewBody}
+            {isDesktop && previewBody}
           </div>
         </aside>
       </div>
 
       {/* Mobil Alt Sabit Aksiyon Çubuğu */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+      <div
+        data-mobile-bar="lg"
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,visibility] duration-200 lg:hidden ${
+          barVisible ? "" : "invisible translate-y-full"
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-xs text-muted">
               {size.height} · {finish.name}
             </p>
-            <p className="text-base font-semibold tabular-nums text-foreground">
+            <p className="whitespace-nowrap text-base font-semibold tabular-nums text-foreground">
               {priced ? formatPrice(size.price) : "Ön değerlendirme"}
             </p>
           </div>
@@ -567,7 +602,7 @@ export default function BustDesigner() {
             {step > 0 && (
               <button
                 type="button"
-                onClick={() => setStep((s) => s - 1)}
+                onClick={() => goToStep(step - 1)}
                 aria-label="Önceki adım"
                 className="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-foreground"
               >
@@ -577,7 +612,7 @@ export default function BustDesigner() {
             {step < 2 ? (
               <button
                 type="button"
-                onClick={() => setStep((s) => s + 1)}
+                onClick={() => goToStep(step + 1)}
                 className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-ink"
               >
                 Devam Et
@@ -587,9 +622,9 @@ export default function BustDesigner() {
               <button
                 type="button"
                 onClick={handleSend}
-                className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-ink"
+                className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-3.5 text-sm font-semibold text-accent-ink min-[400px]:px-5"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="hidden h-4 w-4 min-[400px]:block" />
                 WhatsApp’ta Gönder
               </button>
             )}

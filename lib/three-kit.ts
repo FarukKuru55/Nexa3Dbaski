@@ -8,7 +8,12 @@ export type Stage = {
   renderer: THREE.WebGLRenderer;
   controls: OrbitControls;
   reduced: boolean;
-  onFrame: (cb: (t: number, dt: number) => void) => void;
+  /** Kaba işaretçili (dokunmatik) cihaz: sürekli süs hareketleri kısaltılır. */
+  touch: boolean;
+  /** Sahne değiştiğinde bir kare çizdirir (renk, yazı, katman vb.). */
+  invalidate: () => void;
+  /** Geri çağrı `true` döndürdüğü sürece sahne çizilmeye devam eder. */
+  onFrame: (cb: (t: number, dt: number) => boolean) => void;
   dispose: () => void;
 };
 
@@ -16,16 +21,22 @@ type Options = {
   fov?: number;
   cam: [number, number, number];
   target: [number, number, number];
+  /** Ekran kartı bağlamı sonradan kaybolursa çağrılır (fotoğraf/siluet yedeğine dönmek için). */
+  onContextLost?: () => void;
 };
 
 /** Şeffaf arka planlı, fırçalanmış çelik stüdyo ışıklı sahne. WebGL yoksa hata fırlatır. */
 export function createStage(container: HTMLElement, o: Options): Stage {
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  const weak = touch && (memory <= 4 || (navigator.hardwareConcurrency || 8) <= 4);
+
   const renderer = new THREE.WebGLRenderer({
-    antialias: true,
+    antialias: !weak,
     alpha: true,
-    powerPreference: "high-performance",
+    powerPreference: touch ? "default" : "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, weak ? 1.25 : touch ? 1.5 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;";
@@ -61,10 +72,11 @@ export function createStage(container: HTMLElement, o: Options): Stage {
   controls.update();
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cbs: ((t: number, dt: number) => void)[] = [];
-  let visible = true;
+  const cbs: ((t: number, dt: number) => boolean)[] = [];
   let raf = 0;
-  const clock = new THREE.Clock();
+  let dirty = true;
+  let last = performance.now();
+  let elapsed = 0;
 
   function resize() {
     const w = container.clientWidth || 1;
@@ -72,29 +84,54 @@ export function createStage(container: HTMLElement, o: Options): Stage {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    dirty = true;
   }
   const ro = new ResizeObserver(resize);
   ro.observe(container);
   resize();
 
-  const io = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  // Sürükleme sırasında OrbitControls kendi güncellemesini yapar; değişimi olayla yakala
+  controls.addEventListener("change", () => {
+    dirty = true;
+  });
+
+  // Yalnızca değişiklik olan kareleri çizer; sahne durunca ekran kartı boşta kalır
+  function tick(now: number) {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(Math.max((now - last) / 1000, 0), 0.1);
+    last = now;
+    elapsed += dt;
+    let active = false;
+    for (const cb of cbs) active = cb(elapsed, dt) || active;
+    const moved = controls.update(dt);
+    if (!dirty && !active && !moved) return;
+    dirty = false;
+    renderer.render(scene, camera);
+  }
+  function start() {
+    if (raf) return;
+    last = performance.now();
+    dirty = true;
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  // Ekran dışındayken döngü tamamen durur, geri gelince kaldığı yerden sürer
+  const io = new IntersectionObserver((entries) => {
+    if (entries[entries.length - 1].isIntersecting) start();
+    else stop();
   });
   io.observe(container);
 
-  function tick() {
-    raf = requestAnimationFrame(tick);
-    if (!visible) {
-      clock.getDelta();
-      return;
-    }
-    const dt = clock.getDelta();
-    const t = clock.elapsedTime;
-    cbs.forEach((cb) => cb(t, dt));
-    controls.update(dt);
-    renderer.render(scene, camera);
-  }
-  tick();
+  const handleLost = (e: Event) => {
+    e.preventDefault();
+    stop();
+    o.onContextLost?.();
+  };
+  renderer.domElement.addEventListener("webglcontextlost", handleLost);
 
   return {
     scene,
@@ -102,11 +139,16 @@ export function createStage(container: HTMLElement, o: Options): Stage {
     renderer,
     controls,
     reduced,
+    touch,
+    invalidate: () => {
+      dirty = true;
+    },
     onFrame: (cb) => {
       cbs.push(cb);
     },
     dispose: () => {
-      cancelAnimationFrame(raf);
+      stop();
+      renderer.domElement.removeEventListener("webglcontextlost", handleLost);
       ro.disconnect();
       io.disconnect();
       controls.dispose();

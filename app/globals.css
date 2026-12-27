@@ -79,10 +79,66 @@
   ::-webkit-scrollbar-thumb:hover { background: rgb(127 166 209 / 0.45); }
 }
 
+/* html + body birlikte overflow-x alınca sticky çalışmaz; yalnızca ana sayfada kaydırma pencereye verilir */
+html:has([data-home-stage]) { overflow-x: visible; }
+
+@utility stage-h {
+  height: calc(100vh - 4rem);
+  height: calc(100svh - 4rem);
+}
+
+/* Ana sayfa stüdyo zemini: baskı tablası ızgarası (ince 48px, belirgin 240px) */
+.build-plate {
+  background-image:
+    linear-gradient(rgb(180 198 224 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(180 198 224 / 0.1) 1px, transparent 1px),
+    linear-gradient(rgb(180 198 224 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(180 198 224 / 0.05) 1px, transparent 1px);
+  background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
+  background-position: center top;
+}
+
+/* 3D büst inene kadar aynı kadrajda duran ilk kare (BustScene ilk çekimiyle eşleşir) */
+.bust-poster {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: auto;
+  max-width: none;
+  height: min(73.9%, 129.9vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+@media (min-width: 768px) {
+  .bust-poster { left: 67%; top: 51%; height: min(100%, 79.5vw); }
+}
+
+/* Fırçalanmış metalden kesilmiş dev harfler */
+.steel-type {
+  color: #1b2940;
+  background-image:
+    repeating-linear-gradient(to bottom, rgb(7 11 20 / 0.2) 0 1px, transparent 1px 4px),
+    linear-gradient(176deg, #41587c 8%, #22334f 46%, #131e2f 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* Fırçalanmış çelik panel: ince 1px çerçeve + üst kenar metalik pah yansıması */
 .steel-panel {
   border: 1px solid var(--color-border);
   box-shadow: inset 0 1px 0 rgb(232 238 247 / 0.08);
+}
+
+/* Sabit alt çubuklu sayfalarda alt bilginin çubuğun altında kalmasını önler */
+@media (max-width: 1023px) {
+  body:has([data-mobile-bar="lg"]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) {
+  body:has([data-mobile-bar="md"]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 }
 
 /* Katman ayırıcı: 3D baskı katmanlarından doğan üç ince çelik çizgi */

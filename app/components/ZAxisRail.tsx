@@ -4,11 +4,11 @@ import { useState } from "react";
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useMediaQuery, useReducedMotion } from "@/lib/hooks";
 
 const MAX_Z_MM = 250;
 const TICKS = Array.from({ length: 26 }, (_, i) => i);
@@ -18,6 +18,12 @@ const TICKS = Array.from({ length: 26 }, (_, i) => i);
  * dikey 3D yazıcı Z-ekseni cetveli. Sayfa kaydıkça canlı milimetre ve nozul konumunu gösterir.
  */
 export default function ZAxisRail() {
+  // Cetvel yalnızca xl+ ekranda görünür; mobilde kaydırma dinleyicisi hiç kurulmasın
+  const wide = useMediaQuery("(min-width: 1280px) and (prefers-reduced-motion: no-preference)");
+  return wide ? <Rail /> : null;
+}
+
+function Rail() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, {

@@ -4,11 +4,11 @@ import { useRef, useState } from "react";
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks";
 
 const BUST_FLOW_STEPS = [
   {

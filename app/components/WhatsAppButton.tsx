@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { buildWhatsAppLink } from "@/data/bust";
 
@@ -12,8 +12,29 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
+const CONTROLS = "a, button, input, textarea, select, summary";
+
+/** Butonun altında tıklanabilir bir öğe var mı? (Büyük görsel kartlar engel sayılmaz.) */
+function coversControl(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      const x = r.left + (r.width * i) / 3;
+      const y = r.top + (r.height * j) / 3;
+      for (const hit of document.elementsFromPoint(x, y)) {
+        const control = hit.closest(CONTROLS);
+        if (!control || el.contains(control)) continue;
+        if (control.getBoundingClientRect().height < 100) return true;
+      }
+    }
+  }
+  return false;
+}
+
 export default function WhatsAppButton() {
   const [mounted, setMounted] = useState(false);
+  const [covering, setCovering] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -21,19 +42,44 @@ export default function WhatsAppButton() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Sabit mobil aksiyon çubuğu olan sayfalarda çakışmayı önle
-  const hideOnMobile =
-    pathname?.startsWith("/ozel-bust") || pathname?.startsWith("/ozel-tablo");
+  // Mobilde başka bir butonun veya form alanının üstüne geldiğinde geri çekil
+  useEffect(() => {
+    if (!mounted) return;
+    const mobile = window.matchMedia("(max-width: 1023px)");
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      timer = undefined;
+      const el = boxRef.current;
+      setCovering(Boolean(el && el.offsetWidth && mobile.matches && coversControl(el)));
+    };
+    const schedule = () => {
+      timer ??= setTimeout(check, 90);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [mounted, pathname]);
+
+  // Sabit mobil aksiyon çubuğu veya kendi WhatsApp butonu olan sayfalarda mobilde gizle
+  let visibility = "";
+  if (pathname?.startsWith("/ozel-bust") || pathname?.startsWith("/ozel-tablo")) {
+    visibility = "hidden lg:block";
+  } else if (pathname?.startsWith("/urunler/") || pathname?.startsWith("/iletisim")) {
+    visibility = "hidden md:block";
+  }
+  const shown = mounted && !covering;
 
   return (
     <div
-      className={`fixed bottom-4 right-4 z-30 transition-all duration-300 ease-out md:bottom-6 md:right-6 ${
-        hideOnMobile ? "hidden lg:block" : ""
+      ref={boxRef}
+      className={`fixed bottom-4 right-4 z-30 transition-opacity duration-200 ease-out md:bottom-6 md:right-6 ${visibility} ${
+        shown ? "opacity-100" : "pointer-events-none invisible opacity-0"
       }`}
-      style={{
-        opacity: mounted ? 1 : 0,
-        transform: mounted ? "scale(1)" : "scale(0)",
-      }}
     >
       <a
         href={buildWhatsAppLink("Merhaba, özel bir 3D tasarım hakkında bilgi almak istiyorum.")}

@@ -93,7 +93,7 @@ export default function Hero() {
   }
 
   const tabClass = (active: boolean) =>
-    `min-h-[34px] rounded-md px-2.5 text-[12px] font-medium transition-colors duration-150 sm:min-h-[36px] sm:px-3.5 sm:text-[13px] ${
+    `min-h-[34px] whitespace-nowrap rounded-md px-2.5 text-[12px] font-medium transition-colors duration-150 sm:min-h-[36px] sm:px-3.5 sm:text-[13px] ${
       active
         ? "bg-accent text-accent-ink"
         : "text-muted hover:text-foreground"
@@ -101,7 +101,7 @@ export default function Hero() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-8 pt-4 md:px-8 md:pb-14 md:pt-12">
-      <div className="grid gap-y-4 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+      <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
         {/* 1) Başlık Bloğu — Mobilde ilk ekranda üstte */}
         <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
@@ -147,10 +147,11 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={startReplay}
+                  aria-label="Yeniden bas"
                   className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-md border border-border bg-card/70 px-2.5 text-xs text-foreground/85 transition-colors duration-150 hover:border-line hover:text-foreground sm:min-h-[36px] sm:px-3"
                 >
                   <RotateCcw className="h-3.5 w-3.5 text-steel" />
-                  <span>Yeniden bas</span>
+                  <span className="hidden min-[430px]:inline">Yeniden bas</span>
                 </button>
               ) : (
                 <span className="shrink-0 text-[11px] tabular-nums text-muted sm:text-xs">
@@ -161,11 +162,7 @@ export default function Hero() {
 
             {/* Görsel / 3D Sahne Alanı */}
             <div
-              className={`relative w-full overflow-hidden ${
-                show3d
-                  ? "aspect-[16/10] min-h-[225px] bg-stage sm:min-h-[310px]"
-                  : "aspect-[16/10] bg-stage"
-              }`}
+              className="relative aspect-[16/10] w-full overflow-hidden bg-stage"
             >
               {show3d ? (
                 <BustViewer

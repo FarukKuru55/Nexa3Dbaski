@@ -28,6 +28,7 @@
     "price": "349 TL",
     "image": "/images/numarator.png",
     "category": "Kişiye Özel",
+    "personalization": { "label": "Numaratöre yazılacak numara", "placeholder": "Örn: telefon veya plaka numaranız" },
     "filterTag": "Numaratör",
     "description": "Aracınızın iç mekanına özel tasarlanmış bu numaratör, plaka numaranızın kabartmalı bir şekilde 3D baskısıyla kişiselleştirilmiştir. Dayanıklı malzeme seçimi ve montaj uyumluluğu ile araç içi estetiğinizi tamamlayıcı bir aksesuar sunar.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/47733005"
@@ -41,6 +42,7 @@
     "discountBadge":"%14 İndirim",
     "image": "/images/anahtarlik.png",
     "category": "Kişiye Özel",
+    "personalization": { "label": "Anahtarlığa yazılacak plaka / metin", "placeholder": "Örn: 55 ABC 123" },
     "filterTag": "Anahtarlık",
     "description": "Kişiye özel plaka metniyle kabartmalı olarak üretilen bu anahtarlık, 3D baskı teknolojisinin hassasiyetini cebinize taşıyor. Dayanıklı filament yapısı ile uzun ömürlü kullanım sağlar ve kişiye özel hediye arayanlar için ideal bir seçimdir.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/47804827"

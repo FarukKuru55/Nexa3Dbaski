@@ -30,6 +30,7 @@ export default function ProductModelViewer({
 }) {
   const host = useRef<HTMLDivElement>(null);
   const matRef = useRef<THREE.MeshPhysicalMaterial | null>(null);
+  const stageRef = useRef<ReturnType<typeof createStage> | null>(null);
   const initialColor = useRef(color);
   const [loading, setLoading] = useState(true);
 
@@ -37,6 +38,7 @@ export default function ProductModelViewer({
     initialColor.current = color;
     if (matRef.current) {
       matRef.current.color.set(color);
+      stageRef.current?.invalidate();
     }
   }, [color]);
 
@@ -50,12 +52,14 @@ export default function ProductModelViewer({
         fov: 30,
         cam: [0, 1.35, 4.1],
         target: [0, 0.78, 0],
+        onContextLost: () => onError?.(),
       });
     } catch {
       onError?.();
       return;
     }
 
+    stageRef.current = stage;
     const { scene, controls } = stage;
     controls.minPolarAngle = 0.45;
     controls.maxPolarAngle = 1.68;
@@ -140,6 +144,7 @@ export default function ProductModelViewer({
         model.position.y -= scaledBox.min.y;
 
         root.add(model);
+        stage.invalidate();
         setLoading(false);
       },
       undefined,
@@ -159,6 +164,7 @@ export default function ProductModelViewer({
     return () => {
       disposed = true;
       matRef.current = null;
+      stageRef.current = null;
       el.removeEventListener("pointerdown", onDown);
       stage.dispose();
     };

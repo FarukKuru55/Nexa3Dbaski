@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import ProductGallery from "./ProductGallery";
 import BuyBox from "./BuyBox";
 import ProductCard from "@/app/components/ProductCard";
+import { ogImage } from "@/lib/og";
 import { SITE_URL, findProduct, productImages, products } from "@/lib/products";
 
 interface ProductPageProps {
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: `${product.name} | Nexa3D Baskı`,
       description: product.description,
       url: `${SITE_URL}/urunler/${product.slug}`,
-      images: [{ url: product.image }],
+      images: [ogImage(product.slug, product.image)],
       type: "website",
     },
   };
@@ -68,7 +69,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 md:px-8 md:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="Konum" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
+      <nav aria-label="Konum" className="mb-4 md:mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
         <Link href="/" className="hover:text-steel">Ana sayfa</Link>
         <span aria-hidden="true">/</span>
         <Link href="/urunler" className="hover:text-steel">Mağaza</Link>
@@ -78,7 +79,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
         </Link>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-12 md:gap-14">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-7">
           <ProductGallery
             images={productImages(product)}

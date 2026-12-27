@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks";
 import { HUEFORGE_EXAMPLE_IMAGE } from "@/data/hueforge";
 
 const FILAMENT_LAYERS = [
@@ -32,9 +33,9 @@ export default function HueForgeLayerStack({
       <button
         type="button"
         onClick={() => setTapped((v) => !v)}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(true)}
         onBlur={() => setHovered(false)}
         aria-pressed={tapped}
         aria-label="4 katmanlı 3D kabartma tablo yapısını incele"
@@ -60,8 +61,6 @@ export default function HueForgeLayerStack({
           className="relative h-[112px] w-[112px] sm:h-[124px] sm:w-[124px]"
           style={{ transformStyle: "preserve-3d" }}
           initial={reduced ? false : { rotateX: 16, rotateY: -14, rotateZ: 2 }}
-          whileInView={reduced ? undefined : { rotateX: 18, rotateY: -15, rotateZ: 2 }}
-          viewport={{ once: true, amount: 0.5 }}
           animate={
             reduced
               ? { rotateX: 0, rotateY: 0, rotateZ: 0 }
