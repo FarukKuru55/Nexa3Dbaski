@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-export type CartLine = { key: string; slug: string; option?: string; qty: number };
+export type CartLine = { key: string; slug: string; option?: string; note?: string; qty: number };
 
 export type StoreState = {
   cart: CartLine[];
@@ -85,16 +85,16 @@ export function useStore() {
   return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);
 }
 
-export const lineKey = (slug: string, option?: string) =>
-  option ? `${slug}::${option}` : slug;
+export const lineKey = (slug: string, option?: string, note?: string) =>
+  [slug, option, note && `not:${note}`].filter(Boolean).join("::");
 
-export function addToCart(slug: string, option?: string, qty = 1) {
+export function addToCart(slug: string, option?: string, qty = 1, note?: string) {
   const s = getSnapshot();
-  const key = lineKey(slug, option);
+  const key = lineKey(slug, option, note);
   const existing = s.cart.find((l) => l.key === key);
   const cart = existing
     ? s.cart.map((l) => (l.key === key ? { ...l, qty: Math.min(l.qty + qty, 20) } : l))
-    : [...s.cart, { key, slug, option, qty }];
+    : [...s.cart, { key, slug, option, note, qty }];
   set({ cart, cartOpen: true, quickView: null }, true);
 }
 

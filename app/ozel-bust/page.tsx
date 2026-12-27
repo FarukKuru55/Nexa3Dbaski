@@ -12,6 +12,7 @@ import {
   formatPrice,
   occasions,
 } from "@/data/bust";
+import { ogImage } from "@/lib/og";
 import { hueforgeSizes } from "@/data/hueforge";
 
 export const metadata: Metadata = {
@@ -19,6 +20,15 @@ export const metadata: Metadata = {
   description:
     "Fotoğraflarınızdan kişiye özel 3D portre büst. 15, 20 ve 25 cm boyut seçenekleri, isme özel kaide. Samsun'da üretim, Türkiye'ye gönderim.",
   alternates: { canonical: "/ozel-bust" },
+  openGraph: {
+    title: "Kişiye özel 3D portre büst | Nexa3D Baskı",
+    description:
+      "İki fotoğraftan sıfırdan modellenen 3D portre büst. 15, 20 ve 25 cm boyut seçenekleri.",
+    url: "/ozel-bust",
+    type: "website",
+    locale: "tr_TR",
+    images: [ogImage("bust", "/images/bust.png")],
+  },
 };
 
 export default function OzelBustPage() {
@@ -40,7 +50,7 @@ export default function OzelBustPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 md:px-8 md:pt-14 lg:pb-12">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-5 md:px-8 md:pt-14 lg:pb-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

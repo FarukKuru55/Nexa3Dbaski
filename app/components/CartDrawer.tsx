@@ -8,7 +8,7 @@ import { useDialog } from "@/lib/hooks";
 import { findProduct, formatTL, shopierFor, unitPrice, type Product } from "@/lib/products";
 import { buildWhatsAppLink } from "@/data/bust";
 
-type Line = { key: string; product: Product; option?: string; qty: number; unit: number };
+type Line = { key: string; product: Product; option?: string; note?: string; qty: number; unit: number };
 
 export default function CartDrawer() {
   const { cart, cartOpen } = useStore();
@@ -19,16 +19,18 @@ export default function CartDrawer() {
   const lines: Line[] = cart.flatMap((l) => {
     const product = findProduct(l.slug);
     return product
-      ? [{ key: l.key, product, option: l.option, qty: l.qty, unit: unitPrice(product, l.option) }]
+      ? [{ key: l.key, product, option: l.option, note: l.note, qty: l.qty, unit: unitPrice(product, l.option) }]
       : [];
   });
   const total = lines.reduce((n, l) => n + l.unit * l.qty, 0);
 
   function orderMessage() {
-    const rows = lines.map(
-      (l) =>
-        `• ${l.qty} x ${l.product.name}${l.option ? ` (${l.option})` : ""} - ${formatTL(l.unit * l.qty)}`,
-    );
+    const rows = lines.map((l) => {
+      const row = `• ${l.qty} x ${l.product.name}${l.option ? ` (${l.option})` : ""} - ${formatTL(l.unit * l.qty)}`;
+      return l.product.personalization
+        ? `${row}\n  Yazılacak metin: ${l.note ?? "Bu sohbetten ileteceğim"}`
+        : row;
+    });
     return [
       "Merhaba, Havale / EFT ile sipariş vermek istiyorum:",
       "",
@@ -86,12 +88,13 @@ export default function CartDrawer() {
                     <div className="flex min-w-0 flex-1 flex-col">
                       <p className="line-clamp-2 text-[15px] font-medium leading-snug">{l.product.name}</p>
                       {l.option && <p className="mt-0.5 text-sm text-muted">{l.option}</p>}
+                      {l.note && <p className="mt-0.5 truncate text-sm text-muted">“{l.note}”</p>}
                       <div className="mt-auto flex items-center justify-between pt-3">
                         <div className="flex items-center rounded-full border border-border">
                           <button
                             onClick={() => setQty(l.key, l.qty - 1)}
                             aria-label="Adedi azalt"
-                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+                            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -101,27 +104,27 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQty(l.key, l.qty + 1)}
                             aria-label="Adedi artır"
-                            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
+                            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.05]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
                         <p className="font-semibold tabular-nums">{formatTL(l.unit * l.qty)}</p>
                       </div>
-                      <div className="mt-2 flex gap-4 text-[13px]">
+                      <div className="mt-2 flex items-center gap-2 text-[13px]">
                         {shopier && (
                           <a
                             href={shopier}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-foreground underline decoration-line underline-offset-4 hover:decoration-foreground"
+                            className="inline-flex h-10 flex-1 items-center justify-center whitespace-nowrap rounded-lg border border-line bg-card px-2 font-medium text-foreground transition-colors hover:border-steel"
                           >
                             Kart ile öde · Shopier
                           </a>
                         )}
                         <button
                           onClick={() => setQty(l.key, 0)}
-                          className="text-muted underline underline-offset-4 hover:text-foreground"
+                          className="h-10 px-2 text-muted underline underline-offset-4 hover:text-foreground"
                         >
                           Kaldır
                         </button>
@@ -132,14 +135,14 @@ export default function CartDrawer() {
               })}
             </ul>
 
-            <div className="border-t border-border bg-secondary px-5 py-5">
+            <div className="border-t border-border bg-secondary px-5 py-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-muted">Ara toplam</span>
                 <span className="text-2xl font-semibold tabular-nums">{formatTL(total)}</span>
               </div>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                Kartla ödeme için her ürünün altındaki “Kart ile öde · Shopier” bağlantısını kullanın. Havale / EFT
-                tercih ederseniz sepet özetiniz WhatsApp’tan iletilir, IBAN ve kargo bilgisi yanıt olarak gönderilir.
+                Kartla ödemede her ürünü kendi butonundan ayrı ödeyin; adedi Shopier’de kontrol edin. Havale /
+                EFT’de sepet özetiniz WhatsApp’tan iletilir, IBAN yanıt olarak gelir.
               </p>
               <a
                 href={buildWhatsAppLink(orderMessage())}
@@ -151,7 +154,7 @@ export default function CartDrawer() {
               </a>
               <button
                 onClick={clearCart}
-                className="mt-3 w-full text-center text-[13px] text-muted underline underline-offset-4 hover:text-foreground"
+                className="mt-1 min-h-[40px] w-full text-center text-[13px] text-muted underline underline-offset-4 hover:text-foreground"
               >
                 Sepeti temizle
               </button>

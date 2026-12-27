@@ -85,6 +85,14 @@
   box-shadow: inset 0 1px 0 rgb(232 238 247 / 0.08);
 }
 
+/* Sabit alt çubuklu sayfalarda alt bilginin çubuğun altında kalmasını önler */
+@media (max-width: 1023px) {
+  body:has([data-mobile-bar="lg"]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) {
+  body:has([data-mobile-bar="md"]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
 /* Katman ayırıcı: 3D baskı katmanlarından doğan üç ince çelik çizgi */
 .layer-rule {
   height: 7px;

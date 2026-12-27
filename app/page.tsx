@@ -45,14 +45,14 @@ export default function Home() {
         {/* Üst editoryal vurgu sırası (2 geniş ürün kartı) */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {featured.map((p) => (
-            <ProductCard key={p.id} product={p} priority featured />
+            <ProductCard key={p.id} product={p} featured />
           ))}
         </div>
 
         {/* Devam kataloğu (dengeli 2/3 sütun ızgara) */}
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:gap-x-6">
-          {shelf.map((p, i) => (
-            <ProductCard key={p.id} product={p} priority={i < 2} />
+          {shelf.map((p) => (
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>

@@ -42,7 +42,7 @@ export default function Navbar() {
     "relative flex h-10 w-10 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-border hover:bg-secondary";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border bg-background md:bg-background/95 md:backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8">
         <Link href="/" aria-label="Nexa3D Baskı ana sayfa" className="shrink-0">
           <Logo />

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ImagePlus, Upload, X } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks";
 import { buildWhatsAppLink, formatPrice } from "@/data/bust";
 import {
   DEFAULT_HUEFORGE_SIZE,
@@ -359,6 +360,8 @@ export default function HueForgeStudio({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const conceptInputRef = useRef<HTMLTextAreaElement>(null);
   const objectUrlRef = useRef<string | null>(null);
+  const previewRef = useRef<HTMLElement>(null);
+  const revealPreview = useRef(false);
 
   const size = hueforgeSizes.find((s) => s.id === sizeId) ?? hueforgeSizes[1];
   const frame = framed ? hueforgeFrames[1] : hueforgeFrames[0];
@@ -400,6 +403,11 @@ export default function HueForgeStudio({
       const result = renderAutoFourColor(loadedImg, canvas, ratio);
       setExtractedColors(result.colors);
       setLayerUrls(result.layerUrls);
+      // Yeni fotoğraf sonrası mobilde sonucu göster (masaüstünde önizleme zaten yanda durur)
+      if (revealPreview.current) {
+        revealPreview.current = false;
+        if (window.innerWidth < 1024) previewRef.current?.scrollIntoView({ block: "start" });
+      }
     });
     return () => cancelAnimationFrame(raf);
   }, [loadedImg, ratio, tab]);
@@ -421,6 +429,7 @@ export default function HueForgeStudio({
     setFileName(file.name);
     setPreviewMode("relief");
     setHighlightedLayer(null);
+    revealPreview.current = true;
     setPhotoUrl(url);
   }, []);
 
@@ -584,10 +593,11 @@ export default function HueForgeStudio({
 
       {/* SEKME 1: KENDİ FOTOĞRAFINI DENE */}
       {tab === "photo" && (
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Sol sütun: Fotoğraf yükleme + Boyut + Çerçeve + Not */}
-          <div className="flex flex-col gap-7 lg:col-span-6">
-            <div>
+          {/* Mobilde sütun çözülür: fotoğraf yüklendiğinde önizleme hemen yükleme kutusunun altına gelir */}
+          <div className="contents lg:col-span-6 lg:flex lg:flex-col lg:gap-7">
+            <div className="order-1">
               <p className="text-sm font-medium text-foreground">Fotoğrafını yükle</p>
               <input
                 ref={fileInputRef}
@@ -676,9 +686,9 @@ export default function HueForgeStudio({
               )}
             </div>
 
-            {sizeAndFrameControls}
+            <div className="order-3 flex flex-col gap-7">{sizeAndFrameControls}</div>
 
-            <div>
+            <div className="order-4">
               <div className="flex items-baseline justify-between gap-2">
                 <label htmlFor="hf-photo-note" className="text-sm font-medium text-foreground">
                   Kısa not
@@ -698,7 +708,12 @@ export default function HueForgeStudio({
           </div>
 
           {/* Sağ sütun (sticky): Boş ölçek tuvali veya 4 Renkli / Katman Görünümü / Orijinal */}
-          <aside className="lg:sticky lg:top-24 lg:col-span-6">
+          <aside
+            ref={previewRef}
+            className={`scroll-mt-20 lg:sticky lg:top-24 lg:order-none lg:col-span-6 ${
+              loadedImg ? "order-2" : "order-5"
+            }`}
+          >
             <div className="steel-panel overflow-hidden rounded-xl bg-secondary">
               {/* Üst şerit */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2.5 sm:px-4">
@@ -715,7 +730,7 @@ export default function HueForgeStudio({
                       type="button"
                       aria-pressed={previewMode === "relief"}
                       onClick={() => setPreviewMode("relief")}
-                      className={`rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
+                      className={`min-h-[36px] rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
                         previewMode === "relief"
                           ? "bg-accent text-accent-ink"
                           : "text-muted hover:text-foreground"
@@ -727,7 +742,7 @@ export default function HueForgeStudio({
                       type="button"
                       aria-pressed={previewMode === "layers"}
                       onClick={() => setPreviewMode("layers")}
-                      className={`rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
+                      className={`min-h-[36px] rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
                         previewMode === "layers"
                           ? "bg-accent text-accent-ink"
                           : "text-muted hover:text-foreground"
@@ -739,7 +754,7 @@ export default function HueForgeStudio({
                       type="button"
                       aria-pressed={previewMode === "original"}
                       onClick={() => setPreviewMode("original")}
-                      className={`rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
+                      className={`min-h-[36px] rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
                         previewMode === "original"
                           ? "bg-accent text-accent-ink"
                           : "text-muted hover:text-foreground"
@@ -1010,7 +1025,7 @@ export default function HueForgeStudio({
 
       {/* SEKME 2: KARAKTER / KONSEPT İSTE */}
       {tab === "concept" && (
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Sol sütun: Canlı boyut & çerçeve ölçekli gerçek baskı örneği */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <div className="steel-panel overflow-hidden rounded-xl bg-secondary">
@@ -1146,7 +1161,10 @@ export default function HueForgeStudio({
       )}
 
       {/* Mobil sabit özet + aksiyon çubuğu (WhatsAppButton bu rotada mobilde gizlidir) */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+      <div
+        data-mobile-bar="lg"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+      >
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[11px] text-muted">

@@ -9,6 +9,7 @@ import CartDrawer from "@/app/components/CartDrawer";
 import SearchOverlay from "@/app/components/SearchOverlay";
 import QuickView from "@/app/components/QuickView";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
+import { ogImage } from "@/lib/og";
 import { SITE_URL } from "@/lib/products";
 
 const bricolage = Bricolage_Grotesque({
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
     siteName: "Nexa3D Baskı",
     locale: "tr_TR",
     type: "website",
+    images: [ogImage("bust", "/images/bust.png")],
   },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },

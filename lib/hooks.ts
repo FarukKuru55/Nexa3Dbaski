@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 /** Panel açıkken Escape ile kapatır ve sayfa kaydırmasını kilitler. */
 export function useDialog(open: boolean, onClose: () => void) {
@@ -18,3 +18,19 @@ export function useDialog(open: boolean, onClose: () => void) {
     };
   }, [open, onClose]);
 }
+
+/** Medya sorgusunu canlı izler. Sunucuda ve ilk çizimde `false` döner. */
+export function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+/** Azaltılmış hareket tercihi. framer-motion sürümünden farkı: sunucu çıktısıyla uyuşmazlık yaratmaz. */
+export const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
