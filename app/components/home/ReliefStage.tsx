@@ -13,7 +13,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { formatPrice } from "@/data/bust";
-import { hueforgeFrames, hueforgeSizes } from "@/data/hueforge";
+import { HUEFORGE_MIN_PRICE, HUEFORGE_SIZES_TEXT } from "@/data/hueforge";
 import { WIDE_QUERY, useMediaQuery, useReducedMotion } from "@/lib/hooks";
 
 /** Örnek tasarımın renk ayrımı: üst üste binince tablonun kendisini oluşturur. */
@@ -140,9 +140,6 @@ export default function ReliefStage() {
     ({ rx, rz }) => `rotateZ(${(-rz).toFixed(2)}deg) rotateX(${(-rx).toFixed(2)}deg)`,
   );
 
-  const popular = hueforgeSizes.find((s) => s.popular) ?? hueforgeSizes[0];
-  const frame = hueforgeFrames.find((f) => f.price > 0);
-
   return (
     <section
       data-studio="tablo"
@@ -184,11 +181,11 @@ export default function ReliefStage() {
         <div className="relative z-10 flex flex-col md:col-start-1 md:row-start-3 md:mt-6 md:max-w-[27rem]">
           <div className="md:order-2 md:mt-6 md:rounded-xl md:border md:border-line md:bg-secondary/75 md:p-5 md:shadow-[inset_0_1px_0_rgb(var(--edge)/0.12)]">
             <p className="text-[2rem] font-semibold leading-none tracking-[-0.04em] tabular-nums md:text-[2.75rem]">
-              {formatPrice(popular.price)}
+              {formatPrice(HUEFORGE_MIN_PRICE)}
+              <span className="text-[1.05rem] font-medium tracking-[-0.02em] md:text-xl">’den başlayan</span>
             </p>
             <p className="mt-2 text-[15px] tabular-nums text-foreground/80">
-              {popular.label}
-              {frame && ` · mat siyah çerçeve +${formatPrice(frame.price)}`}
+              {HUEFORGE_SIZES_TEXT} · Kargo ücretsiz
             </p>
           </div>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted md:order-1 md:mt-0 md:text-base md:text-foreground/80">
