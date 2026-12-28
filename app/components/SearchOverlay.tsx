@@ -7,16 +7,16 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { closeSearch, useStore } from "@/lib/store";
 import { useDialog } from "@/lib/hooks";
-import { categories, matches, products } from "@/lib/products";
+import { categoriesOf, matches, type Product } from "@/lib/products";
 
-export default function SearchOverlay() {
+export default function SearchOverlay({ products }: { products: Product[] }) {
   const { searchOpen } = useStore();
   useDialog(searchOpen, closeSearch);
   if (!searchOpen) return null;
-  return <SearchPanel />;
+  return <SearchPanel products={products} />;
 }
 
-function SearchPanel() {
+function SearchPanel({ products }: { products: Product[] }) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -76,7 +76,7 @@ function SearchPanel() {
             <div className="p-5">
               <p className="mb-3 text-sm text-foreground/65">Kategoriler</p>
               <div className="flex flex-wrap gap-2">
-                {categories.map((c) => (
+                {categoriesOf(products).map((c) => (
                   <Link
                     key={c}
                     href={`/urunler?kategori=${encodeURIComponent(c)}`}

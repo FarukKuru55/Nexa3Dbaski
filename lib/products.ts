@@ -1,5 +1,3 @@
-import raw from "@/data/products.json";
-
 export type PriceOption = {
   label: string;
   price: string;
@@ -27,18 +25,27 @@ export type Product = {
   personalization?: { label: string; placeholder: string };
 };
 
-export const products = raw as unknown as Product[];
-
 export const SITE_URL = "https://www.nexa3dbaski.com.tr";
 
-export const parsePrice = (s: string) => Number(s.replace(/[^\d]/g, ""));
+/** "1.299,90 TL" -> 1299.9 */
+export const parsePrice = (s: string) => Number(s.replace(/[^\d,]/g, "").replace(",", "."));
 
-export const formatTL = (n: number) => `${n.toLocaleString("tr-TR")} TL`;
+export const formatTL = (n: number) =>
+  `${n.toLocaleString("tr-TR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} TL`;
 
-export const categories = Array.from(new Set(products.map((p) => p.category)));
+export const categoriesOf = (list: Product[]) => Array.from(new Set(list.map((p) => p.category)));
 
-export const findProduct = (slug: string) =>
-  products.find((p) => p.slug === slug);
+/**
+ * Tarayıcıdaki ürün kaydı. Sepet, favoriler ve hızlı bakış yalnızca slug saklar; ürünü buradan bulur.
+ * Sunucuda `getProducts()` (lib/shopier.ts) ile alınan liste CatalogSync bileşeniyle buraya yazılır.
+ */
+const registry = new Map<string, Product>();
+
+export const registerProducts = (list: Product[]) => {
+  for (const p of list) registry.set(p.slug, p);
+};
+
+export const findProduct = (slug: string) => registry.get(slug);
 
 export const productImages = (p: Product) =>
   p.images && p.images.length > 0 ? p.images : [p.image];

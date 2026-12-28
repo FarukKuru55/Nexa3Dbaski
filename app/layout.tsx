@@ -10,7 +10,9 @@ import SearchOverlay from "@/app/components/SearchOverlay";
 import QuickView from "@/app/components/QuickView";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import { ogImage } from "@/lib/og";
+import CatalogSync from "@/app/components/CatalogSync";
 import { SITE_URL } from "@/lib/products";
+import { getProducts } from "@/lib/shopier";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -40,9 +42,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+/** Shopier ürünleri en geç 5 dakikada bir tazelenir. */
+export const revalidate = 300;
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const products = await getProducts();
+
   return (
     <html
       lang="tr"
@@ -50,6 +57,7 @@ export default function RootLayout({
       className={`${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background" suppressHydrationWarning={true}>
+        <CatalogSync products={products} />
         <div className="relative flex flex-1 flex-col">
           <AnnouncementBar />
           <Navbar />
@@ -57,7 +65,7 @@ export default function RootLayout({
           <Footer />
         </div>
         <CartDrawer />
-        <SearchOverlay />
+        <SearchOverlay products={products} />
         <QuickView />
         <WhatsAppButton />
         <Analytics />

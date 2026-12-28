@@ -7,19 +7,25 @@ import BuyBox from "./BuyBox";
 import ProductCard from "@/app/components/ProductCard";
 import StudioPage from "@/app/components/StudioPage";
 import { ogImage } from "@/lib/og";
-import { SITE_URL, findProduct, productImages, products } from "@/lib/products";
+import CatalogSync from "@/app/components/CatalogSync";
+import { SITE_URL, parsePrice, productImages } from "@/lib/products";
+import { getProducts } from "@/lib/shopier";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Shopier'e sonradan eklenen ürünler ilk ziyarette üretilir, yeniden derleme gerekmez. */
+export const dynamicParams = true;
+export const revalidate = 300;
+
 export async function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+  return (await getProducts()).map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = findProduct(slug);
+  const product = (await getProducts()).find((p) => p.slug === slug);
   if (!product) return { title: "Ürün bulunamadı | Nexa3D Baskı" };
   return {
     title: `${product.name} | Nexa3D Baskı`,
@@ -43,7 +49,8 @@ const details = [
 
 export default async function ProductDetail({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = findProduct(slug);
+  const products = await getProducts();
+  const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 
   const related = [
@@ -56,12 +63,12 @@ export default async function ProductDetail({ params }: ProductPageProps) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: productImages(product).map((i) => `${SITE_URL}${i}`),
+    image: productImages(product).map((i) => new URL(i, SITE_URL).href),
     brand: { "@type": "Brand", name: "Nexa3D Baskı" },
     offers: {
       "@type": "Offer",
       priceCurrency: "TRY",
-      price: product.price.replace(/[^\d]/g, ""),
+      price: parsePrice(product.price),
       availability: "https://schema.org/InStock",
       url: `${SITE_URL}/urunler/${product.slug}`,
     },
@@ -69,9 +76,10 @@ export default async function ProductDetail({ params }: ProductPageProps) {
 
   return (
     <StudioPage spot="raf">
+      <CatalogSync products={[product, ...related]} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <nav

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { products, findProduct } from "@/lib/products";
+import { getProducts } from "@/lib/shopier";
 
 const tiles = [
   {
@@ -26,7 +26,9 @@ const tiles = [
   },
 ];
 
-export default function Collections() {
+export default async function Collections() {
+  const products = await getProducts();
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
       <div className="mb-8">
@@ -37,7 +39,7 @@ export default function Collections() {
       </div>
       <div className="grid gap-4 md:grid-cols-2 md:grid-rows-2">
         {tiles.map((t) => {
-          const cover = findProduct(t.cover);
+          const cover = products.find((p) => p.slug === t.cover);
           const count = products.filter((p) => p.category === t.category).length;
           if (!cover) return null;
           return (

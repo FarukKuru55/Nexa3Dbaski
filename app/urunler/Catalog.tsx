@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { PackageSearch, Search, X } from "lucide-react";
 import ProductCard from "@/app/components/ProductCard";
 import StudioPage from "@/app/components/StudioPage";
-import { categories, formatTL, matches, parsePrice, products } from "@/lib/products";
+import { categoriesOf, formatTL, matches, parsePrice, type Product } from "@/lib/products";
 
 type Sort = "onerilen" | "artan" | "azalan" | "indirim";
 
@@ -17,11 +17,12 @@ const sortLabels: Record<Sort, string> = {
   indirim: "İndirimli ürünler önce",
 };
 
-const prices = products.map((p) => parsePrice(p.price));
-const MIN = Math.min(...prices);
-const MAX = Math.max(...prices);
-
-export default function Catalog() {
+export default function Catalog({ products }: { products: Product[] }) {
+  const prices = products.map((p) => parsePrice(p.price));
+  // Kaydırıcı 10 TL adımlı: uçlar 10'a yuvarlanır ki en pahalı ürün hep kapsansın
+  const MIN = Math.floor(Math.min(...prices) / 10) * 10;
+  const MAX = Math.ceil(Math.max(...prices) / 10) * 10;
+  const categories = categoriesOf(products);
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const initialCat = params.get("kategori");
@@ -49,7 +50,7 @@ export default function Catalog() {
     if (sort === "azalan") sorted.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
     if (sort === "indirim") sorted.sort((a, b) => Number(!!b.oldPrice) - Number(!!a.oldPrice));
     return sorted;
-  }, [q, cat, sort, maxPrice]);
+  }, [products, q, cat, sort, maxPrice]);
 
   const filtersActive = q.trim() !== "" || cat !== "Tümü" || maxPrice < MAX;
 

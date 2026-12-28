@@ -4,22 +4,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
-import { categories, products } from "@/lib/products";
+import { categoriesOf, type Product } from "@/lib/products";
 import { addToCart, openQuickView } from "@/lib/store";
 
 /** Açılışta ortada duran ürün: iki yanı da dolu görünsün. */
 const START = 6;
 
-export default function ProductRail() {
+export default function ProductRail({ products }: { products: Product[] }) {
+  const last = products.length - 1;
+  const start = Math.min(START, last);
   const trackRef = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(START);
+  const [active, setActive] = useState(start);
   const dragged = useRef(false);
 
   const slots = () => Array.from(trackRef.current?.children ?? []) as HTMLElement[];
 
   const goTo = useCallback((i: number, behavior: ScrollBehavior = "smooth") => {
     const track = trackRef.current;
-    const el = track?.children[Math.max(0, Math.min(products.length - 1, i))] as
+    const el = track?.children[Math.max(0, Math.min(last, i))] as
       | HTMLElement
       | undefined;
     if (!track || !el) return;
@@ -28,7 +30,7 @@ export default function ProductRail() {
       left: el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2,
       behavior: calm ? "instant" : behavior,
     });
-  }, []);
+  }, [last]);
 
   // Kartların açısı kaydırma konumundan hesaplanır; React yeniden çizimi yalnızca ortadaki kart değişince olur
   useEffect(() => {
@@ -62,7 +64,7 @@ export default function ProductRail() {
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(paint);
     };
-    goTo(START, "instant");
+    goTo(start, "instant");
     paint();
     track.addEventListener("scroll", schedule, { passive: true });
     const ro = new ResizeObserver(schedule);
@@ -72,7 +74,7 @@ export default function ProductRail() {
       track.removeEventListener("scroll", schedule);
       ro.disconnect();
     };
-  }, [goTo]);
+  }, [goTo, start]);
 
   // Fareyle sürükleme. Dokunmatikte tarayıcının kendi kaydırması çalışır, dikey kaydırma hiç engellenmez.
   useEffect(() => {
@@ -138,7 +140,7 @@ export default function ProductRail() {
   const buy =
     "inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-lg bg-accent px-3 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim";
 
-  const current = products[active];
+  const current = products[Math.min(active, last)];
 
   return (
     <section
@@ -290,7 +292,7 @@ export default function ProductRail() {
         <button
           type="button"
           onClick={() => goTo(active + 1)}
-          disabled={active === products.length - 1}
+          disabled={active >= last}
           aria-label="Sonraki ürün"
           className={arrow}
         >
@@ -307,7 +309,7 @@ export default function ProductRail() {
           <ArrowRight className="h-4 w-4" />
         </Link>
         <nav aria-label="Kategoriler" className="flex flex-wrap justify-center gap-x-5 text-sm">
-          {categories.map((c) => (
+          {categoriesOf(products).map((c) => (
             <Link
               key={c}
               href={`/urunler?kategori=${encodeURIComponent(c)}`}

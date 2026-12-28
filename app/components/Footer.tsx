@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { InstagramIcon, MailIcon } from "./SocialIcons";
 import BrandLogo from "@/app/components/BrandMark";
-import { categories, products } from "@/lib/products";
+import { categoriesOf } from "@/lib/products";
+import { getProducts } from "@/lib/shopier";
 import { buildWhatsAppLink, defaultBustMessage } from "@/data/bust";
 
 const col = "flex flex-col gap-3 text-[15px]";
 const link = "text-foreground/65 transition-colors hover:text-steel";
 const heading = "mb-4 text-[15px] font-semibold tracking-[-0.01em] text-foreground";
 
-export default function Footer() {
+export default async function Footer() {
+  const products = await getProducts();
+
   return (
     <footer className="mt-16 border-t border-line bg-[radial-gradient(60%_90%_at_82%_0%,rgba(74,112,166,0.2),transparent_72%),linear-gradient(to_bottom,#111b2c,#0a101d)] shadow-[inset_0_1px_0_rgba(232,238,247,0.09)] md:mt-24">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 md:px-8 md:pt-16">
@@ -29,7 +32,7 @@ export default function Footer() {
               <Link href="/urunler" className={link}>
                 Tüm ürünler ({products.length})
               </Link>
-              {categories.map((c) => (
+              {categoriesOf(products).map((c) => (
                 <Link
                   key={c}
                   href={`/urunler?kategori=${encodeURIComponent(c)}`}

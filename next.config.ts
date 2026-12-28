@@ -7,7 +7,16 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "**.shopier.com",
       },
+      {
+        // Shopier ürün görsellerinin CDN'i
+        protocol: "https",
+        hostname: "cdn.shopier.app",
+      },
     ],
+  },
+  // Sayfalar 5 dakikada bir sunucuda yenilenir; lib/og.ts dosya kontrolü orada da çalışsın
+  outputFileTracingIncludes: {
+    "/*": ["./public/images/og/*.jpg"],
   },
   headers: async () => [
     {
