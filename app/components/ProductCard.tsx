@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Eye, Heart, Plus, Check } from "lucide-react";
 import type { Product } from "@/lib/products";
 import { addToCart, openQuickView, toggleFav, useStore } from "@/lib/store";
@@ -20,7 +21,7 @@ export function FavButton({ slug, className = "" }: { slug: string; className?: 
       }}
       aria-pressed={active}
       aria-label={active ? "Favorilerden çıkar" : "Favorilere ekle"}
-      className={`flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-sand md:backdrop-blur-sm ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/85 text-foreground transition-colors hover:border-sand md:backdrop-blur-sm ${className}`}
     >
       <Heart className={`h-4 w-4 ${active ? "fill-sand text-sand" : ""}`} />
     </button>
@@ -62,6 +63,7 @@ export default function ProductCard({
   priority?: boolean;
   featured?: boolean;
 }) {
+  const router = useRouter();
   const [added, setAdded] = useState(false);
   const hasOptions = !!product.priceOptions?.length;
   const secondImage =
@@ -69,6 +71,11 @@ export default function ProductCard({
 
   function handleAdd(e: React.MouseEvent) {
     e.preventDefault();
+    // Baskıya yazılacak metin ürün sayfasında sorulur; metinsiz sipariş sepete girmez
+    if (product.personalization) {
+      router.push(`/urunler/${product.slug}`);
+      return;
+    }
     if (hasOptions) {
       openQuickView(product.slug);
       return;
@@ -91,10 +98,10 @@ export default function ProductCard({
             featured ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[5/6]"
           }`}
         >
-          {/* Masaüstü metalik kenar parıltısı */}
+          {/* Masaüstü kenar ışığı */}
           <div
             aria-hidden="true"
-            className="steel-sheen pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-200 md:group-hover:opacity-100"
+            className="edge-sheen pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-200 md:group-hover:opacity-100"
           />
 
           <Link
@@ -132,55 +139,25 @@ export default function ProductCard({
                 }
               />
             )}
-            <span aria-hidden="true" className="studio-light" />
             <span
               aria-hidden="true"
-              className="absolute inset-0 rounded-[0.7rem] bg-gradient-to-t from-background/45 to-transparent to-30% shadow-[inset_0_0_0_1px_rgba(232,223,211,0.16),inset_0_1px_0_rgba(245,241,235,0.2)]"
+              className="absolute inset-0 rounded-[0.7rem] shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.16),inset_0_1px_0_rgb(var(--edge)/0.2)]"
             />
           </Link>
 
           {product.discountBadge && (
-            <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold tabular-nums text-accent-ink">
+            <span className="pointer-events-none absolute left-2 top-2 z-20 rounded-md sm:left-3 sm:top-3 bg-accent px-2.5 py-1 text-[11px] font-semibold tabular-nums text-accent-ink">
               {product.discountBadge.replace("İndirim", "indirim")}
             </span>
           )}
-          <FavButton slug={product.slug} className="absolute right-3 top-3 z-20" />
-
-          <div className="absolute inset-x-2 bottom-2 z-20 sm:inset-x-3 sm:bottom-3 flex gap-2 transition-all duration-200 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="btn btn-primary min-h-[44px] flex-1 gap-1.5 px-2 text-sm"
-            >
-              {added ? (
-                <>
-                  <Check className="h-4 w-4" /> Eklendi
-                </>
-              ) : (
-                <>
-                  <Plus className="h-4 w-4" /> {hasOptions ? "Seçenekler" : "Sepete ekle"}
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                openQuickView(product.slug);
-              }}
-              aria-label={`${product.name} hızlı bak`}
-              className="hidden h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-sand min-[480px]:flex md:backdrop-blur-sm"
-            >
-              <Eye className="h-4 w-4" />
-            </button>
-          </div>
+          <FavButton slug={product.slug} className="absolute right-1.5 top-1.5 z-20 sm:right-2.5 sm:top-2.5" />
         </div>
       </div>
 
       <div className="flex flex-1 flex-col px-1.5 pb-2 pt-3 sm:px-2.5">
         <div className="flex items-center justify-between gap-2 text-xs text-foreground/60">
           <span>{product.category}</span>
-          {secondImage && <span className="hidden text-sand md:inline">2 Açı</span>}
+          {secondImage && <span className="hidden text-sand md:inline">2 açı</span>}
         </div>
         <h3
           className={`mt-1 line-clamp-2 font-medium leading-snug tracking-[-0.02em] text-foreground ${
@@ -201,6 +178,30 @@ export default function ProductCard({
             </span>
           )}
         </p>
+        <div className="mt-2.5 flex gap-2">
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="btn min-h-[44px] flex-1 gap-1.5 border-accent/45 bg-accent/10 px-2 text-sm text-accent-dim hover:border-accent hover:bg-accent hover:text-accent-ink"
+          >
+            {added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+            {added
+              ? "Eklendi"
+              : product.personalization
+                ? "Kişiselleştir"
+                : hasOptions
+                  ? "Seçenekler"
+                  : "Sepete ekle"}
+          </button>
+          <button
+            type="button"
+            onClick={() => openQuickView(product.slug)}
+            aria-label={`${product.name}, hızlı bakış`}
+            className="hidden h-11 w-11 items-center justify-center rounded-lg border border-line text-foreground transition-colors hover:border-sand hover:text-sand md:flex"
+          >
+            <Eye className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </article>
   );

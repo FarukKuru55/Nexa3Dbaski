@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 const details = [
   { icon: Layers, label: "Üretim", value: "Samsun’daki atölyemizde 3D yazıcıda basılır." },
-  { icon: Truck, label: "Teslimat", value: "Samsun içi 24 saatte, diğer şehirlere kargo." },
+  { icon: Truck, label: "Teslimat", value: "Kargo ücretsiz. Samsun içi 24 saatte teslim." },
   { icon: CreditCard, label: "Ödeme", value: "Kart (Shopier) veya Havale/EFT ile ödeme." },
 ];
 

@@ -31,19 +31,19 @@ export const hueforgeFrames: HueforgeFrame[] = [
   { id: "siyah", name: "Mat Siyah 3D Çerçeve", price: 75 },
 ];
 
-/** Gerçek 3D kabartma tablo örnek baskı görseli */
-export const HUEFORGE_EXAMPLE_IMAGE = "/images/hueforge-sample.jpg";
+/** Atölyenin kendi çizdiği, telifsiz 4 renkli örnek tasarım */
+export const HUEFORGE_EXAMPLE_IMAGE = "/images/tablo-portre.jpg";
 
 /** Üretim ve kargo bilgilendirmesi */
-export const HUEFORGE_LEAD_TIME = "Üretim: 2–3 iş günü · Türkiye geneli kargo";
+export const HUEFORGE_LEAD_TIME = "Üretim: 2–3 iş günü · Kargo ücretsiz";
 
 /** Karakter / konsept sekmesindeki hızlı ilham önerileri */
 export const hueforgePromptSuggestions: readonly string[] = [
-  "Deadpool",
-  "Spider-Man",
-  "Spor Otomobil",
-  "Anime Karakter",
   "Evcil Hayvan",
+  "Aile Portresi",
+  "Çift Portresi",
+  "Bebek Portresi",
+  "Spor Otomobil",
   "Atatürk Portre",
 ];
 

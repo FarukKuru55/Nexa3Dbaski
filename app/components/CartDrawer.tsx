@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { clearCart, closeCart, setQty, useStore } from "@/lib/store";
 import { useDialog } from "@/lib/hooks";
-import { findProduct, formatTL, shopierFor, unitPrice, type Product } from "@/lib/products";
+import { findProduct, formatTL, shopierChoice, shopierFor, unitPrice, type Product } from "@/lib/products";
 import { buildWhatsAppLink } from "@/data/bust";
 
 type Line = { key: string; product: Product; option?: string; note?: string; qty: number; unit: number };
@@ -43,7 +43,7 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Sepet">
-      <div className="anim-fade absolute inset-0 bg-[#060c18]/75 md:backdrop-blur-sm" onClick={closeCart} />
+      <div className="anim-fade absolute inset-0 bg-scrim/75 md:backdrop-blur-sm" onClick={closeCart} />
       <aside className="anim-drawer glass-solid absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-y-0 border-r-0">
         <div className="flex items-center justify-between border-b border-line py-3 pl-5 pr-3">
           <h2 className="text-2xl font-semibold tracking-[-0.035em]">Sepetiniz</h2>
@@ -78,6 +78,7 @@ export default function CartDrawer() {
             <ul className="flex-1 divide-y divide-border overflow-y-auto px-5">
               {lines.map((l) => {
                 const shopier = shopierFor(l.product, l.option);
+                const choice = shopierChoice(l.product, l.option);
                 return (
                   <li key={l.key} className="flex gap-4 py-5">
                     <Link
@@ -86,7 +87,6 @@ export default function CartDrawer() {
                       className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-line bg-secondary"
                     >
                       <Image src={l.product.image} alt={l.product.name} fill className="object-cover" sizes="80px" />
-                      <span aria-hidden="true" className="studio-light" />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <p className="line-clamp-2 text-[15px] font-medium leading-snug">{l.product.name}</p>
@@ -97,7 +97,7 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQty(l.key, l.qty - 1)}
                             aria-label="Adedi azalt"
-                            className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.07]"
+                            className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.07]"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -107,13 +107,18 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQty(l.key, l.qty + 1)}
                             aria-label="Adedi artır"
-                            className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.07]"
+                            className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.07]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
                         <p className="font-semibold tabular-nums">{formatTL(l.unit * l.qty)}</p>
                       </div>
+                      {shopier && choice && (
+                        <p className="mt-2 text-[13px] leading-snug text-sand">
+                          Kartla öderken Shopier ekranında “{choice}” seçeneğini seçin.
+                        </p>
+                      )}
                       <div className="mt-2 flex items-center gap-2 text-[13px]">
                         {shopier && (
                           <a
@@ -127,6 +132,7 @@ export default function CartDrawer() {
                         )}
                         <button
                           onClick={() => setQty(l.key, 0)}
+                          type="button"
                           className="h-11 px-2 text-foreground/65 underline underline-offset-4 hover:text-foreground"
                         >
                           Kaldır
@@ -153,7 +159,7 @@ export default function CartDrawer() {
                 rel="noopener noreferrer"
                 className="btn btn-primary mt-4 w-full"
               >
-                Havale / EFT ile Sipariş Ver
+                Havale / EFT ile sipariş verin
               </a>
               <button
                 onClick={clearCart}

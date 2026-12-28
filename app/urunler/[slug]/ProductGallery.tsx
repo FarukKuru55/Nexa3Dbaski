@@ -94,7 +94,7 @@ export default function ProductGallery({
                   <span
                     className={`h-7 w-7 rounded-full border-2 transition-shadow duration-150 ${
                       f.id === finish.id
-                        ? "border-[#e8dfd3] shadow-[0_0_16px_-1px_rgba(216,198,174,0.8)]"
+                        ? "border-accent shadow-[0_0_16px_-1px_rgb(var(--glow)/0.8)]"
                         : "border-line group-hover:border-sand"
                     }`}
                     style={{ backgroundColor: f.hex }}
@@ -120,10 +120,9 @@ export default function ProductGallery({
                 className="anim-fade object-cover"
                 sizes="(max-width: 768px) 100vw, 55vw"
               />
-              <span aria-hidden="true" className="studio-light" />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-[0.7rem] shadow-[inset_0_0_0_1px_rgba(232,223,211,0.18),inset_0_1px_0_rgba(245,241,235,0.24)]"
+                className="absolute inset-0 rounded-[0.7rem] shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.18),inset_0_1px_0_rgb(var(--edge)/0.24)]"
               />
             </div>
           </div>
@@ -138,12 +137,11 @@ export default function ProductGallery({
                   aria-pressed={i === idx}
                   className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-[opacity,border-color] ${
                     i === idx
-                      ? "border-[#e8dfd3] shadow-[0_0_20px_-6px_rgba(216,198,174,0.9)]"
+                      ? "border-accent shadow-[0_0_20px_-6px_rgb(var(--glow)/0.9)]"
                       : "border-line opacity-70 hover:opacity-100"
                   }`}
                 >
                   <Image src={src} alt="" fill className="object-cover" sizes="80px" />
-                  <span aria-hidden="true" className="studio-light" />
                 </button>
               ))}
             </div>

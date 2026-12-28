@@ -42,9 +42,9 @@ export default function Navbar() {
     "relative flex h-11 w-11 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-line hover:bg-card";
 
   return (
-    <header className="surface-light sticky top-0 z-40 border-b border-line bg-background">
+    <header className="sticky top-0 z-40 border-b border-line bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8">
-        <Link href="/" aria-label="Nexa3D Baskı ana sayfa" className="flex shrink-0 items-center text-primary transition-colors duration-150 hover:text-[#132A4F]">
+        <Link href="/" aria-label="Nexa3D Baskı ana sayfa" className="flex min-h-[44px] shrink-0 items-center text-foreground transition-colors duration-150 hover:text-sand">
           <BrandLogo className="h-9 md:h-11 lg:h-12" />
         </Link>
 
@@ -80,7 +80,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={openSearch}
-            className="mr-1 hidden h-10 items-center gap-2 rounded-lg border border-line bg-background/45 px-3.5 text-sm text-foreground/70 transition-colors hover:border-sand hover:text-foreground lg:flex"
+            className="mr-1 hidden h-11 items-center gap-2 rounded-lg border border-line bg-background/45 px-3.5 text-sm text-foreground/70 transition-colors hover:border-sand hover:text-foreground lg:flex"
             aria-label="Ürün ara"
           >
             <Search className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export default function Navbar() {
 
       {menuOpen && (
         <nav
-          className="anim-fade absolute inset-x-0 top-full border-b border-line bg-background shadow-[0_30px_50px_-20px_rgba(11,22,44,0.55)] md:hidden"
+          className="anim-fade absolute inset-x-0 top-full border-b border-line bg-background shadow-[0_30px_50px_-20px_rgb(var(--base)/0.55)] md:hidden"
           aria-label="Mobil menü"
         >
           <div className="flex flex-col gap-1 p-3">

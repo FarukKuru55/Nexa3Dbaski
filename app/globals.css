@@ -1,33 +1,110 @@
 @import "tailwindcss";
 
 /*
-  Nexa3D Baskı tasarım sistemi: marka laciverti + sıcak krem + koyu antrasit
-  Lacivert (#0B162C, #132A4F) zemin ve panel, krem (#E8DFD3, #F5F1EB) yazı, düğme ve açık yüzey,
-  antrasit (#1C1C1C) açık yüzeydeki yazı ve üst duyuru şeridi. Kum tonu (#D8C6AE) kremin koyu vurgusudur.
+  Nexa3D Baskı renk sistemi: "Kil ve Keten". Bütün renkler yalnızca bu dosyada durur; bileşenler renk kodu yazmaz.
+  - Varsayılan değişkenler ketendir: göz yormayan orta ton sıcak zemin. Beyaz ya da krem değildir,
+    kartlar yalnızca bir ton açıktır.
+  - .tema-kil büst ve tablo sahnesi, .tema-koyu duyuru şeridi ve alt bilgi.
 */
 
-:root {
-  --background: #0b162c;
-  --foreground: #f5f1eb;
+@theme {
+  --color-primary: #2b1a12;
+  --color-secondary: #d4bb9b;
+  --color-card: #ecdcc5;
+  --color-accent: #a63f1c;
+  --color-accent-dim: #8a3112;
+  --color-accent-ink: #fff3e4;
+  --color-sand: #8a3414;
+  --color-stage: #7c452f;
+  --color-scrim: #2b1a12;
+  --color-background: #e1ccb0;
+  --color-foreground: #2b1a12;
+  --color-muted: #5e4434;
+  --color-danger: #a3211b;
+  --color-border: rgba(74, 40, 22, 0.16);
+  --color-line: rgba(74, 40, 22, 0.32);
 }
 
-/* Renkler değişken olarak kalır (inline değil): .surface-light aynı sınıfları açık zemine çevirebilir */
-@theme {
-  --color-primary: #0b162c;
-  --color-secondary: #0f1e3a;
-  --color-card: #132a4f;
-  --color-accent: #e8dfd3;
-  --color-accent-dim: #f5f1eb;
-  --color-accent-ink: #0b162c;
-  --color-sand: #d8c6ae;
-  --color-ink: #1c1c1c;
-  --color-stage: #0a1428;
-  --color-background: #0b162c;
-  --color-foreground: #f5f1eb;
-  --color-muted: #aaa59d;
-  --color-border: rgba(232, 223, 211, 0.13);
-  --color-line: rgba(232, 223, 211, 0.26);
+:root {
+  /* Saydamlıkla kullanılan kanallar: rgb(var(--glow) / 0.4) */
+  --base: 225 204 176;
+  --glow: 176 84 44;
+  --edge: 255 246 233;
+  --hair: 74 40 22;
+  --shade: 84 40 16;
+  --panel-bg: linear-gradient(165deg, #f0e2cd, #e9d7bd);
+  --panel-shadow: inset 0 1px 0 rgb(255 246 233 / 0.7), 0 24px 44px -30px rgb(84 42 20 / 0.55);
+  --sheet-bg: linear-gradient(170deg, #ecdcc5, #e1ccb0);
+  --sheet-shadow: 0 40px 90px -30px rgb(60 28 12 / 0.7);
+  --bar-bg: linear-gradient(to bottom, #ecdcc5, #e1ccb0);
+  --choice-bg: rgb(255 246 233 / 0.32);
+  --choice-on-bg: linear-gradient(165deg, #f7ead7, #f0dfc7);
+
+  --stage-bg:
+    radial-gradient(60% 60% at 62% 20%, rgb(255 238 210 / 0.85), transparent 76%),
+    linear-gradient(172deg, #dcc3a2, #cfb18c);
+
+  /* Alt sayfaların zemin ışıkları (lib/studio.ts): pencereden vuran sıcak ışık */
+  --spot-bust:
+    radial-gradient(60% 56% at 84% 8%, rgb(255 232 196 / 0.62), transparent 72%),
+    radial-gradient(52% 60% at 4% 62%, rgb(196 108 62 / 0.2), transparent 74%);
+  --spot-tablo:
+    radial-gradient(56% 56% at 12% 10%, rgb(255 232 196 / 0.6), transparent 72%),
+    radial-gradient(54% 62% at 96% 58%, rgb(196 108 62 / 0.22), transparent 74%);
+  --spot-raf:
+    radial-gradient(70% 46% at 50% 0%, rgb(255 232 196 / 0.6), transparent 74%),
+    radial-gradient(50% 50% at 100% 84%, rgb(196 108 62 / 0.16), transparent 74%);
+  --spot-atolye:
+    radial-gradient(56% 54% at 88% 14%, rgb(255 232 196 / 0.6), transparent 72%),
+    radial-gradient(50% 56% at 6% 80%, rgb(196 108 62 / 0.2), transparent 74%);
 }
+
+/* Kil: 3D büst ve tablo sahnesi. Gün batımı ışığı alan pişmiş toprak duvar. */
+.tema-kil {
+  --color-primary: #3d1c0f;
+  --color-secondary: #6d3823;
+  --color-card: #97563a;
+  --color-accent: #fbead2;
+  --color-accent-dim: #fff5e6;
+  --color-accent-ink: #5c2410;
+  --color-sand: #ffd3a3;
+  --color-stage: #7c412a;
+  --color-background: #7c412a;
+  --color-foreground: #fff3e3;
+  --color-muted: #f0d6bf;
+  --color-border: rgba(255, 238, 216, 0.2);
+  --color-line: rgba(255, 238, 216, 0.4);
+  --base: 104 51 31;
+  --glow: 255 196 138;
+  --edge: 255 243 227;
+  --hair: 255 238 216;
+  --stage-bg:
+    radial-gradient(46% 58% at var(--stage-x, 50%) 40%, rgb(226 138 84 / 0.72), transparent 78%),
+    linear-gradient(172deg, #97502f, #7c412a 52%, #673320);
+  --kil-panel: linear-gradient(155deg, #a4583a, #87472e 45%, #6d3823);
+}
+
+/* Koyu toprak: duyuru şeridi ve alt bilgi */
+.tema-koyu {
+  --color-secondary: #3a2016;
+  --color-card: #5c3524;
+  --color-accent: #fbead2;
+  --color-accent-dim: #fff5e6;
+  --color-accent-ink: #5c2410;
+  --color-sand: #ffc58d;
+  --color-background: #44261a;
+  --color-foreground: #fbecd9;
+  --color-muted: #d5b9a3;
+  --color-border: rgba(255, 232, 206, 0.15);
+  --color-line: rgba(255, 232, 206, 0.28);
+  --base: 68 38 26;
+  --glow: 255 197 141;
+  --edge: 255 243 227;
+  --hair: 255 232 206;
+}
+
+.tema-kil,
+.tema-koyu { color: var(--color-foreground); }
 
 @theme inline {
   --font-sans: var(--font-bricolage);
@@ -39,12 +116,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--background);
+    background: var(--color-background);
   }
 
   body {
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--color-background);
+    color: var(--color-foreground);
     font-family: var(--font-bricolage), system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
@@ -64,7 +141,7 @@
 
   .font-mono { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 
-  ::selection { background: rgb(216 198 174 / 0.26); color: var(--color-foreground); }
+  ::selection { background: rgb(var(--glow) / 0.26); color: var(--color-foreground); }
 
   :focus-visible {
     outline: 2px solid var(--color-sand);
@@ -73,13 +150,13 @@
   }
 
   ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-track { background: var(--color-background); }
   ::-webkit-scrollbar-thumb {
-    background: rgb(232 223 211 / 0.2);
-    border: 2px solid var(--background);
+    background: rgb(var(--hair) / 0.2);
+    border: 2px solid var(--color-background);
     border-radius: 6px;
   }
-  ::-webkit-scrollbar-thumb:hover { background: rgb(216 198 174 / 0.45); }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--glow) / 0.45); }
 }
 
 /*
@@ -92,63 +169,35 @@
   tek tek Tailwind sınıflarıyla (ör. rounded-*, border-*) ezilebilirler.
 */
 @layer components {
-  /* Koyu cam panel: krem ince sınır + üst kenar pah yansıması */
+  /* Panel: ince sınır, tema değişkeninden gelen yumuşak geçiş ve gölge */
   .glass {
     border: 1px solid var(--color-line);
     border-radius: 1rem;
-    background: linear-gradient(165deg, rgb(24 52 96 / 0.9), rgb(15 30 58 / 0.88) 46%, rgb(13 26 50 / 0.9));
-    box-shadow:
-      inset 0 1px 0 rgb(245 241 235 / 0.13),
-      0 30px 60px -44px rgb(0 0 0 / 0.95);
-  }
-  /* Bulanıklık yalnızca geniş ekranda: telefonda kaydırma akıcı kalır */
-  @media (min-width: 768px) {
-    .glass {
-      background: linear-gradient(165deg, rgb(24 52 96 / 0.74), rgb(15 30 58 / 0.68) 46%, rgb(13 26 50 / 0.74));
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-    }
+    background: var(--panel-bg);
+    box-shadow: var(--panel-shadow);
   }
   @media (hover: hover) {
     .glass-hover { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
     .glass-hover:hover {
-      border-color: rgb(216 198 174 / 0.75);
+      border-color: rgb(var(--glow) / 0.75);
       box-shadow:
-        inset 0 1px 0 rgb(245 241 235 / 0.28),
-        0 0 34px -10px rgb(216 198 174 / 0.5);
+        inset 0 1px 0 rgb(var(--edge) / 0.28),
+        0 0 34px -10px rgb(var(--glow) / 0.5);
     }
   }
 
   /* Üste açılan paneller (sepet, arama, hızlı bakış): arkadaki sayfa yazıya karışmasın */
   .glass-solid {
     border: 1px solid var(--color-line);
-    background: linear-gradient(170deg, #14294d, #0d1b36 38%, #0a1428);
-    box-shadow:
-      inset 0 1px 0 rgb(245 241 235 / 0.14),
-      0 40px 90px -30px rgb(0 0 0 / 0.9);
+    background: var(--sheet-bg);
+    box-shadow: var(--sheet-shadow);
   }
 
   /* Cam panelin içindeki çukur yüzey (özet satırları, sayaç, görünüm anahtarı) */
   .well {
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
-    background: rgb(11 22 44 / 0.5);
-  }
-
-  /* Açık krem yüzey (üst menü): aynı renk sınıfları burada lacivert/antrasit karşılığını alır */
-  .surface-light {
-    --color-secondary: #f5f1eb;
-    --color-card: #fffdfa;
-    --color-accent: #0b162c;
-    --color-accent-dim: #132a4f;
-    --color-accent-ink: #f5f1eb;
-    --color-sand: #132a4f;
-    --color-background: #f5f1eb;
-    --color-foreground: #1c1c1c;
-    --color-muted: #6a635a;
-    --color-border: rgba(28, 28, 28, 0.12);
-    --color-line: rgba(28, 28, 28, 0.24);
-    color: var(--color-foreground);
+    background: rgb(var(--base) / 0.5);
   }
 
   .btn {
@@ -171,18 +220,18 @@
   .btn-primary:hover { background: var(--color-accent-dim); }
   .btn-secondary {
     border-color: var(--color-line);
-    background: rgb(11 22 44 / 0.45);
+    background: rgb(var(--base) / 0.45);
     color: var(--color-foreground);
     font-weight: 500;
   }
   .btn-secondary:hover { border-color: var(--color-sand); color: var(--color-sand); }
 
-  /* Seçim kartı: seçili olan çelik ışık çerçevesi alır */
+  /* Seçim kartı: seçili olan vurgu rengi çerçeve alır */
   .choice {
     min-height: 44px;
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
-    background: rgb(19 42 79 / 0.6);
+    background: var(--choice-bg);
     text-align: left;
     transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
@@ -190,12 +239,12 @@
   .choice[aria-checked="true"],
   .choice[aria-pressed="true"],
   .choice[aria-current="step"] {
-    border-color: #e8dfd3;
-    background: linear-gradient(165deg, #1f4176, #14294d);
+    border-color: var(--color-accent);
+    background: var(--choice-on-bg);
     box-shadow:
-      inset 0 0 0 1px rgb(232 223 211 / 0.4),
-      inset 0 1px 0 rgb(245 241 235 / 0.24),
-      0 0 26px -8px rgb(216 198 174 / 0.7);
+      inset 0 0 0 1px rgb(var(--hair) / 0.4),
+      inset 0 1px 0 rgb(var(--edge) / 0.24),
+      0 0 26px -8px rgb(var(--glow) / 0.7);
   }
 
   /* İki / üç seçenekli görünüm anahtarı */
@@ -206,7 +255,7 @@
     font-size: 13px;
     font-weight: 500;
     line-height: 1.2;
-    color: rgb(245 241 235 / 0.75);
+    color: color-mix(in srgb, var(--color-foreground) 78%, transparent);
     transition: background-color 0.15s ease, color 0.15s ease;
   }
   .segment:hover { color: var(--color-foreground); }
@@ -222,7 +271,7 @@
     min-height: 48px;
     border: 1px solid var(--color-line);
     border-radius: 0.625rem;
-    background: rgb(11 22 44 / 0.55);
+    background: rgb(var(--base) / 0.55);
     padding: 0.7rem 1rem;
     font-size: 1rem;
     color: var(--color-foreground);
@@ -230,13 +279,13 @@
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
   .field::placeholder { color: var(--color-muted); opacity: 1; }
-  .field:hover { border-color: rgb(232 223 211 / 0.36); }
+  .field:hover { border-color: rgb(var(--hair) / 0.36); }
   .field:focus {
-    border-color: #e8dfd3;
-    background: rgb(11 22 44 / 0.75);
-    box-shadow: 0 0 0 3px rgb(216 198 174 / 0.22), inset 0 1px 0 rgb(245 241 235 / 0.1);
+    border-color: var(--color-accent);
+    background: rgb(var(--base) / 0.75);
+    box-shadow: 0 0 0 3px rgb(var(--glow) / 0.22), inset 0 1px 0 rgb(var(--edge) / 0.1);
   }
-  .field[aria-invalid="true"] { border-color: rgb(248 113 113 / 0.7); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
 
   /* Başlık hiyerarşisi: ana sayfayla aynı ağırlık ve sıkılık, çalışma sayfalarına göre küçültülmüş */
   .page-title {
@@ -257,37 +306,12 @@
   }
 }
 
-/* Stüdyo ışığı: açık fonlu fotoğrafların üstüne çarpılır, ürünün rengi ortada korunur */
-.studio-light {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(82% 74% at 50% 46%, #f3f7fd 30%, #aab8cd 72%, #57678a);
-  mix-blend-mode: multiply;
-}
-
-/* Önizleme sahnesi: büstün arkasındaki soğuk spot ve sıcak yan ışık */
-.studio-stage {
-  background:
-    radial-gradient(60% 70% at 50% 44%, rgb(74 112 166 / 0.42), transparent 74%),
-    radial-gradient(40% 50% at 92% 14%, rgb(214 160 104 / 0.16), transparent 76%),
-    var(--color-stage);
-}
+/* 3D sahnelerin zemini; renkler temadan gelir */
+.studio-stage { background: var(--stage-bg); }
 
 @utility stage-h {
   height: calc(100vh - 4rem);
   height: calc(100svh - 4rem);
-}
-
-/* Ana sayfa stüdyo zemini: baskı tablası ızgarası (ince 48px, belirgin 240px) */
-.build-plate {
-  background-image:
-    linear-gradient(rgb(232 223 211 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(232 223 211 / 0.1) 1px, transparent 1px),
-    linear-gradient(rgb(232 223 211 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(232 223 211 / 0.05) 1px, transparent 1px);
-  background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
-  background-position: center top;
 }
 
 /* 3D büst inene kadar aynı kadrajda duran ilk kare (BustScene ilk çekimiyle eşleşir) */
@@ -305,25 +329,8 @@
   .bust-poster { left: 67%; top: 51%; height: min(100%, 79.5vw); }
 }
 
-/* Fırçalanmış metalden kesilmiş dev harfler */
-.steel-type {
-  color: #1b2940;
-  background-image:
-    repeating-linear-gradient(to bottom, rgb(11 22 44 / 0.2) 0 1px, transparent 1px 4px),
-    linear-gradient(176deg, #41587c 8%, #22334f 46%, #132a4f 88%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-
-/* Fırçalanmış çelik panel: ince 1px çerçeve + üst kenar metalik pah yansıması */
-.steel-panel {
-  border: 1px solid var(--color-border);
-  box-shadow: inset 0 1px 0 rgb(245 241 235 / 0.08);
-}
 
 /* Sabit alt çubuklu sayfalarda alt bilginin çubuğun altında kalmasını önler */
 @media (max-width: 1023px) {
@@ -333,7 +340,7 @@
   body:has([data-mobile-bar="md"]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 }
 
-/* Katman ayırıcı: 3D baskı katmanlarından doğan üç ince çelik çizgi */
+/* Katman ayırıcı: 3D baskı katmanlarından doğan üç ince çizgi */
 .layer-rule {
   height: 7px;
   background: repeating-linear-gradient(
@@ -352,7 +359,7 @@
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 5px,
-    rgb(11 22 44 / 0.22) 5px 6px
+    rgb(var(--base) / 0.22) 5px 6px
   );
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -360,11 +367,11 @@
 .group:hover .layer-texture::after,
 .layer-texture:hover::after { opacity: 1; }
 
-/* Ürün kartı masaüstü metalik kenar parıltısı */
-.steel-sheen {
+/* Ürün kartı masaüstü kenar ışığı */
+.edge-sheen {
   background: radial-gradient(
     240px circle at var(--sx, 50%) var(--sy, 0%),
-    rgb(232 223 211 / 0.14),
+    rgb(var(--hair) / 0.14),
     transparent 65%
   );
 }
@@ -386,7 +393,7 @@
   border-radius: 2px;
   background: var(--color-accent);
   border: 1px solid var(--color-sand);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  box-shadow: 0 1px 4px rgb(var(--shade) / 0.45);
   transition: transform 0.15s ease;
 }
 .z-scrubber::-webkit-slider-thumb:hover {
@@ -398,7 +405,7 @@
   border-radius: 2px;
   background: var(--color-accent);
   border: 1px solid var(--color-sand);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  box-shadow: 0 1px 4px rgb(var(--shade) / 0.45);
 }
 
 @keyframes drawer-in {

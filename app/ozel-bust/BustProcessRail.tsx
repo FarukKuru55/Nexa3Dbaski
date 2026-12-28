@@ -35,7 +35,7 @@ function ProcessNozzle() {
   return (
     <svg
       viewBox="0 0 24 26"
-      className="h-6 w-6 text-accent drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]"
+      className="h-6 w-6 text-accent drop-shadow-[0_4px_10px_rgb(var(--shade)/0.5)]"
       fill="none"
       aria-hidden="true"
     >
@@ -45,13 +45,13 @@ function ProcessNozzle() {
         width="16"
         height="9"
         rx="1.5"
-        fill="#132A4F"
+        fill="var(--color-card)"
         stroke="currentColor"
         strokeWidth="1.4"
       />
-      <line x1="7" y1="5.5" x2="17" y2="5.5" stroke="#D8C6AE" strokeWidth="1.2" />
+      <line x1="7" y1="5.5" x2="17" y2="5.5" stroke="var(--color-sand)" strokeWidth="1.2" />
       <path d="M6.5 10.5H17.5L14.3 18H9.7L6.5 10.5Z" fill="currentColor" />
-      <path d="M10.4 18.2H13.6L12 24.5L10.4 18.2Z" fill="#D8C6AE" />
+      <path d="M10.4 18.2H13.6L12 24.5L10.4 18.2Z" fill="var(--color-sand)" />
     </svg>
   );
 }

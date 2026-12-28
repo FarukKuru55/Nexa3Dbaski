@@ -2,6 +2,8 @@ export type PriceOption = {
   label: string;
   price: string;
   shopierLink: string;
+  /** Shopier sayfası bu paketi kendiliğinden seçmiyorsa, orada seçilmesi gereken seçeneğin adı. */
+  shopierLabel?: string;
 };
 
 export type Product = {
@@ -59,6 +61,10 @@ export const shopierFor = (p: Product, option?: string) => {
   const opt = option ? p.priceOptions?.find((o) => o.label === option) : undefined;
   return opt?.shopierLink ?? p.shopierLink ?? "";
 };
+
+/** Kartla ödemeden önce Shopier ekranında elle seçilmesi gereken paket. */
+export const shopierChoice = (p: Product, option?: string) =>
+  option ? p.priceOptions?.find((o) => o.label === option)?.shopierLabel : undefined;
 
 /** Türkçe karakterleri ve büyük/küçük harf farkını yok sayan arama normalizasyonu. */
 export const normalize = (s: string) =>

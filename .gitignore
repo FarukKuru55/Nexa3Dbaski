@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# büstün 27 MB ham modeli: siteye ve depoya girmez (scripts/buest-hazirla.mjs okur)
+/kaynak/

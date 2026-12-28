@@ -36,17 +36,8 @@ export default function AtelierHeader({
               sizes="(max-width: 639px) 192px, (max-width: 1023px) 285px, 520px"
               className={`object-cover ${image.mobilePosition} ${image.widePosition}`}
             />
-            {/* Açık fonu gece çeliğine indiren çarpma ışığı + kenar vinyeti */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(72%_78%_at_50%_44%,#eef3fb_22%,#8597b5_68%,#1b3866)] mix-blend-multiply"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(85%_85%_at_50%_42%,transparent_52%,rgba(11,22,44,0.6)),linear-gradient(to_top,rgba(11,22,44,0.8),transparent_36%)]"
-            />
           </div>
-          <figcaption className="absolute inset-x-5 bottom-4 hidden text-[15px] font-medium lg:block">
+          <figcaption className="absolute bottom-3 left-3 hidden rounded-md bg-card/90 px-2.5 py-1 text-[13px] font-medium lg:block">
             {image.caption}
           </figcaption>
         </figure>

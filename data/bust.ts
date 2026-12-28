@@ -17,8 +17,8 @@ export type BustFinish = {
 };
 
 export const bustFinishes: BustFinish[] = [
+  { id: "krem", name: "Ten Rengi / Krem", hex: "#E2C7A8" },
   { id: "beyaz", name: "Beyaz", hex: "#EAE6DF" },
-  { id: "krem", name: "Ten Rengi", hex: "#E3CBB2" },
   { id: "gri", name: "Gri", hex: "#8F959C" },
   { id: "kil", name: "Kahverengi / Kil", hex: "#9E7158" },
 ];
@@ -60,6 +60,10 @@ export const bustSizes: BustSize[] = [
 export const formatPrice = (n: number) =>
   `${n.toLocaleString("tr-TR")} TL`;
 
+/** Teslim süresi ve kargo: tek kaynak. */
+export const BUST_LEAD_TIME =
+  "3D model onayınızdan sonra 3–5 iş gününde, yoğun dönemlerde 5–7 iş gününde kargoya verilir. Kargo ücretsiz.";
+
 export const bustReasons = [
   {
     title: "Fotoğraflarınıza özel modelleme",
@@ -76,44 +80,6 @@ export const bustReasons = [
   {
     title: "Sade ve modern görünüm",
     desc: "Ev ve ofis dekoruna kolayca uyum sağlayan, ışığı güzel yakalayan mat ve pürüzsüz yüzey.",
-  },
-];
-
-export const bustSteps = [
-  {
-    number: "01",
-    title: "Fotoğraflarınızı gönderin",
-    desc: "İyi ışık alan, yüz hatlarının net göründüğü 1 adet tam önden ve 1 adet yandan (profil) fotoğraf yeterli.",
-  },
-  {
-    number: "02",
-    title: "Ön değerlendirme",
-    desc: "Fotoğraflarınızı inceler, size uygun boyutu önerir ve net fiyatı bildiririz.",
-  },
-  {
-    number: "03",
-    title: "Modelleme",
-    desc: "Büstünüz 3 boyutlu olarak modellenir. Üretime geçmeden önce sürecin durumunu sizinle paylaşırız.",
-  },
-  {
-    number: "04",
-    title: "Baskı ve teslimat",
-    desc: "Onaylanan model basılır, kontrol edilir ve özenle paketlenerek size ulaştırılır.",
-  },
-];
-
-export const bustCustomTypes = [
-  {
-    title: "Çiftli & Mesleki Konsept",
-    desc: "İki kişilik portre büstler, mesleğe özel önlük, aksesuar veya temalı kaide detaylarıyla hazırlanır.",
-  },
-  {
-    title: "Evcil Hayvan Figürü",
-    desc: "Kedi veya köpeğinizin fotoğrafından, isminin işlendiği özel kaideyle masaüstü figürü üretilir.",
-  },
-  {
-    title: "İsme Özel Kaide",
-    desc: "Tüm tekli ve özel çalışmalara kabartma isim, tarih ya da kısa bir not eklenebilir.",
   },
 ];
 
@@ -142,6 +108,10 @@ export const bustFaqs = [
   {
     q: "Kaideye isim yazdırabilir miyim?",
     a: "Evet, isme özel kaide seçeneği mevcut. Talebinizi mesajınıza eklemeniz yeterli.",
+  },
+  {
+    q: "Ne zaman teslim edilir, kargo ücreti var mı?",
+    a: `Önce 3D modeli onayınıza sunarız. ${BUST_LEAD_TIME}`,
   },
   {
     q: "Sipariş nasıl veriliyor?",

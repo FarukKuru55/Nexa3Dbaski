@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { InstagramIcon, MailIcon } from "./SocialIcons";
+import { InstagramIcon } from "./SocialIcons";
 import BrandLogo from "@/app/components/BrandMark";
 import { categoriesOf } from "@/lib/products";
 import { getProducts } from "@/lib/shopier";
@@ -13,16 +13,16 @@ export default async function Footer() {
   const products = await getProducts();
 
   return (
-    <footer className="mt-16 border-t border-line bg-[linear-gradient(to_bottom,#132A4F,#0B162C)] md:mt-24">
+    <footer className="tema-koyu mt-16 bg-[linear-gradient(to_bottom,var(--color-background),var(--color-secondary))] md:mt-24">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 md:px-8 md:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-12">
           <div className="col-span-2 md:col-span-1">
             <p className="text-2xl font-semibold leading-[1.1] tracking-[-0.035em] text-foreground md:text-[1.75rem]">
-              Katman katman tasarlanır, kontrol edilir ve basılır.
+              Sevdikleriniz için Samsun’da tek tek basıyoruz.
             </p>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-foreground/65">
-              Dekoratif vazolar, kişiye özel portre büstler, 4 renkli 3D kabartma tablolar ve
-              STL/STEP özel baskılar tek çatı altında üretilir.
+              Kişiye özel portre büstler, fotoğraftan kabartma tablolar ve eviniz için dekor ürünleri.
+              Türkiye’nin her yerine kargo ücretsiz.
             </p>
           </div>
 
@@ -68,12 +68,6 @@ export default async function Footer() {
           <div className="col-span-2 md:col-span-1">
             <h4 className={heading}>İletişim</h4>
             <div className={col}>
-              <a
-                href="mailto:info@nexa3dbaski.com"
-                className={`${link} flex items-center gap-2`}
-              >
-                <MailIcon className="h-4 w-4 text-sand" /> info@nexa3dbaski.com
-              </a>
               <a
                 href="https://www.instagram.com/nexa3dbaski/"
                 target="_blank"

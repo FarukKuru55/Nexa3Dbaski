@@ -1,6 +1,11 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
+/** Meshopt ile sıkıştırılmış modelleri de açan yükleyici (bust-pla.glb böyle paketlenir). */
+export const createLoader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 export type Stage = {
   scene: THREE.Scene;
@@ -27,7 +32,7 @@ type Options = {
   onContextLost?: () => void;
 };
 
-/** Şeffaf arka planlı, fırçalanmış çelik stüdyo ışıklı sahne. WebGL yoksa hata fırlatır. */
+/** Şeffaf arka planlı, stüdyo ışıklı sahne. WebGL yoksa hata fırlatır. */
 export function createStage(container: HTMLElement, o: Options): Stage {
   const touch = window.matchMedia("(pointer: coarse)").matches;
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
@@ -179,6 +184,10 @@ function disposeMaterial(m: THREE.Material) {
   m.dispose();
 }
 
+/** globals.css renk değişkenini three.js için okur; palet tek yerden yönetilir. */
+export const cssColor = (el: Element, name: `--color-${string}`) =>
+  new THREE.Color(getComputedStyle(el).getPropertyValue(name).trim() || "#808080");
+
 type PlaOptions = {
   color: THREE.ColorRepresentation;
   /** Modelde kıvrım gölgesi köşe rengi olarak kayıtlı mı (büst: evet, kaide: hayır). */
@@ -211,49 +220,53 @@ export function createFdmPrintMaterial({ color, shaded = false, extend }: PlaOpt
   return mat;
 }
 
-/** Filament rengini uygular. Açık renkler daha mat (0.60), koyu filamentler biraz daha saten (0.50) durur. */
+/** Filament rengini uygular. Koyu filamentte parlama daha çok göründüğü için pürüz bir tık yüksektir. */
 export function setFilament(mat: THREE.MeshPhysicalMaterial, color: THREE.ColorRepresentation) {
   mat.color.set(color);
   const { r, g, b } = mat.color;
   const light = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  mat.roughness = 0.5 + 0.1 * THREE.MathUtils.smoothstep(light, 0.22, 0.55);
+  mat.roughness = 0.68 - 0.08 * THREE.MathUtils.smoothstep(light, 0.22, 0.55);
   mat.sheenColor.set(0xfff1e0).lerp(mat.color, 0.5);
-  // Sahne tonlaması koyu tonları açar; ekranda filamentin kendi rengi görünsün diye önceden dengelenir
-  mat.color.multiplyScalar(0.62 + 0.38 * THREE.MathUtils.smoothstep(light, 0.15, 0.75));
 }
 
 /** Yumuşak stüdyo ortam ışığının gücü (RoomEnvironment). */
-const STUDIO_ENV = 0.35;
+const STUDIO_ENV = 0.16;
 
 /**
- * Ürün fotoğrafı ışığı: 40° yandan yumuşak sıcak ana ışık yüz, saç ve yaka kıvrımlarını çıkarır; dolgu
- * gölgeleri açar, ince arka ışık silueti zeminden ayırır.
- * `shadow` verilirse (merkez x genişliği) masaüstünde yüz hatlarına yumuşak gölge düşer.
+ * Heykel fotoğrafı ışığı: `az` derece yandan süzülen sıcak ana ışık (raking light) göz kapağı, bıyık, saç ve
+ * yaka kıvrımlarına gölge düşürür; ön dolgu kısıktır, ince arka ışık silueti zeminden ayırır.
+ * `shadow` verilirse (merkez x genişliği) yüz hatlarına yumuşak gölge düşer; dokunmatikte `touchShadow` ister.
  */
 export function softboxLights(
   { scene, renderer, touch }: Pick<Stage, "scene" | "renderer" | "touch">,
-  { key = 1.3, fill = 0.08, rim = 0.8, sky = 0, shadow = 0, height = 1 } = {},
+  { key = 2.7, fill = 0.1, rim = 1.5, sky = 0, shadow = 0, height = 1, touchShadow = false, az = 57, el = 38, env = STUDIO_ENV } = {},
 ) {
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1;
+  // Nötr tonlama filament rengini griye çekmez, parlak bölgede de patlatmaz
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.15;
   // scene.environment kullanıldığında yansıma gücünü malzeme değil bu değer belirler
-  scene.environmentIntensity = STUDIO_ENV;
+  scene.environmentIntensity = env;
+  const rad = Math.PI / 180;
   scene.traverse((o) => {
     if (o instanceof THREE.HemisphereLight) {
       o.color.set(0xfaf6ef);
       o.groundColor.set(0x3a3d46);
       o.intensity = sky;
     } else if (o instanceof THREE.DirectionalLight && o.position.z > 0) {
-      o.color.set(0xfff1e2);
-      o.position.set(3.3, 3.2 + height / 2, 3.1);
+      o.color.set(0xfff3e6);
+      o.position.set(
+        Math.sin(az * rad) * Math.cos(el * rad) * 5.5,
+        height / 2 + Math.sin(el * rad) * 5.5,
+        Math.cos(az * rad) * Math.cos(el * rad) * 5.5,
+      );
       o.target.position.set(0, height / 2, 0);
       o.intensity = key;
       scene.add(o.target);
-      if (shadow > 0 && !touch) {
+      if (shadow > 0 && (!touch || touchShadow)) {
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFShadowMap;
         o.castShadow = true;
-        o.shadow.mapSize.set(2048, 2048);
+        o.shadow.mapSize.setScalar(touch ? 1024 : 2048);
         o.shadow.radius = 6;
         o.shadow.bias = -0.0005;
         o.shadow.normalBias = 0.01;
@@ -266,18 +279,18 @@ export function softboxLights(
         c.far = 12;
       }
     } else if (o instanceof THREE.DirectionalLight) {
-      o.color.set(0xe9eef6);
+      o.color.set(0xffe9d2);
       o.position.set(-3.2, 2.8, -3);
       o.intensity = rim;
     }
   });
-  const soft = new THREE.DirectionalLight(0xe6ebf2, fill);
+  const soft = new THREE.DirectionalLight(0xffdfc6, fill);
   soft.position.set(-3, 1.2, 3.6);
   scene.add(soft);
 }
 
-/** Nesnenin altındaki yumuşak temas gölgesi (derin gece çeliği sahnesi için). */
-export function shadowPlane(radius: number, tint = "2,5,12", strength = 0.78) {
+/** Nesnenin altındaki yumuşak temas gölgesi (sıcak koyu kil). */
+export function shadowPlane(radius: number, tint = "30,14,6", strength = 0.78) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const ctx = c.getContext("2d")!;

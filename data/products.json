@@ -7,7 +7,7 @@
     "image": "/images/kvazo.png",
     "category": "Dekorasyon",
     "filterTag": "Vazo",
-    "description": "İskandinav tasarım felsefesinden ilham alan bu 3D vazo, minimal çizgileri ve çift dokulu yüzey yapısıyla living space'inize estetik bir dokunuş katıyor. Yüksek katman hassasiyetiyle üretilen vazo, hem estetik hem fonksiyonel kullanım sunar.",
+    "description": "İskandinav tasarım felsefesinden ilham alan bu 3D vazo, minimal çizgileri ve çift dokulu yüzey yapısıyla yaşam alanınıza estetik bir dokunuş katıyor. Yüksek katman hassasiyetiyle üretilen vazo, hem estetik hem fonksiyonel kullanım sunar.\n\nBoylar: 14 cm, 18 cm veya 20 cm. Kartla öderken boyu Shopier sayfasında seçin; Havale / EFT siparişinde WhatsApp mesajınıza yazın.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/47734000"
   },
   {
@@ -28,9 +28,9 @@
     "price": "349 TL",
     "image": "/images/numarator.png",
     "category": "Kişiye Özel",
-    "personalization": { "label": "Numaratöre yazılacak numara", "placeholder": "Örn: telefon veya plaka numaranız" },
+    "personalization": { "label": "Numaratöre yazılacak telefon numarası ve isim", "placeholder": "Örn: 0555 123 45 67 · İsim Soyisim" },
     "filterTag": "Numaratör",
-    "description": "Aracınızın iç mekanına özel tasarlanmış bu numaratör, plaka numaranızın kabartmalı bir şekilde 3D baskısıyla kişiselleştirilmiştir. Dayanıklı malzeme seçimi ve montaj uyumluluğu ile araç içi estetiğinizi tamamlayıcı bir aksesuar sunar.",
+    "description": "Aracınızı park ettiğinizde size ulaşılabilmesi için telefon numaranızı ön panelde gösteren, mini plaka görünümlü numaratör. Numaranız ve isterseniz adınız kabartma olarak basılır. Dayanıklı malzemesiyle araç içinde günlük kullanıma uygundur.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/47733005"
   },
   {
@@ -54,7 +54,7 @@
     "price": "349 TL",
     "priceOptions": [
       { "label": "Tekli", "price": "349 TL", "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560" },
-      { "label": "Çiftli", "price": "549 TL", "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560" }
+      { "label": "Çiftli", "price": "549 TL", "shopierLabel": "Çiftli Alım (Kombin)", "shopierLink": "https://www.shopier.com/Nexa3DBaski/49061560" }
     ],
     "image": "/images/RudimentPro.png",
     "images": ["/images/RudimentPro.png", "/images/RudimentPro_TEKLİ.png"],
@@ -84,7 +84,7 @@
     "image": "/images/vanta-vazo-cicekli.png",
     "category":"Dekorasyon",
     "filterTag":"Vazo",
-    "description": "Sıradan vazoları unutun. Yaşam alanlarınıza derinlik katacak özel tasarım geometrik kafes (elmas) dokulu vazo. Nexa3D atölyesinde dayanıklı, çevre dostu biyo-polimer kullanılarak üretilmiştir.\n\nÖzellikler:\n\nTasarım: Işık oyunları yaratan üç boyutlu kafes dokusu ve modern mat siyah görünüm.\n\nKullanım: Kuru başaklar, yapay çiçekler veya dekoratif dallar için uygundur. (Not: Gerçek su ile kullanım için tasarlanmamıştır.)\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nBüyük Boy: 20 cm\n\n(Not: Fiyata sadece vazo dahildir; görseldeki çiçekler dahil değildir.)\nRenk seçenekleri için iletişime geçiniz.\nBoy oranları için siteyi ziyaret ediniz.",
+    "description": "Sıradan vazoları unutun. Yaşam alanlarınıza derinlik katacak özel tasarım geometrik kafes (elmas) dokulu vazo. Nexa3D atölyesinde dayanıklı, çevre dostu biyo-polimer kullanılarak üretilmiştir.\n\nÖzellikler:\n\nTasarım: Işık oyunları yaratan üç boyutlu kafes dokusu ve modern mat siyah görünüm.\n\nKullanım: Kuru başaklar, yapay çiçekler veya dekoratif dallar için uygundur. (Not: Gerçek su ile kullanım için tasarlanmamıştır.)\n\nBoylar: 14 cm, 18 cm veya 20 cm. Kartla öderken boyu Shopier sayfasında seçin; Havale / EFT siparişinde WhatsApp mesajınıza yazın.\n\n(Not: Fiyata sadece vazo dahildir; görseldeki çiçekler dahil değildir.)\nRenk seçenekleri için iletişime geçiniz.",
     "shopierLink" : "https://www.shopier.com/Nexa3DBaski/51137444"
   },
 
@@ -96,7 +96,7 @@
     "image":"/images/ince-uzun-vazo2li.png",
     "category":"Dekorasyon",
     "filterTag":"Vazo",
-    "description": "Yaşam alanlarınıza sakin ve sofistike bir İskandinav dokunuşu katın. Kinfolk tarzı dekorasyonun vazgeçilmezi olan bu dikey fitilli (ribbed) silindir vazo, Nexa3D atölyesinde çevre dostu mat krem biyo-polimer ile üretilmiştir.\n\nÖzellikler:\n\nTasarım: Işığı kusursuz kıran dikey yivli minimalist yüzey.\n\nKullanım: Kuru başaklar, pampas otları, pamuk dalları veya okaliptüs aranjmanları için idealdir. (Not: Gerçek su ile kullanım için tasarlanmamıştır, kuru dekorasyon amaçlıdır.)\n\nDoku: Kaliteli, mat ve tok görünüm.\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nBüyük Boy: 20 cm\n\n(Not: Fiyata sadece vazo dahildir; çiçek, mum ve diğer aksesuarlar görsel amaçlıdır.)\nRenk Seçenekleri için iletişime geçebilirsiniz.",
+    "description": "Yaşam alanlarınıza sakin ve sofistike bir İskandinav dokunuşu katın. Kinfolk tarzı dekorasyonun vazgeçilmezi olan bu dikey fitilli (ribbed) silindir vazo, Nexa3D atölyesinde çevre dostu mat krem biyo-polimer ile üretilmiştir.\n\nÖzellikler:\n\nTasarım: Işığı kusursuz kıran dikey yivli minimalist yüzey.\n\nKullanım: Kuru başaklar, pampas otları, pamuk dalları veya okaliptüs aranjmanları için idealdir. (Not: Gerçek su ile kullanım için tasarlanmamıştır, kuru dekorasyon amaçlıdır.)\n\nDoku: Kaliteli, mat ve tok görünüm.\n\nBoylar: 14 cm, 18 cm veya 20 cm. Kartla öderken boyu Shopier sayfasında seçin; Havale / EFT siparişinde WhatsApp mesajınıza yazın.\n\n(Not: Fiyata sadece vazo dahildir; çiçek, mum ve diğer aksesuarlar görsel amaçlıdır.)\nRenk Seçenekleri için iletişime geçebilirsiniz.",
     "shopierLink": "https://www.shopier.com/Nexa3DBaski/51137186"
   },
 
@@ -121,7 +121,7 @@
     "image":"/images/f-t-vazo.png",
     "category":"Dekorasyon",
     "filterTag":"Vazo",
-    "description": "Evinize modern ve minimalist bir dokunuş katacak, özel tasarım vazo. Nexa3D atölyesinde, son yılların trend rengi olan \"Taupe\" (Kum Rengi) filament ile 3D baskı teknolojisi kullanılarak üretilmiştir. Tasarımın bir yarısı estetik spiral çizgilerle dokulu, diğer yarısı ise pürüzsüz ve mat bir yüzeye sahiptir.\n\nÖzellikler:\n\nTasarım: Japandi ve modern minimalist tarzlara uygun, benzersiz çift yüzey dokusu.\n\nKullanım: Kuru çiçekler, yapay aranjmanlar veya pampas otları için mükemmeldir. * (Not: Gerçek su ile kullanım için uygun değildir, dekoratif amaçlıdır.) *\n\nMalzeme: Çevre dostu ve dayanıklı biyo-plastik.\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nNot: Ürün sadece vazoyu içermektedir, çiçekler görsel amaçlıdır.\nRenk seçenekleri için iletişime geçiniz.\nBoy oranları için siteyi ziyaret ediniz.",
+    "description": "Evinize modern ve minimalist bir dokunuş katacak, özel tasarım vazo. Nexa3D atölyesinde, son yılların trend rengi olan \"Taupe\" (Kum Rengi) filament ile 3D baskı teknolojisi kullanılarak üretilmiştir. Tasarımın bir yarısı estetik spiral çizgilerle dokulu, diğer yarısı ise pürüzsüz ve mat bir yüzeye sahiptir.\n\nÖzellikler:\n\nTasarım: Japandi ve modern minimalist tarzlara uygun, benzersiz çift yüzey dokusu.\n\nKullanım: Kuru çiçekler, yapay aranjmanlar veya pampas otları için mükemmeldir. * (Not: Gerçek su ile kullanım için uygun değildir, dekoratif amaçlıdır.) *\n\nMalzeme: Çevre dostu ve dayanıklı biyo-plastik.\n\nBoylar: 14 cm veya 18 cm. Kartla öderken boyu Shopier sayfasında seçin; Havale / EFT siparişinde WhatsApp mesajınıza yazın.\n\nNot: Ürün sadece vazoyu içermektedir, çiçekler görsel amaçlıdır.\nRenk seçenekleri için iletişime geçiniz.",
     "shopierLink":"https://www.shopier.com/Nexa3DBaski/51136539"
   },
 
@@ -133,7 +133,7 @@
     "image":"/images/vazo_siyah_spiral.png",
     "category":"Dekorasyon",
     "filterTag":"Vazo",
-    "description": "Evinize modern bir dokunuş katacak, özel tasarım spiral vazo. Nexa3D atölyesinde, yüksek kaliteli ve dayanıklı siyah filament ile 3D baskı teknolojisi kullanılarak üretilmiştir.\n\nÖzellikler:\n\nTasarım: Estetik spiral çizgiler ve modern mat siyah kaplama.\n\nKullanım: Kuru çiçekler, yapay aranjmanlar veya pampas otları için mükemmeldir. * (Not: Gerçek su ile kullanım için uygun değildir, dekoratif amaçlıdır.) *\n\nMalzeme: Çevre dostu ve dayanıklı biyo-plastik.\n\nBoyut Seçenekleri: Lütfen \"Boyut Seçenekleri\" varyasyon kısmından istediğiniz yüksekliği seçiniz:\n\nKüçük Boy: 14 cm\n\nOrta Boy: 18 cm\n\nBüyük Boy: 20 cm\n\nNot: Ürün sadece vazoyu içermektedir, çiçekler görsel amaçlıdır.\nRenk seçenekleri için iletişime geçiniz.",
+    "description": "Evinize modern bir dokunuş katacak, özel tasarım spiral vazo. Nexa3D atölyesinde, yüksek kaliteli ve dayanıklı siyah filament ile 3D baskı teknolojisi kullanılarak üretilmiştir.\n\nÖzellikler:\n\nTasarım: Estetik spiral çizgiler ve modern mat siyah kaplama.\n\nKullanım: Kuru çiçekler, yapay aranjmanlar veya pampas otları için mükemmeldir. * (Not: Gerçek su ile kullanım için uygun değildir, dekoratif amaçlıdır.) *\n\nMalzeme: Çevre dostu ve dayanıklı biyo-plastik.\n\nBoylar: 14 cm, 18 cm veya 20 cm. Kartla öderken boyu Shopier sayfasında seçin; Havale / EFT siparişinde WhatsApp mesajınıza yazın.\n\nNot: Ürün sadece vazoyu içermektedir, çiçekler görsel amaçlıdır.\nRenk seçenekleri için iletişime geçiniz.",
 
     "shopierLink":"https://www.shopier.com/Nexa3DBaski/51136360"
   }

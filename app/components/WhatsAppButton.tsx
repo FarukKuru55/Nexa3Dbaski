@@ -14,7 +14,18 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 const CONTROLS = "a, button, input, textarea, select, summary";
 
-/** Butonun altında tıklanabilir bir öğe var mı? (Büyük görsel kartlar engel sayılmaz.) */
+const TEXT = "p, h1, h2, h3, li, dt, dd, label";
+
+/** Öğenin yazı satırlarından biri verilen alana değiyor mu? */
+function textTouches(node: Element, r: DOMRect) {
+  const range = document.createRange();
+  range.selectNodeContents(node);
+  return [...range.getClientRects()].some(
+    (t) => t.width > 0 && t.left < r.right && t.right > r.left && t.top < r.bottom && t.bottom > r.top,
+  );
+}
+
+/** Butonun altında tıklanabilir bir öğe ya da okunacak yazı var mı? (Büyük görsel kartlar engel sayılmaz.) */
 function coversControl(el: HTMLElement) {
   const r = el.getBoundingClientRect();
   for (let i = 0; i < 4; i++) {
@@ -22,6 +33,7 @@ function coversControl(el: HTMLElement) {
       const x = r.left + (r.width * i) / 3;
       const y = r.top + (r.height * j) / 3;
       for (const hit of document.elementsFromPoint(x, y)) {
+        if (hit.matches(TEXT) && textTouches(hit, r)) return true;
         const control = hit.closest(CONTROLS);
         if (!control || el.contains(control)) continue;
         if (control.getBoundingClientRect().height < 100) return true;
@@ -85,8 +97,8 @@ export default function WhatsAppButton() {
         href={buildWhatsAppLink("Merhaba, özel bir 3D tasarım hakkında bilgi almak istiyorum.")}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-transform duration-200 hover:scale-105 md:h-14 md:w-14"
-        aria-label="WhatsApp ile iletişime geç"
+        className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] shadow-[0_10px_28px_-6px_rgb(var(--shade)/0.7)] transition-transform duration-200 hover:scale-105 md:h-14 md:w-14"
+        aria-label="WhatsApp ile iletişime geçin"
       >
         <WhatsAppIcon className="h-6 w-6 text-white md:h-7 md:w-7" />
       </a>

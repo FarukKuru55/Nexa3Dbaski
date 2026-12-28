@@ -7,7 +7,7 @@ export default function AnnouncementBar() {
   const popularTablo = hueforgeSizes.find((s) => s.popular) ?? hueforgeSizes[0];
 
   return (
-    <div className="bg-ink text-xs text-foreground/75 sm:text-[13px]">
+    <div className="tema-koyu bg-background text-xs sm:text-[13px]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 md:px-8">
         <p className="flex min-w-0 items-center gap-2 truncate tabular-nums">
           <span
@@ -29,8 +29,8 @@ export default function AnnouncementBar() {
           href="/ozel-tablo"
           className="shrink-0 whitespace-nowrap text-foreground underline decoration-sand/70 underline-offset-4 transition-colors duration-150 hover:text-sand"
         >
-          <span className="hidden sm:inline">3D Tabloyu Dene</span>
-          <span className="sm:hidden">Tabloyu Dene</span>
+          <span className="hidden sm:inline">3D tabloyu deneyin</span>
+          <span className="sm:hidden">Tabloyu deneyin</span>
         </Link>
       </div>
     </div>

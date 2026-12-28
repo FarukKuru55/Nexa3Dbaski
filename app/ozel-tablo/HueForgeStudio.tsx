@@ -276,7 +276,7 @@ function renderAutoFourColor(
   return { colors: palette.map(rgbToHex), layerUrls };
 }
 
-/** Karakter / Konsept sekmesindeki gerçek baskı örneği (canlı boyut ve çerçeve uyumlu) */
+/** Karakter / Konsept sekmesindeki örnek tasarım (canlı boyut ve çerçeve uyumlu) */
 function SamplePrintVisual({
   hasSampleImage,
   aspectRatio,
@@ -294,7 +294,7 @@ function SamplePrintVisual({
       <div className="relative w-full overflow-hidden bg-card" style={{ aspectRatio }}>
         <Image
           src={HUEFORGE_EXAMPLE_IMAGE}
-          alt="Gerçek 4 renkli 3D kabartma tablo baskı örneği"
+          alt="4 renkli 3D kabartma tablo, örnek tasarım"
           fill
           sizes="(max-width: 1024px) 75vw, 35vw"
           onError={() => setFailed(true)}
@@ -314,7 +314,7 @@ function SamplePrintVisual({
       </p>
       <p className="mt-2 text-lg font-medium tabular-nums text-foreground">{sizeLabel}</p>
       <p className="mt-2 max-w-[18ch] text-xs leading-relaxed text-muted">
-        Gerçek 4 renkli kabartma baskı örneği
+        4 renkli kabartma, örnek tasarım
       </p>
     </div>
   );
@@ -503,8 +503,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
   // Gerçek cm oranına göre büyüyüp küçülen ölçek genişliği
   const artWidth = `${(size.w / 24) * (ratio > 1 ? 56 : 68)}%`;
   const frameWrapClass = framed
-    ? "rounded-[3px] bg-[#0B0F19] p-[6%] shadow-[inset_0_1px_0_rgba(232,223,211,0.1),inset_0_0_0_1px_rgba(232,223,211,0.08),0_26px_46px_-16px_rgba(0,0,0,0.92),0_8px_16px_-8px_rgba(0,0,0,0.7)]"
-    : "shadow-[0_18px_36px_-16px_rgba(0,0,0,0.88)]";
+    ? "rounded-[3px] bg-[#15110f] p-[6%] shadow-[inset_0_1px_0_rgb(var(--hair)/0.1),inset_0_0_0_1px_rgb(var(--hair)/0.08),0_26px_46px_-16px_rgb(var(--shade)/0.66),0_8px_16px_-8px_rgb(var(--shade)/0.50)]"
+    : "shadow-[0_18px_36px_-16px_rgb(var(--shade)/0.63)]";
 
   const sizeAndFrameControls = (
     <div ref={sizeRef} className="scroll-mt-20 scroll-mb-24">
@@ -564,7 +564,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
           <span
             className={`relative h-7 w-12 rounded-full border transition-colors duration-150 ${
               framed
-                ? "border-[#e8dfd3] bg-sand shadow-[0_0_18px_-4px_rgba(216,198,174,0.8)]"
+                ? "border-accent bg-sand shadow-[0_0_18px_-4px_rgb(var(--glow)/0.8)]"
                 : "border-line bg-background group-hover:border-sand"
             }`}
           >
@@ -595,7 +595,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
             onClick={() => switchTab("photo")}
             className="segment px-1.5 sm:text-sm"
           >
-            Kendi Fotoğrafını Dene
+            Kendi fotoğrafınız
           </button>
           <button
             type="button"
@@ -604,7 +604,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
             onClick={() => switchTab("concept")}
             className="segment px-1.5 sm:text-sm"
           >
-            Karakter / Konsept İste
+            Karakter / konsept
           </button>
         </div>
         <StepRail
@@ -628,7 +628,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
           {/* Mobilde sütun çözülür: fotoğraf yüklendiğinde önizleme hemen yükleme kutusunun altına gelir */}
           <div className="contents lg:flex lg:flex-col lg:gap-5">
             <div ref={startRef} className="glass order-1 scroll-mt-20 p-4 sm:p-6">
-              <StepTitle n={1}>Fotoğrafını yükle</StepTitle>
+              <StepTitle n={1}>Fotoğrafınızı yükleyin</StepTitle>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -657,7 +657,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                 }}
                 className={`mt-4 rounded-xl border border-dashed p-4 transition-colors duration-150 ${
                   dragging
-                    ? "border-[#e8dfd3] bg-card"
+                    ? "border-accent bg-card"
                     : "border-sand/50 bg-background/45 hover:border-sand"
                 }`}
               >
@@ -691,7 +691,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                 ) : (
                   <div className="flex flex-col items-center py-1 text-center sm:py-3">
                     <p className="hidden text-[15px] font-medium text-foreground lg:block">
-                      Fotoğrafını seç veya bu alana sürükle
+                      Fotoğrafınızı seçin veya bu alana sürükleyin
                     </p>
                     <button
                       type="button"
@@ -699,7 +699,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                       className="btn btn-primary w-full sm:w-auto lg:mt-4"
                     >
                       <ImagePlus className="h-4 w-4" />
-                      Fotoğrafını Yükle
+                      Fotoğrafınızı yükleyin
                     </button>
                     <p className="mt-3 text-[13px] leading-snug text-foreground/65">
                       JPG, PNG veya WebP · Tamamen cihazınızda işlenir, sunucuya gitmez
@@ -709,7 +709,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
               </div>
 
               {uploadError && (
-                <p className="mt-2.5 text-sm text-red-400" role="alert">
+                <p className="mt-2.5 text-sm text-danger" role="alert">
                   {uploadError}
                 </p>
               )}
@@ -748,7 +748,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
               {/* Üst şerit */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2.5 sm:min-h-[4rem] sm:px-5">
                 <span className="px-1 text-[15px] font-medium text-foreground sm:px-0">
-                  {loadedImg ? "Canlı önizleme" : "Ölçek çerçevesi"}
+                  {loadedImg ? "Canlı önizleme" : "Örnek tasarım"}
                 </span>
                 {loadedImg ? (
                   <div
@@ -838,7 +838,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                             />
                           )}
                           {framed && (
-                            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_2px_6px_rgba(0,0,0,0.65)]" />
+                            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_2px_6px_rgb(var(--shade)/0.47)]" />
                           )}
                         </div>
                       </div>
@@ -869,12 +869,12 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                             return (
                               <motion.div
                                 key={`${hex}-${idx}`}
-                                className="absolute inset-0 rounded-[4px] border shadow-[0_14px_26px_-14px_rgba(0,0,0,0.85)]"
+                                className="absolute inset-0 rounded-[4px] border shadow-[0_14px_26px_-14px_rgb(var(--shade)/0.61)]"
                                 style={{
                                   transformStyle: "preserve-3d",
                                   borderColor:
-                                    highlightedLayer === idx ? "#D8C6AE" : "rgba(232,223,211,0.28)",
-                                  backgroundColor: idx === 0 ? hex : "rgba(11, 22, 44, 0.22)",
+                                    highlightedLayer === idx ? "var(--color-sand)" : "rgb(var(--hair)/0.28)",
+                                  backgroundColor: idx === 0 ? hex : "rgb(var(--base)/0.22)",
                                 }}
                                 initial={reduced ? false : { y: 0, z: 0, opacity: 0.7 }}
                                 animate={{
@@ -916,18 +916,19 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="group flex w-full flex-col items-center justify-center border border-dashed border-sand/50 bg-card/70 px-5 py-6 text-center transition-colors duration-150 hover:border-sand hover:bg-card"
+                        className="group relative block w-full overflow-hidden bg-primary"
                         style={{ aspectRatio: `${size.w} / ${size.h}` }}
                       >
-                        <ImagePlus
-                          className="h-6 w-6 text-sand transition-colors group-hover:text-foreground"
-                          strokeWidth={1.5}
+                        <Image
+                          src={HUEFORGE_EXAMPLE_IMAGE}
+                          alt="Dört renkli portre, örnek tasarım"
+                          fill
+                          sizes="(max-width: 1023px) 60vw, 25vw"
+                          className="object-cover"
                         />
-                        <span className="mt-3 text-sm font-medium text-foreground">
-                          Fotoğrafınızı buraya yükleyin
-                        </span>
-                        <span className="mt-1.5 text-[13px] tabular-nums text-foreground/65">
-                          {size.label} · {framed ? "Çerçeveli" : "Çerçevesiz"}
+                        <span className="absolute inset-x-0 bottom-0 m-2 flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-card/95 px-3 text-sm font-medium text-foreground transition-colors duration-150 group-hover:text-sand">
+                          <ImagePlus className="h-4 w-4 shrink-0 text-sand" />
+                          Sizin fotoğrafınız
                         </span>
                       </button>
                     </div>
@@ -1023,18 +1024,31 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   {HUEFORGE_LEAD_TIME}
                 </p>
 
-                <a
-                  href={photoWaLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary mt-4 hidden min-h-[52px] w-full lg:flex"
-                >
-                  WhatsApp’tan Fotoğraf Gönder
-                  <ArrowRight className="h-4 w-4" />
-                </a>
+                {loadedImg ? (
+                  <a
+                    href={photoWaLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary mt-4 hidden min-h-[52px] w-full lg:flex"
+                  >
+                    Siparişi WhatsApp’tan gönder
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="btn btn-primary mt-4 hidden min-h-[52px] w-full lg:flex"
+                  >
+                    <ImagePlus className="h-4 w-4" />
+                    Önce fotoğrafınızı yükleyin
+                  </button>
+                )}
 
                 <p className="mt-3 text-[13px] leading-relaxed text-foreground/70">
-                  WhatsApp açılınca fotoğrafınızı sohbete eklemeniz yeterli.
+                  {loadedImg
+                    ? "Fotoğraf mesaja kendiliğinden eklenmez. WhatsApp açılınca fotoğrafınızı sohbete siz ekleyin."
+                    : "Fotoğrafınızı yükleyip önizlemeyi gördükten sonra siparişi WhatsApp’tan gönderebilirsiniz."}
                 </p>
                 <p className="mt-1 text-[13px] leading-relaxed text-foreground/70">
                   Ödeme: Onay sonrası Kart (Shopier) veya Havale/EFT.
@@ -1048,7 +1062,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
       {/* SEKME 2: KARAKTER / KONSEPT İSTE */}
       {tab === "concept" && (
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2 lg:gap-6">
-          {/* Sol sütun: Canlı boyut & çerçeve ölçekli gerçek baskı örneği */}
+          {/* Sol sütun: Canlı boyut & çerçeve ölçekli örnek tasarım */}
           <div className="order-2 lg:sticky lg:top-[5.5rem] lg:order-none">
             <div className="glass overflow-hidden">
               <div className="studio-stage relative flex aspect-[5/4] items-center justify-center overflow-hidden border-b border-line p-6 sm:p-8 lg:aspect-square">
@@ -1064,14 +1078,14 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                         sizeLabel={size.label}
                       />
                       {framed && (
-                        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_2px_6px_rgba(0,0,0,0.65)]" />
+                        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_2px_6px_rgb(var(--shade)/0.47)]" />
                       )}
                     </div>
                   </div>
                 </div>
 
                 <span className="absolute left-4 top-3.5 text-[15px] font-medium sm:left-5">
-                  Gerçek baskı örneği
+                  Örnek tasarım
                 </span>
                 <span className="absolute bottom-2.5 left-2.5 rounded-md bg-background/80 px-2 py-1 text-xs tabular-nums text-foreground/90">
                   {size.label} · {framed ? "Çerçeveli" : "Çerçevesiz"}
@@ -1103,12 +1117,12 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   setConcept(e.target.value);
                   if (conceptError) setConceptError("");
                 }}
-                placeholder="Örn: Deadpool kırmızı-siyah poster, Spider-Man, BMW E30..."
+                placeholder="Örn: köpeğimizin portresi, aile fotoğrafımız, klasik otomobil..."
                 aria-invalid={!!conceptError}
                 className="field mt-4 resize-none"
               />
               {conceptError && (
-                <p className="mt-2 text-sm text-red-400" role="alert">
+                <p className="mt-2 text-sm text-danger" role="alert">
                   {conceptError}
                 </p>
               )}
@@ -1187,25 +1201,35 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
       {/* Mobil sabit özet + aksiyon çubuğu (WhatsAppButton bu rotada mobilde gizlidir) */}
       <div
         data-mobile-bar="lg"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#132a4f,#0a1428)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(245,241,235,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[image:var(--bar-bg)] px-4 pt-3 shadow-[inset_0_1px_0_rgb(var(--edge)/0.1),0_-18px_34px_-18px_rgb(var(--shade)/0.6)] pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
       >
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-foreground/65">
-              {size.label} · {framed ? "Çerçeveli" : "Çerçevesiz"}
+              {size.label}
+              {framed ? " · Çerçeveli" : ""}
             </p>
             <p className="text-lg font-semibold tabular-nums text-foreground">
               {formatPrice(total)}
             </p>
           </div>
-          {tab === "photo" ? (
+          {tab === "photo" && !loadedImg ? (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="btn btn-primary shrink-0 whitespace-nowrap px-5"
+            >
+              <ImagePlus className="h-4 w-4" />
+              Fotoğraf yükleyin
+            </button>
+          ) : tab === "photo" ? (
             <a
               href={photoWaLink}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary shrink-0 whitespace-nowrap px-3.5 text-[13px] sm:px-4 sm:text-sm"
             >
-              WhatsApp’tan Fotoğraf Gönder
+              WhatsApp’tan gönder
             </a>
           ) : (
             <button

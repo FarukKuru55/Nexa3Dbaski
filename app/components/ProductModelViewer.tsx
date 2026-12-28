@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { THREE, createStage, shadowPlane } from "@/lib/three-kit";
+import { THREE, createLoader, cssColor, createStage, shadowPlane } from "@/lib/three-kit";
 
 export type ProductFinish = {
   id: string;
@@ -69,17 +68,17 @@ export default function ProductModelViewer({
     const root = new THREE.Group();
     scene.add(root);
 
-    // Fırçalanmış koyu çelik baskı tablası
+    // Fırçalanmış koyu baskı tablası
     const bed = new THREE.Mesh(
       new THREE.CylinderGeometry(1.05, 1.07, 0.036, 80),
-      new THREE.MeshStandardMaterial({ color: 0x0f1e3a, roughness: 0.55, metalness: 0.35 }),
+      new THREE.MeshStandardMaterial({ color: cssColor(el, "--color-secondary"), roughness: 0.55, metalness: 0.35 }),
     );
     bed.position.y = -0.02;
     root.add(bed);
 
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(1.045, 0.0055, 8, 96),
-      new THREE.MeshBasicMaterial({ color: 0xd8c6ae }),
+      new THREE.MeshBasicMaterial({ color: cssColor(el, "--color-sand") }),
     );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = -0.001;
@@ -88,7 +87,7 @@ export default function ProductModelViewer({
     root.add(shadowPlane(1.2));
 
     let disposed = false;
-    const loader = new GLTFLoader();
+    const loader = createLoader();
 
     loader.load(
       modelUrl,
