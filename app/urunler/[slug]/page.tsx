@@ -86,17 +86,17 @@ export default async function ProductDetail({ params }: ProductPageProps) {
         aria-label="Konum"
         className="mb-3 flex flex-wrap items-center gap-2 text-sm text-foreground/65 md:mb-5"
       >
-        <Link href="/" className="py-1 transition-colors hover:text-steel">
+        <Link href="/" className="py-1 transition-colors hover:text-sand">
           Ana sayfa
         </Link>
         <span aria-hidden="true">/</span>
-        <Link href="/urunler" className="py-1 transition-colors hover:text-steel">
+        <Link href="/urunler" className="py-1 transition-colors hover:text-sand">
           Mağaza
         </Link>
         <span aria-hidden="true">/</span>
         <Link
           href={`/urunler?kategori=${encodeURIComponent(product.category)}`}
-          className="py-1 transition-colors hover:text-steel"
+          className="py-1 transition-colors hover:text-sand"
         >
           {product.category}
         </Link>
@@ -130,7 +130,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
                   className="grid grid-cols-[6.75rem_1fr] gap-3 py-3.5 text-[15px] leading-snug"
                 >
                   <dt className="flex items-center gap-2 self-start text-foreground/65">
-                    <d.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-steel" />
+                    <d.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-sand" />
                     {d.label}
                   </dt>
                   <dd>{d.value}</dd>

@@ -55,7 +55,7 @@ export default async function Collections() {
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-[#070B14]/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B162C]/90 via-[#0B162C]/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 text-white md:p-7">
                 <div>
                   <h3 className="text-2xl text-foreground md:text-4xl">{t.category}</h3>

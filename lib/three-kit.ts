@@ -21,6 +21,8 @@ type Options = {
   fov?: number;
   cam: [number, number, number];
   target: [number, number, number];
+  /** Masaüstünde en düşük çizim yoğunluğu: standart ekranda da kenarlar merdivenlenmez. */
+  minRatio?: number;
   /** Ekran kartı bağlamı sonradan kaybolursa çağrılır (fotoğraf/siluet yedeğine dönmek için). */
   onContextLost?: () => void;
 };
@@ -36,7 +38,11 @@ export function createStage(container: HTMLElement, o: Options): Stage {
     alpha: true,
     powerPreference: touch ? "default" : "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, weak ? 1.25 : touch ? 1.5 : 1.75));
+  const ratio = window.devicePixelRatio || 1;
+  renderer.setPixelRatio(
+    touch ? Math.min(ratio, weak ? 1.25 : 1.5) : Math.min(Math.max(ratio, o.minRatio ?? 1), 2),
+  );
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;";
@@ -170,148 +176,76 @@ export function createStage(container: HTMLElement, o: Options): Stage {
 function disposeMaterial(m: THREE.Material) {
   const mm = m as THREE.MeshStandardMaterial;
   mm.map?.dispose();
-  mm.bumpMap?.dispose();
   m.dispose();
 }
 
-/** Dokunun bir tekrarındaki katman sayısı ve kenar uzunluğu (px). */
-const GRAIN_LAYERS = 16;
-const GRAIN_SIZE = 256;
-const grainTextures = new Map<number, THREE.CanvasTexture>();
-
-/**
- * Tekrarlı FDM katman dokusu. R kanalı katman yüksekliğini (bump), G kanalı hafif mat farkını (roughness) taşır;
- * böylece tek doku iki işe yarar. Sahne kapanınca ekran kartından silinir, yeniden gerekince kendiliğinden yüklenir.
- */
-function layerTexture(layers: number) {
-  const cached = grainTextures.get(layers);
-  if (cached) return cached;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = GRAIN_SIZE;
-  const ctx = canvas.getContext("2d")!;
-  const img = ctx.createImageData(GRAIN_SIZE, GRAIN_SIZE);
-  const px = GRAIN_SIZE / GRAIN_LAYERS;
-  const hash = (n: number) => {
-    const v = Math.sin(n * 127.1) * 43758.5453;
-    return v - Math.floor(v);
-  };
-  const wave = (Math.PI * 2) / GRAIN_SIZE;
-  for (let y = 0; y < GRAIN_SIZE; y++) {
-    const layer = Math.floor(y / px);
-    const across = ((y % px) + 0.5) / px;
-    // Ekstrüzyon ipi: üstü yayvan, yalnızca iki katmanın birleştiği yerde ince oluk
-    const bead = Math.pow(1 - Math.pow(Math.abs(across * 2 - 1), 3), 0.5);
-    const width = hash(layer + 1);
-    for (let x = 0; x < GRAIN_SIZE; x++) {
-      const flow =
-        Math.sin(x * wave * 3 + width * 40) * 0.5 + Math.sin(x * wave * 11 + width * 90) * 0.5;
-      const speck = hash(x * 1.7 + y * 311.3) - 0.5;
-      const height = 0.2 + bead * 0.62 + (width - 0.5) * 0.14 + flow * 0.05 + speck * 0.05;
-      const matte = 0.95 + (1 - bead) * 0.05 - width * 0.03 + speck * 0.03;
-      const i = (y * GRAIN_SIZE + x) * 4;
-      img.data[i] = img.data[i + 2] = height * 255;
-      img.data[i + 1] = matte * 255;
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, layers / GRAIN_LAYERS);
-  tex.anisotropy = 4;
-  grainTextures.set(layers, tex);
-  return tex;
-}
-
-type FdmOptions = {
+type PlaOptions = {
   color: THREE.ColorRepresentation;
-  /** Bir birim yükseklikteki katman sayısı. */
-  layers?: number;
-  /** Katman kabartısının şiddeti. */
-  bump?: number;
-  map?: THREE.Texture | null;
-  /** Sahneye özel gölgelendirici eki (ör. tarama kesiti). */
+  /** Modelde kıvrım gölgesi köşe rengi olarak kayıtlı mı (büst: evet, kaide: hayır). */
+  shaded?: boolean;
+  /** Sahneye özel gölgelendirici eki (ör. tarama bandı). */
   extend?: (shader: THREE.WebGLProgramParametersWithUniforms) => void;
 };
 
 /**
- * Ham, mat FDM baskı (PLA / PLA+) malzemesi. Metal ve ayna yansıması yoktur; ince yatay katmanlar yandan
- * gelen ışıkta belirir. Doku modelin kendi yüksekliğinden hesaplandığı için UV gerekmez, renk değişince
- * yalnızca `material.color` güncellenir.
+ * Gerçek PLA+ baskı malzemesi: metalsiz, kadifemsi mat-saten. 0.12 mm katman çıplak gözle çizgi olarak
+ * görünmediği için yüzeyde doku yoktur; alın, burun ve omuzda yalnızca geniş, yumuşak bir ışık kırılması olur.
  */
-export function createFdmPrintMaterial({
-  color,
-  layers = 190,
-  bump = 0.0036,
-  map = null,
-  extend,
-}: FdmOptions) {
-  const grain = layerTexture(layers);
-  const mat = new THREE.MeshStandardMaterial({
-    color,
-    map,
+export function createFdmPrintMaterial({ color, shaded = false, extend }: PlaOptions) {
+  const mat = new THREE.MeshPhysicalMaterial({
+    vertexColors: shaded,
     metalness: 0,
-    roughness: 0.9,
-    roughnessMap: grain,
-    bumpMap: grain,
-    bumpScale: bump,
-    envMapIntensity: 0.16,
-    side: THREE.DoubleSide,
+    sheen: 0.2,
+    sheenRoughness: 0.7,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.55,
+    envMapIntensity: STUDIO_ENV,
+    // Kapalı modelde gölgeyi arka yüzler düşürür; aydınlık yüzeyde benek (shadow acne) oluşmaz
+    shadowSide: THREE.BackSide,
   });
-  mat.onBeforeCompile = (s) => {
-    s.vertexShader = s.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vLocal;")
-      .replace(
-        "#include <uv_vertex>",
-        `#include <uv_vertex>
-        vLocal = position;
-        vBumpMapUv = (bumpMapTransform * vec3(position.x + position.z, position.y, 1.0)).xy;
-        vRoughnessMapUv = vBumpMapUv;`,
-      );
-    s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vLocal;")
-      .replace(
-        "#include <color_fragment>",
-        `#include <color_fragment>
-        diffuseColor.rgb *= 0.86 + 0.18 * texture2D(bumpMap, vBumpMapUv).r;`,
-      )
-      .replace(
-        "#include <normal_fragment_begin>",
-        `#include <normal_fragment_begin>
-        // Modelde ters dönmüş üçgenler var; ön/arka ayrımı sarım yerine köşe normalinden yapılır
-        vec3 outward = normalize(vNormal);
-        normal = dot(outward, normalize(vViewPosition)) < 0.0 ? -outward : outward;
-        faceDirection = 1.0;`,
-      );
-    extend?.(s);
-  };
-  mat.customProgramCacheKey = () => `fdm${extend ? extend.toString() : ""}`;
+  setFilament(mat, color);
+  if (extend) {
+    mat.onBeforeCompile = extend;
+    mat.customProgramCacheKey = () => `pla${extend.toString()}`;
+  }
   return mat;
 }
 
+/** Filament rengini uygular. Açık renkler daha mat (0.60), koyu filamentler biraz daha saten (0.50) durur. */
+export function setFilament(mat: THREE.MeshPhysicalMaterial, color: THREE.ColorRepresentation) {
+  mat.color.set(color);
+  const { r, g, b } = mat.color;
+  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  mat.roughness = 0.5 + 0.1 * THREE.MathUtils.smoothstep(light, 0.22, 0.55);
+  mat.sheenColor.set(0xfff1e0).lerp(mat.color, 0.5);
+  // Sahne tonlaması koyu tonları açar; ekranda filamentin kendi rengi görünsün diye önceden dengelenir
+  mat.color.multiplyScalar(0.62 + 0.38 * THREE.MathUtils.smoothstep(light, 0.15, 0.75));
+}
+
+/** Yumuşak stüdyo ortam ışığının gücü (RoomEnvironment). */
+const STUDIO_ENV = 0.35;
+
 /**
- * Ürün fotoğrafı ışığı: yandan 40-45° gelen yumuşak sıcak ana ışık katmanları belirginleştirir, soğuk dolgu
- * gölgeleri açar, ölçülü kenar ışığı omuz ve saç konturunu zeminden ayırır.
+ * Ürün fotoğrafı ışığı: 40° yandan yumuşak sıcak ana ışık yüz, saç ve yaka kıvrımlarını çıkarır; dolgu
+ * gölgeleri açar, ince arka ışık silueti zeminden ayırır.
  * `shadow` verilirse (merkez x genişliği) masaüstünde yüz hatlarına yumuşak gölge düşer.
  */
 export function softboxLights(
   { scene, renderer, touch }: Pick<Stage, "scene" | "renderer" | "touch">,
-  { key = 2.3, fill = 0.32, rim = 0.9, sky = 0.36, shadow = 0, height = 1 } = {},
+  { key = 1.3, fill = 0.08, rim = 0.8, sky = 0, shadow = 0, height = 1 } = {},
 ) {
-  // Işık toplamı beyazda bile patlamadığı için tonlama kapalı: ekrandaki renk filamentin kendi rengidir
-  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
   // scene.environment kullanıldığında yansıma gücünü malzeme değil bu değer belirler
-  scene.environmentIntensity = 0.16;
+  scene.environmentIntensity = STUDIO_ENV;
   scene.traverse((o) => {
     if (o instanceof THREE.HemisphereLight) {
-      o.color.set(0xf3f1ec);
-      o.groundColor.set(0x2a3140);
+      o.color.set(0xfaf6ef);
+      o.groundColor.set(0x3a3d46);
       o.intensity = sky;
     } else if (o instanceof THREE.DirectionalLight && o.position.z > 0) {
-      o.color.set(0xfff5ea);
-      o.position.set(3.4, 3.2 + height / 2, 3.2);
+      o.color.set(0xfff1e2);
+      o.position.set(3.3, 3.2 + height / 2, 3.1);
       o.target.position.set(0, height / 2, 0);
       o.intensity = key;
       scene.add(o.target);
@@ -320,9 +254,9 @@ export function softboxLights(
         renderer.shadowMap.type = THREE.PCFShadowMap;
         o.castShadow = true;
         o.shadow.mapSize.set(2048, 2048);
-        o.shadow.radius = 5;
-        o.shadow.bias = -0.0004;
-        o.shadow.normalBias = 0.012;
+        o.shadow.radius = 6;
+        o.shadow.bias = -0.0005;
+        o.shadow.normalBias = 0.01;
         const c = o.shadow.camera;
         c.left = -shadow;
         c.right = shadow;
@@ -332,25 +266,25 @@ export function softboxLights(
         c.far = 12;
       }
     } else if (o instanceof THREE.DirectionalLight) {
-      o.color.set(0xd5e3f5);
+      o.color.set(0xe9eef6);
       o.position.set(-3.2, 2.8, -3);
       o.intensity = rim;
     }
   });
-  const soft = new THREE.DirectionalLight(0xcfdcf0, fill);
+  const soft = new THREE.DirectionalLight(0xe6ebf2, fill);
   soft.position.set(-3, 1.2, 3.6);
   scene.add(soft);
 }
 
 /** Nesnenin altındaki yumuşak temas gölgesi (derin gece çeliği sahnesi için). */
-export function shadowPlane(radius: number) {
+export function shadowPlane(radius: number, tint = "2,5,12", strength = 0.78) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const ctx = c.getContext("2d")!;
   const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(2,5,12,0.78)");
-  g.addColorStop(0.48, "rgba(2,5,12,0.34)");
-  g.addColorStop(1, "rgba(2,5,12,0)");
+  g.addColorStop(0, `rgba(${tint},${strength})`);
+  g.addColorStop(0.48, `rgba(${tint},${strength * 0.44})`);
+  g.addColorStop(1, `rgba(${tint},0)`);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   const tex = new THREE.CanvasTexture(c);

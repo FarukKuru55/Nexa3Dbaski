@@ -1,38 +1,48 @@
-import { useId } from "react";
-
 /**
- * Marka işareti: üst yüzey + iki katman dilimi olarak kesilmiş izometrik küp.
- * Boyutu className ile verilir. Aynı çizim app/icon.svg ve app/favicon.ico içinde de var;
- * biri değişirse diğerleri de güncellenmeli.
+ * Marka logosu: N, 3 ve D harflerinden kurulan izometrik küp + "NEXA 3D BASKI" yazısı.
+ * Çizim public/images/logo-*.png dosyalarının birebir vektör halidir; renk `currentColor` ile gelir.
+ * Aynı çizim public/images/logo-dark.svg, logo-light.svg, favicon.png, apple-touch-icon.png ve
+ * app/favicon.ico içinde de var; biri değişirse diğerleri de güncellenmeli.
  */
-export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
-  const id = useId();
+const MARK =
+  "M309 586L382 629L549 942V721L620 762V1124L547 1081L377 757V989L309 950Z" +
+  "M331 559L636 384L727 435V492C752 483 805 477 850 503L939 557L645 726L553 673L619 636L658 654L817 561C780 538 740 540 717 551L631 598L559 556L643 506Q653 500 653 484C653 463 638 460 621 469L398 596Z" +
+  "M657 1125V891L729 851V1007L845 942C880 920 897 895 897 855V743C897 716 884 707 865 718L657 834V762L881 633C925 610 968 640 968 712V862C968 920 935 965 886 994Z";
+
+const WORDS =
+  "M1109 473H1174L1318 668V473H1388V793H1326L1178 595V793H1109Z" +
+  "M1459 473H1694V537H1528V601H1674V664H1528V730H1695V793H1459Z" +
+  "M1733 473H1814L1879 575L1946 473H2027L1922 631L2030 793H1948L1878 688L1810 793H1729L1836 631Z" +
+  "M2179 473H2246L2379 793H2305L2276 723H2147L2117 793H2045ZM2210 559L2250 662H2169Z" +
+  "M1113 868H1225V891L1181 939C1212 946 1228 965 1228 990C1228 1020 1200 1040 1165 1040C1140 1040 1118 1032 1104 1013L1123 990C1134 1004 1149 1011 1166 1011C1186 1011 1197 1003 1197 988C1197 971 1184 963 1160 963H1146L1141 944L1183 896H1113Z" +
+  "M1283 868H1350C1402 868 1435 902 1435 953C1435 1004 1402 1038 1350 1038H1283ZM1314 896V1010H1349C1382 1010 1402 987 1402 953C1402 919 1382 896 1349 896Z" +
+  "M1579 868H1655C1689 868 1709 884 1709 910C1709 929 1700 942 1686 949C1707 956 1720 971 1720 992C1720 1021 1697 1038 1657 1038H1579ZM1610 895V939H1647C1667 939 1677 931 1677 917C1677 903 1667 895 1647 895ZM1610 965V1011H1653C1676 1011 1687 1003 1687 988C1687 973 1676 965 1653 965Z" +
+  "M1829 868H1859L1931 1038H1899L1880 998H1804L1786 1038H1755ZM1842 906L1869 971H1815Z" +
+  "M2090 887L2074 911C2060 902 2046 896 2032 896C2013 896 2002 904 2002 916C2002 932 2018 935 2046 942C2079 950 2096 962 2096 988C2096 1021 2070 1040 2034 1040C2007 1040 1983 1030 1965 1013L1983 990C1998 1004 2015 1012 2035 1012C2053 1012 2064 1004 2064 991C2064 976 2050 973 2022 966C1988 958 1970 946 1970 917C1970 886 1994 865 2030 865C2053 865 2073 873 2090 887Z" +
+  "M2149 868H2180V948L2257 868H2294L2227 941L2298 1038H2261L2205 964L2180 990V1038H2149Z" +
+  "M2344 868H2375V1038H2344Z";
+
+/** Yalnızca küp işareti. */
+export function BrandMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="22" y2="0">
-          <stop stopColor="#DCE4F0" />
-          <stop offset=".5" stopColor="#C3D2E6" />
-          <stop offset=".5" stopColor="#7FA6D1" />
-          <stop offset="1" stopColor="#6F98C7" />
-        </linearGradient>
-      </defs>
-      <path d="M12 .8L22 6.2L12 11.6L2 6.2Z" fill="#DCE4F0" />
-      <path d="M2 8.4L12 13.8L22 8.4V12.2L12 17.6L2 12.2Z" fill={`url(#${id})`} />
-      <path d="M2 14.2L12 19.6L22 14.2V18L12 23.4L2 18Z" fill={`url(#${id})`} />
+    <svg viewBox="309 384 659 741" className={className} fill="currentColor" aria-hidden="true">
+      <path d={MARK} />
     </svg>
   );
 }
 
-/** İşaret + NEXA3D yazısı. Tüm oranlar em cinsinden: boyut yalnızca font-size ile değişir. */
-export default function BrandLogo({ className = "text-[20px]" }: { className?: string }) {
+/** İşaret + yazı. Yalnızca yükseklik verilir, genişlik orandan gelir. */
+export default function BrandLogo({ className = "h-9 md:h-12" }: { className?: string }) {
   return (
-    <span className={`brand ${className}`}>
-      <BrandMark className="brand-mark" />
-      <span className="flex">
-        <span className="brand-nexa">NEXA</span>
-        <span className="brand-3d">3D</span>
-      </span>
-    </span>
+    <svg
+      viewBox="309 384 2070 741"
+      className={`block w-auto shrink-0 ${className}`}
+      fill="currentColor"
+      fillRule="evenodd"
+      role="img"
+      aria-label="Nexa 3D Baskı"
+    >
+      <path d={MARK + WORDS} />
+    </svg>
   );
 }

@@ -94,7 +94,7 @@ export default function OzelTabloPage() {
         <ol className="mt-7 grid gap-3 md:mt-9 md:grid-cols-3 md:gap-5">
           {hueforgeSteps.map((step) => (
             <li key={step.number} className="glass p-5 md:p-7">
-              <span className="text-sm font-semibold tabular-nums text-steel">{step.number}</span>
+              <span className="text-sm font-semibold tabular-nums text-sand">{step.number}</span>
               <h3 className="mt-2 text-xl font-medium tracking-[-0.025em] text-foreground">
                 {step.title}
               </h3>

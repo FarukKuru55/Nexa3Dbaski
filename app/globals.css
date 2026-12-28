@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
 /*
-  Nexa3D Baskı tasarım sistemi — Fırçalanmış Çelik / 3D Extruder
-  Derin gece çeliği zemin, üst kenarda ince 1px metalik pah yansıması,
-  fırçalanmış gümüş-beyaz tipografi ve tek teknik çelik vurgu (#7FA6D1).
+  Nexa3D Baskı tasarım sistemi: marka laciverti + sıcak krem + koyu antrasit
+  Lacivert (#0B162C, #132A4F) zemin ve panel, krem (#E8DFD3, #F5F1EB) yazı, düğme ve açık yüzey,
+  antrasit (#1C1C1C) açık yüzeydeki yazı ve üst duyuru şeridi. Kum tonu (#D8C6AE) kremin koyu vurgusudur.
 */
 
 :root {
-  --background: #070b14;
-  --foreground: #e8eef7;
+  --background: #0b162c;
+  --foreground: #f5f1eb;
+}
+
+/* Renkler değişken olarak kalır (inline değil): .surface-light aynı sınıfları açık zemine çevirebilir */
+@theme {
+  --color-primary: #0b162c;
+  --color-secondary: #0f1e3a;
+  --color-card: #132a4f;
+  --color-accent: #e8dfd3;
+  --color-accent-dim: #f5f1eb;
+  --color-accent-ink: #0b162c;
+  --color-sand: #d8c6ae;
+  --color-ink: #1c1c1c;
+  --color-stage: #0a1428;
+  --color-background: #0b162c;
+  --color-foreground: #f5f1eb;
+  --color-muted: #aaa59d;
+  --color-border: rgba(232, 223, 211, 0.13);
+  --color-line: rgba(232, 223, 211, 0.26);
 }
 
 @theme inline {
-  --color-primary: #070b14;
-  --color-secondary: #0e1524;
-  --color-card: #131e2f;
-  --color-accent: #dce4f0;
-  --color-accent-dim: #c7d3e4;
-  --color-accent-ink: #070b14;
-  --color-steel: #7fa6d1;
-  --color-stage: #0a101d;
-  --color-background: #070b14;
-  --color-foreground: #e8eef7;
-  --color-muted: #838ea0;
-  --color-border: rgba(180, 198, 224, 0.12);
-  --color-line: rgba(180, 198, 224, 0.24);
-
   --font-sans: var(--font-bricolage);
   --font-heading: var(--font-bricolage);
   --font-mono: var(--font-bricolage);
@@ -60,10 +64,10 @@
 
   .font-mono { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 
-  ::selection { background: rgb(127 166 209 / 0.26); color: var(--color-foreground); }
+  ::selection { background: rgb(216 198 174 / 0.26); color: var(--color-foreground); }
 
   :focus-visible {
-    outline: 2px solid var(--color-steel);
+    outline: 2px solid var(--color-sand);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -71,11 +75,11 @@
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: var(--background); }
   ::-webkit-scrollbar-thumb {
-    background: rgb(180 198 224 / 0.2);
+    background: rgb(232 223 211 / 0.2);
     border: 2px solid var(--background);
     border-radius: 6px;
   }
-  ::-webkit-scrollbar-thumb:hover { background: rgb(127 166 209 / 0.45); }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(216 198 174 / 0.45); }
 }
 
 /*
@@ -88,19 +92,19 @@
   tek tek Tailwind sınıflarıyla (ör. rounded-*, border-*) ezilebilirler.
 */
 @layer components {
-  /* Koyu cam panel: fırçalanmış çelik sınır + üst kenar pah yansıması */
+  /* Koyu cam panel: krem ince sınır + üst kenar pah yansıması */
   .glass {
     border: 1px solid var(--color-line);
     border-radius: 1rem;
-    background: linear-gradient(165deg, rgb(27 41 64 / 0.9), rgb(14 21 36 / 0.88) 46%, rgb(12 18 31 / 0.9));
+    background: linear-gradient(165deg, rgb(24 52 96 / 0.9), rgb(15 30 58 / 0.88) 46%, rgb(13 26 50 / 0.9));
     box-shadow:
-      inset 0 1px 0 rgb(232 238 247 / 0.13),
+      inset 0 1px 0 rgb(245 241 235 / 0.13),
       0 30px 60px -44px rgb(0 0 0 / 0.95);
   }
   /* Bulanıklık yalnızca geniş ekranda: telefonda kaydırma akıcı kalır */
   @media (min-width: 768px) {
     .glass {
-      background: linear-gradient(165deg, rgb(27 41 64 / 0.74), rgb(14 21 36 / 0.68) 46%, rgb(12 18 31 / 0.74));
+      background: linear-gradient(165deg, rgb(24 52 96 / 0.74), rgb(15 30 58 / 0.68) 46%, rgb(13 26 50 / 0.74));
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
     }
@@ -108,19 +112,19 @@
   @media (hover: hover) {
     .glass-hover { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
     .glass-hover:hover {
-      border-color: rgb(127 166 209 / 0.75);
+      border-color: rgb(216 198 174 / 0.75);
       box-shadow:
-        inset 0 1px 0 rgb(232 238 247 / 0.28),
-        0 0 34px -10px rgb(127 166 209 / 0.5);
+        inset 0 1px 0 rgb(245 241 235 / 0.28),
+        0 0 34px -10px rgb(216 198 174 / 0.5);
     }
   }
 
   /* Üste açılan paneller (sepet, arama, hızlı bakış): arkadaki sayfa yazıya karışmasın */
   .glass-solid {
     border: 1px solid var(--color-line);
-    background: linear-gradient(170deg, #16233a, #0d1423 38%, #0a101d);
+    background: linear-gradient(170deg, #14294d, #0d1b36 38%, #0a1428);
     box-shadow:
-      inset 0 1px 0 rgb(232 238 247 / 0.14),
+      inset 0 1px 0 rgb(245 241 235 / 0.14),
       0 40px 90px -30px rgb(0 0 0 / 0.9);
   }
 
@@ -128,43 +132,23 @@
   .well {
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
-    background: rgb(7 11 20 / 0.5);
+    background: rgb(11 22 44 / 0.5);
   }
 
-  /* NEXA3D logosu (BrandMark.tsx). Hover'da harflerin üstünden bir kez metalik parlama geçer. */
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .brand-mark { flex: none; width: 1.2em; height: 1.2em; transition: filter 0.3s ease; }
-  .brand-nexa {
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    background: linear-gradient(105deg, #e8eef7 42%, #fff 47%, #8fb6e2 52%, #e8eef7 58%) 100% 0 / 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .brand-3d {
-    margin: 0.02em 0 0 0.28em;
-    font-size: 0.56em;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: var(--color-steel);
-  }
-  @media (hover: hover) {
-    .brand:hover .brand-mark, a:hover > .brand .brand-mark { filter: brightness(1.1); }
-    .brand:hover .brand-nexa, a:hover > .brand .brand-nexa {
-      background-position: 0 0;
-      transition: background-position 0.8s ease;
-    }
-  }
-  /* Hareket kapalıyken parlama kaymaz, harflerin ortasında sabit durur */
-  @media (hover: hover) and (prefers-reduced-motion: reduce) {
-    .brand:hover .brand-nexa, a:hover > .brand .brand-nexa { background-position: 50% 0; }
+  /* Açık krem yüzey (üst menü): aynı renk sınıfları burada lacivert/antrasit karşılığını alır */
+  .surface-light {
+    --color-secondary: #f5f1eb;
+    --color-card: #fffdfa;
+    --color-accent: #0b162c;
+    --color-accent-dim: #132a4f;
+    --color-accent-ink: #f5f1eb;
+    --color-sand: #132a4f;
+    --color-background: #f5f1eb;
+    --color-foreground: #1c1c1c;
+    --color-muted: #6a635a;
+    --color-border: rgba(28, 28, 28, 0.12);
+    --color-line: rgba(28, 28, 28, 0.24);
+    color: var(--color-foreground);
   }
 
   .btn {
@@ -187,18 +171,18 @@
   .btn-primary:hover { background: var(--color-accent-dim); }
   .btn-secondary {
     border-color: var(--color-line);
-    background: rgb(7 11 20 / 0.45);
+    background: rgb(11 22 44 / 0.45);
     color: var(--color-foreground);
     font-weight: 500;
   }
-  .btn-secondary:hover { border-color: var(--color-steel); color: var(--color-steel); }
+  .btn-secondary:hover { border-color: var(--color-sand); color: var(--color-sand); }
 
   /* Seçim kartı: seçili olan çelik ışık çerçevesi alır */
   .choice {
     min-height: 44px;
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
-    background: rgb(19 30 47 / 0.6);
+    background: rgb(19 42 79 / 0.6);
     text-align: left;
     transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
@@ -206,12 +190,12 @@
   .choice[aria-checked="true"],
   .choice[aria-pressed="true"],
   .choice[aria-current="step"] {
-    border-color: #9fc3ec;
-    background: linear-gradient(165deg, #203451, #16233a);
+    border-color: #e8dfd3;
+    background: linear-gradient(165deg, #1f4176, #14294d);
     box-shadow:
-      inset 0 0 0 1px rgb(159 195 236 / 0.4),
-      inset 0 1px 0 rgb(232 238 247 / 0.24),
-      0 0 26px -8px rgb(127 166 209 / 0.7);
+      inset 0 0 0 1px rgb(232 223 211 / 0.4),
+      inset 0 1px 0 rgb(245 241 235 / 0.24),
+      0 0 26px -8px rgb(216 198 174 / 0.7);
   }
 
   /* İki / üç seçenekli görünüm anahtarı */
@@ -222,7 +206,7 @@
     font-size: 13px;
     font-weight: 500;
     line-height: 1.2;
-    color: rgb(232 238 247 / 0.75);
+    color: rgb(245 241 235 / 0.75);
     transition: background-color 0.15s ease, color 0.15s ease;
   }
   .segment:hover { color: var(--color-foreground); }
@@ -238,7 +222,7 @@
     min-height: 48px;
     border: 1px solid var(--color-line);
     border-radius: 0.625rem;
-    background: rgb(7 11 20 / 0.55);
+    background: rgb(11 22 44 / 0.55);
     padding: 0.7rem 1rem;
     font-size: 1rem;
     color: var(--color-foreground);
@@ -246,11 +230,11 @@
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
   .field::placeholder { color: var(--color-muted); opacity: 1; }
-  .field:hover { border-color: rgb(180 198 224 / 0.36); }
+  .field:hover { border-color: rgb(232 223 211 / 0.36); }
   .field:focus {
-    border-color: #9fc3ec;
-    background: rgb(7 11 20 / 0.75);
-    box-shadow: 0 0 0 3px rgb(127 166 209 / 0.22), inset 0 1px 0 rgb(232 238 247 / 0.1);
+    border-color: #e8dfd3;
+    background: rgb(11 22 44 / 0.75);
+    box-shadow: 0 0 0 3px rgb(216 198 174 / 0.22), inset 0 1px 0 rgb(245 241 235 / 0.1);
   }
   .field[aria-invalid="true"] { border-color: rgb(248 113 113 / 0.7); }
 
@@ -298,10 +282,10 @@
 /* Ana sayfa stüdyo zemini: baskı tablası ızgarası (ince 48px, belirgin 240px) */
 .build-plate {
   background-image:
-    linear-gradient(rgb(180 198 224 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(180 198 224 / 0.1) 1px, transparent 1px),
-    linear-gradient(rgb(180 198 224 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(180 198 224 / 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(232 223 211 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(232 223 211 / 0.1) 1px, transparent 1px),
+    linear-gradient(rgb(232 223 211 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(232 223 211 / 0.05) 1px, transparent 1px);
   background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
   background-position: center top;
 }
@@ -325,8 +309,8 @@
 .steel-type {
   color: #1b2940;
   background-image:
-    repeating-linear-gradient(to bottom, rgb(7 11 20 / 0.2) 0 1px, transparent 1px 4px),
-    linear-gradient(176deg, #41587c 8%, #22334f 46%, #131e2f 88%);
+    repeating-linear-gradient(to bottom, rgb(11 22 44 / 0.2) 0 1px, transparent 1px 4px),
+    linear-gradient(176deg, #41587c 8%, #22334f 46%, #132a4f 88%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -338,7 +322,7 @@
 /* Fırçalanmış çelik panel: ince 1px çerçeve + üst kenar metalik pah yansıması */
 .steel-panel {
   border: 1px solid var(--color-border);
-  box-shadow: inset 0 1px 0 rgb(232 238 247 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(245 241 235 / 0.08);
 }
 
 /* Sabit alt çubuklu sayfalarda alt bilginin çubuğun altında kalmasını önler */
@@ -368,7 +352,7 @@
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 5px,
-    rgb(7 11 20 / 0.22) 5px 6px
+    rgb(11 22 44 / 0.22) 5px 6px
   );
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -380,7 +364,7 @@
 .steel-sheen {
   background: radial-gradient(
     240px circle at var(--sx, 50%) var(--sy, 0%),
-    rgb(220 228 240 / 0.14),
+    rgb(232 223 211 / 0.14),
     transparent 65%
   );
 }
@@ -401,7 +385,7 @@
   height: 14px;
   border-radius: 2px;
   background: var(--color-accent);
-  border: 1px solid var(--color-steel);
+  border: 1px solid var(--color-sand);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
   transition: transform 0.15s ease;
 }
@@ -413,7 +397,7 @@
   height: 14px;
   border-radius: 2px;
   background: var(--color-accent);
-  border: 1px solid var(--color-steel);
+  border: 1px solid var(--color-sand);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
 }
 

@@ -21,7 +21,7 @@ export default function Favoriler() {
       {items.length === 0 ? (
         <div className="glass mt-5 flex flex-col items-center px-5 py-12 text-center md:mt-7 md:py-20">
           <span className="well flex h-16 w-16 items-center justify-center">
-            <Heart className="h-7 w-7 text-steel" strokeWidth={1.5} />
+            <Heart className="h-7 w-7 text-sand" strokeWidth={1.5} />
           </span>
           <p className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-foreground">Henüz favoriniz yok</p>
           <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-foreground/70">

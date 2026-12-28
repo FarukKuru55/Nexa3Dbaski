@@ -74,7 +74,7 @@ export default function Catalog({ products }: { products: Product[] }) {
       <div className="glass mt-4 p-3 sm:p-4 md:mt-6">
         <div className="grid grid-cols-2 gap-2.5 md:grid-cols-[1fr_auto] md:items-center">
           <div className="relative col-span-2 md:col-span-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-steel" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-sand" />
             <input
               value={q}
               onChange={(e) => {
@@ -159,7 +159,7 @@ export default function Catalog({ products }: { products: Product[] }) {
             <button
               type="button"
               onClick={reset}
-              className="min-h-[44px] text-sm text-foreground/75 underline decoration-steel/70 underline-offset-4 hover:text-steel"
+              className="min-h-[44px] text-sm text-foreground/75 underline decoration-sand/70 underline-offset-4 hover:text-sand"
             >
               Filtreleri temizle
             </button>
@@ -176,7 +176,7 @@ export default function Catalog({ products }: { products: Product[] }) {
       ) : (
         <div className="glass mx-auto mt-6 max-w-xl px-5 py-10 text-center md:mt-10 md:px-10">
           <span className="well mx-auto mb-5 flex h-16 w-16 items-center justify-center">
-            <PackageSearch className="h-7 w-7 text-steel" strokeWidth={1.5} />
+            <PackageSearch className="h-7 w-7 text-sand" strokeWidth={1.5} />
           </span>
           <p className="text-2xl font-semibold tracking-[-0.03em] text-foreground">
             Aramanızla eşleşen ürün yok

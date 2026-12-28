@@ -198,7 +198,7 @@ export default function StudioStage() {
       >
         <div aria-hidden="true" className="absolute inset-x-0 top-[12%] md:top-[9%]">
           <p
-            className={`${type} hidden text-transparent [-webkit-text-stroke:1px_rgba(127,166,209,0.22)] md:block`}
+            className={`${type} hidden text-transparent [-webkit-text-stroke:1px_rgba(216,198,174,0.22)] md:block`}
             style={{ transform: "translate(calc(var(--mx, 0) * 26px + 14px), calc(var(--my, 0) * 14px + 16px))" }}
           >
             NEXA3D
@@ -250,13 +250,13 @@ export default function StudioStage() {
               className="object-cover object-[50%_30%]"
             />
           )}
-          <div className="absolute inset-0 bg-[#070B14]/25 md:bg-transparent md:bg-gradient-to-r md:from-background md:via-background/70 md:via-35% md:to-background/10" />
+          <div className="absolute inset-0 bg-[#0B162C]/25 md:bg-transparent md:bg-gradient-to-r md:from-background md:via-background/70 md:via-35% md:to-background/10" />
         </div>
 
         {/* Yazıların oturduğu zemin geçişi */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,transparent,rgba(7,11,20,0.9)_18%,rgba(7,11,20,0.7)_52%,transparent)] md:h-[34%] md:bg-[linear-gradient(to_top,transparent,rgba(7,11,20,0.7)_24%,transparent)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,transparent,rgba(11,22,44,0.9)_18%,rgba(11,22,44,0.7)_52%,transparent)] md:h-[34%] md:bg-[linear-gradient(to_top,transparent,rgba(11,22,44,0.7)_24%,transparent)]"
         />
       </div>
 
@@ -264,13 +264,13 @@ export default function StudioStage() {
       <div className="relative z-10 col-start-1 row-start-1 self-start md:h-full md:w-full md:self-stretch">
         <motion.div
           style={{ opacity: introOpacity }}
-          className="stage-h flex flex-col justify-end px-4 pb-14 md:h-full md:px-8 md:pb-10 lg:pb-14 lg:px-10 xl:pl-[max(2.5rem,calc(50vw-40rem))]"
+          className="stage-h flex flex-col justify-end px-4 pb-14 md:h-full md:px-8 md:pb-10 lg:pb-14 lg:px-8 xl:pl-[max(2rem,calc(50vw-38rem))]"
         >
-          <h1 className="max-w-[12ch] text-[clamp(2.35rem,11.4vw,3.4rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-foreground md:text-[clamp(2.75rem,5.6vw,6rem)] md:[text-shadow:0_2px_30px_rgba(7,11,20,0.75)]">
-            İki fotoğraftan 3D portre büst.
+          <h1 className="max-w-[12ch] text-[clamp(2.35rem,11.4vw,3.4rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-foreground md:text-[clamp(2.75rem,5.6vw,6rem)] md:[text-shadow:0_2px_30px_rgba(11,22,44,0.75)]">
+            Baskıyı 3D inceleyin.
           </h1>
           <p className="mt-6 hidden max-w-[24ch] text-[17px] leading-relaxed text-foreground/85 md:block lg:max-w-[34ch]">
-            Fotoğraftan sıfırdan modellenir, Samsun’daki atölyemizde katman katman basılır.
+            Baskının katman katman oluşmasını izleyin, filament renklerini büst üzerinde karşılaştırın.
           </p>
           <div className="mt-5 flex items-center justify-between gap-3 md:mt-8 md:flex-wrap md:justify-start">
             <Link
@@ -324,7 +324,7 @@ export default function StudioStage() {
                   aria-pressed={view === v.id}
                   className={`min-h-[44px] whitespace-nowrap text-[15px] font-medium underline decoration-2 underline-offset-8 transition-colors duration-150 ${
                     view === v.id
-                      ? "text-foreground decoration-steel"
+                      ? "text-foreground decoration-sand"
                       : "text-foreground/65 decoration-transparent hover:text-foreground"
                   }`}
                 >
@@ -346,7 +346,7 @@ export default function StudioStage() {
                 >
                   <span
                     className={`h-6 w-6 rounded-full outline-2 outline-offset-2 transition-[outline-color] duration-150 ${
-                      finish.id === f.id ? "outline-steel" : "outline-transparent group-hover:outline-line"
+                      finish.id === f.id ? "outline-sand" : "outline-transparent group-hover:outline-line"
                     }`}
                     style={{ backgroundColor: f.hex }}
                   />
@@ -362,7 +362,7 @@ export default function StudioStage() {
           {HUD.map((h, i) => (
             <li
               key={h.text}
-              className={`absolute whitespace-nowrap rounded-lg border border-line bg-[#0E1524]/55 px-3.5 py-2 text-[13px] font-medium tabular-nums text-foreground shadow-[inset_0_1px_0_rgba(232,238,247,0.16),0_12px_30px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md transition-transform duration-500 ease-out ${h.pos}`}
+              className={`absolute whitespace-nowrap rounded-lg border border-line bg-[#0F1E3A]/55 px-3.5 py-2 text-[13px] font-medium tabular-nums text-foreground shadow-[inset_0_1px_0_rgba(245,241,235,0.16),0_12px_30px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md transition-transform duration-500 ease-out ${h.pos}`}
               style={{
                 transform: `translate(calc(var(--mx, 0) * ${8 + i * 4}px), calc(var(--my, 0) * ${6 + i * 3}px))`,
               }}
@@ -376,7 +376,7 @@ export default function StudioStage() {
         <div aria-hidden="true" className="h-[52svh] motion-reduce:h-0 md:hidden" />
 
         {/* Telefon fiyat bloğu (geniş ekranda BustShowcase) */}
-        <div className="bg-[linear-gradient(to_bottom,transparent,rgba(7,11,20,0.94)_22%,rgba(7,11,20,0.9)_78%,transparent)] px-4 pb-4 pt-24 md:hidden">
+        <div className="bg-[linear-gradient(to_bottom,transparent,rgba(11,22,44,0.94)_22%,rgba(11,22,44,0.9)_78%,transparent)] px-4 pb-4 pt-24 md:hidden">
           <h2 className="text-[2rem] font-semibold leading-none tracking-[-0.04em]">
             <span className="tabular-nums">{formatPrice(minPrice)}</span>’den başlar
           </h2>
@@ -389,7 +389,7 @@ export default function StudioStage() {
                 <span className="text-xl font-medium tracking-[-0.02em]">
                   {s.height}
                   {s.popular && (
-                    <span className="ml-2 text-xs font-normal tracking-normal text-steel">
+                    <span className="ml-2 text-xs font-normal tracking-normal text-sand">
                       Önerilen
                     </span>
                   )}
@@ -421,7 +421,7 @@ export default function StudioStage() {
               href={buildWhatsAppLink(defaultBustMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center justify-center whitespace-nowrap rounded-lg border border-line px-3 text-[15px] font-medium text-foreground transition-colors duration-150 hover:border-steel hover:text-steel"
+              className="inline-flex min-h-[50px] items-center justify-center whitespace-nowrap rounded-lg border border-line px-3 text-[15px] font-medium text-foreground transition-colors duration-150 hover:border-sand hover:text-sand"
             >
               Fotoğraf Gönder
             </a>
@@ -430,7 +430,7 @@ export default function StudioStage() {
             Çiftli, evcil hayvan ve isme özel kaide tasarımları fotoğrafa göre fiyatlanır.{" "}
             <Link
               href="/ozel-bust#tasarla"
-              className="text-foreground underline decoration-steel/70 underline-offset-4 hover:text-steel"
+              className="text-foreground underline decoration-sand/70 underline-offset-4 hover:text-sand"
             >
               Bilgi al
             </Link>

@@ -136,7 +136,7 @@ export default function ProductRail({ products }: { products: Product[] }) {
   }, [goTo]);
 
   const arrow =
-    "hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-background/50 text-foreground transition-colors duration-150 hover:border-steel hover:text-steel disabled:opacity-30 disabled:hover:border-line disabled:hover:text-foreground sm:flex";
+    "hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-background/50 text-foreground transition-colors duration-150 hover:border-sand hover:text-sand disabled:opacity-30 disabled:hover:border-line disabled:hover:text-foreground sm:flex";
   const buy =
     "inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-lg bg-accent px-3 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim";
 
@@ -154,7 +154,7 @@ export default function ProductRail({ products }: { products: Product[] }) {
         </h2>
         <Link
           href="/urunler"
-          className="hidden min-h-[48px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-background/50 px-6 text-[15px] font-medium transition-colors duration-150 hover:border-steel hover:text-steel md:inline-flex"
+          className="hidden min-h-[48px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-background/50 px-6 text-[15px] font-medium transition-colors duration-150 hover:border-sand hover:text-sand md:inline-flex"
         >
           Tüm Mağazayı Gör
           <ArrowRight className="h-4 w-4" />
@@ -165,7 +165,7 @@ export default function ProductRail({ products }: { products: Product[] }) {
         {/* Slotların durduğu ışıklı tabla */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-8 h-32 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(127,166,209,0.34),transparent)]"
+          className="pointer-events-none absolute inset-x-0 -bottom-8 h-32 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(216,198,174,0.34),transparent)]"
         />
         <ul
           ref={trackRef}
@@ -204,16 +204,16 @@ export default function ProductRail({ products }: { products: Product[] }) {
                   {/* Stüdyo ışığı: beyaz fonlu fotoğrafları koyu temaya çarparak oturtur */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[radial-gradient(72%_62%_at_50%_46%,#dbe5f4_18%,#7f90ab_62%,#1d2940)] mix-blend-multiply"
+                    className="absolute inset-0 bg-[radial-gradient(72%_62%_at_50%_46%,#dbe5f4_18%,#7f90ab_62%,#1a3563)] mix-blend-multiply"
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent via-40% to-[#070B14]/25"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0B162C]/80 via-transparent via-40% to-[#0B162C]/25"
                   />
                   {/* Yanlar gölgeye döner, ortadaki kart çelik çerçeveyle ışık alır */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[#070B14]"
+                    className="absolute inset-0 bg-[#0B162C]"
                     style={{ opacity: "calc(var(--off, 0) * 0.42)" }}
                   />
                   <span
@@ -222,7 +222,7 @@ export default function ProductRail({ products }: { products: Product[] }) {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-2xl shadow-[inset_0_0_0_1.5px_rgba(190,216,248,0.95),inset_0_0_26px_rgba(127,166,209,0.55)]"
+                    className="absolute inset-0 rounded-2xl shadow-[inset_0_0_0_1.5px_rgba(245,241,235,0.95),inset_0_0_26px_rgba(216,198,174,0.55)]"
                     style={{ opacity: "calc(1 - var(--off, 0))" }}
                   />
                   {p.discountBadge && (
@@ -264,7 +264,7 @@ export default function ProductRail({ products }: { products: Product[] }) {
           <div className="mt-4 grid w-full max-w-sm grid-cols-2 gap-2.5">
             <Link
               href={`/urunler/${current.slug}`}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-line bg-background/50 px-3 text-[15px] font-medium transition-colors duration-150 hover:border-steel hover:text-steel"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-line bg-background/50 px-3 text-[15px] font-medium transition-colors duration-150 hover:border-sand hover:text-sand"
             >
               İncele
             </Link>
@@ -303,7 +303,7 @@ export default function ProductRail({ products }: { products: Product[] }) {
       <div className="mt-5 flex flex-col items-center gap-2 px-4">
         <Link
           href="/urunler"
-          className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line px-7 text-[15px] font-medium transition-colors duration-150 hover:border-steel hover:text-steel md:hidden"
+          className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line px-7 text-[15px] font-medium transition-colors duration-150 hover:border-sand hover:text-sand md:hidden"
         >
           Tüm Mağazayı Gör
           <ArrowRight className="h-4 w-4" />

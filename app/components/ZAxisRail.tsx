@@ -69,14 +69,14 @@ function Rail() {
         {/* Dikey ray */}
         <div className="relative h-full w-px bg-border">
           <motion.div
-            className="absolute left-0 top-0 w-[1.5px] bg-steel"
+            className="absolute left-0 top-0 w-[1.5px] bg-sand"
             style={{ height: fillHeight }}
           />
           <motion.div
             className="absolute -left-[4.5px] -translate-y-1/2"
             style={{ top: markerTop }}
           >
-            <svg viewBox="0 0 10 10" className="h-2.5 w-2.5 text-steel" fill="currentColor">
+            <svg viewBox="0 0 10 10" className="h-2.5 w-2.5 text-sand" fill="currentColor">
               <path d="M1 1H9L5 9.5L1 1Z" />
             </svg>
           </motion.div>
@@ -85,7 +85,7 @@ function Rail() {
 
       {/* Canlı milimetre okuması */}
       <span className="rounded border border-border bg-secondary/90 px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums text-foreground/90">
-        Z <span className="text-steel">{zText}</span> mm
+        Z <span className="text-sand">{zText}</span> mm
       </span>
     </aside>
   );

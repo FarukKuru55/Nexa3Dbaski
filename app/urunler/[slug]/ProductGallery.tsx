@@ -94,8 +94,8 @@ export default function ProductGallery({
                   <span
                     className={`h-7 w-7 rounded-full border-2 transition-shadow duration-150 ${
                       f.id === finish.id
-                        ? "border-[#9fc3ec] shadow-[0_0_16px_-1px_rgba(127,166,209,0.8)]"
-                        : "border-line group-hover:border-steel"
+                        ? "border-[#e8dfd3] shadow-[0_0_16px_-1px_rgba(216,198,174,0.8)]"
+                        : "border-line group-hover:border-sand"
                     }`}
                     style={{ backgroundColor: f.hex }}
                   />
@@ -123,7 +123,7 @@ export default function ProductGallery({
               <span aria-hidden="true" className="studio-light" />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-[0.7rem] shadow-[inset_0_0_0_1px_rgba(180,198,224,0.18),inset_0_1px_0_rgba(232,238,247,0.24)]"
+                className="absolute inset-0 rounded-[0.7rem] shadow-[inset_0_0_0_1px_rgba(232,223,211,0.18),inset_0_1px_0_rgba(245,241,235,0.24)]"
               />
             </div>
           </div>
@@ -138,7 +138,7 @@ export default function ProductGallery({
                   aria-pressed={i === idx}
                   className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-[opacity,border-color] ${
                     i === idx
-                      ? "border-[#9fc3ec] shadow-[0_0_20px_-6px_rgba(127,166,209,0.9)]"
+                      ? "border-[#e8dfd3] shadow-[0_0_20px_-6px_rgba(216,198,174,0.9)]"
                       : "border-line opacity-70 hover:opacity-100"
                   }`}
                 >

@@ -144,10 +144,10 @@ export default function BuyBox({ product }: { product: Product }) {
           aria-pressed={fav}
           aria-label={fav ? "Favorilerden çıkar" : "Favorilere ekle"}
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-            fav ? "border-[#9fc3ec] bg-card" : "border-line bg-background/45 hover:border-steel"
+            fav ? "border-[#e8dfd3] bg-card" : "border-line bg-background/45 hover:border-sand"
           }`}
         >
-          <Heart className={`h-5 w-5 ${fav ? "fill-steel text-steel" : "text-foreground"}`} />
+          <Heart className={`h-5 w-5 ${fav ? "fill-sand text-sand" : "text-foreground"}`} />
         </button>
       </div>
 
@@ -178,7 +178,7 @@ export default function BuyBox({ product }: { product: Product }) {
           rel="noopener noreferrer"
           className="btn btn-secondary px-3"
         >
-          <Landmark className="h-4 w-4 text-steel" />
+          <Landmark className="h-4 w-4 text-sand" />
           Havale / EFT ile Sipariş Ver
         </a>
         <p className="text-[13px] leading-relaxed text-foreground/70">
@@ -189,7 +189,7 @@ export default function BuyBox({ product }: { product: Product }) {
           href={ask}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[44px] items-center justify-center gap-2 border-t border-border pt-2 text-sm font-medium text-foreground/85 transition-colors hover:text-steel"
+          className="flex min-h-[44px] items-center justify-center gap-2 border-t border-border pt-2 text-sm font-medium text-foreground/85 transition-colors hover:text-sand"
         >
           <MessageCircle className="h-4 w-4 text-[#25d366]" />
           WhatsApp’tan ürün hakkında soru sor
@@ -199,7 +199,7 @@ export default function BuyBox({ product }: { product: Product }) {
       {/* Mobil sabit satın alma çubuğu */}
       <div
         data-mobile-bar="md"
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#142036,#0a101d)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(232,238,247,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,visibility] duration-200 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#132a4f,#0a1428)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(245,241,235,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,visibility] duration-200 md:hidden ${
           payInView ? "invisible translate-y-full" : ""
         }`}
       >

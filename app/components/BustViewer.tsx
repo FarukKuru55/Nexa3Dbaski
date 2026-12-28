@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { THREE, createFdmPrintMaterial, createStage, shadowPlane, softboxLights } from "@/lib/three-kit";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { THREE, createFdmPrintMaterial, createStage, setFilament, shadowPlane, softboxLights } from "@/lib/three-kit";
 
 /** Seçili olmayan boylar: geri planda duran ama yüzü okunan mat taş grisi. */
-const IDLE_COLOR = "#8c8983";
-/** Kaide: mat koyu antrasit PLA. */
-const PLINTH_COLOR = "#343941";
-/** Santimetre başına görünen katman (gerçek 0.12 mm ekranda piksel altı kalır). */
-const LAYERS_PER_CM = 5;
-
-const MODEL_URL = "/models/bust-sample.glb";
+const IDLE_COLOR = "#a29d95";
+/** Kaide: mat antrasit PLA. */
+const PLINTH_COLOR = "#3a3b3f";
+const PLINTH_H = 0.18;
+const MODEL_URL = "/models/bust-pla.glb";
 
 const SIZES = [
   { id: "15", cm: 15, x: -1.55 },
@@ -79,16 +78,12 @@ function loadBustGeometry(): Promise<THREE.BufferGeometry> {
   return cachedGeometryPromise;
 }
 
-function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string, active = false) {
+function drawPlaque(canvas: HTMLCanvasElement, text: string, font: string) {
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = PLINTH_COLOR;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = active ? "#7fa6d1" : "rgba(180,198,224,0.22)";
-  ctx.lineWidth = active ? 6 : 3;
-  ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (!text.trim()) return;
   let size = 96;
-  ctx.fillStyle = "#e8eef7";
+  ctx.fillStyle = "#f5f1eb";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   do {
@@ -104,6 +99,7 @@ const SWAY_PERIOD = (2 * Math.PI) / 0.45;
 type Api = {
   select: (id: string) => void;
   setText: (t: string) => void;
+  setPlinth: (on: boolean) => void;
   setColor: (hex: string) => void;
   setProgress: (p: number | null) => void;
 };
@@ -111,8 +107,9 @@ type Api = {
 export default function BustViewer({
   sizeId,
   text,
+  plinth = false,
   single = false,
-  color = "#EAE7E0",
+  color = "#EAE6DF",
   animatePrint = false,
   /** null: otomatik baskı animasyonu, 0..1: manuel Z-ekseni katman tarama */
   manualProgress = null,
@@ -121,6 +118,8 @@ export default function BustViewer({
 }: {
   sizeId: string;
   text: string;
+  /** Kaideli mi? Kapalıyken büst doğrudan zeminde, temas gölgesiyle durur. */
+  plinth?: boolean;
   single?: boolean;
   color?: string;
   animatePrint?: boolean;
@@ -130,7 +129,7 @@ export default function BustViewer({
 }) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
-  const initial = useRef({ sizeId, text, color, manualProgress });
+  const initial = useRef({ sizeId, text, plinth, color, manualProgress });
   const onProgressRef = useRef(onProgress);
   const [loading, setLoading] = useState(true);
 
@@ -147,6 +146,11 @@ export default function BustViewer({
     initial.current.text = text;
     api.current?.setText(text);
   }, [text]);
+
+  useEffect(() => {
+    initial.current.plinth = plinth;
+    api.current?.setPlinth(plinth);
+  }, [plinth]);
 
   useEffect(() => {
     initial.current.color = color;
@@ -166,6 +170,7 @@ export default function BustViewer({
     try {
       stage = createStage(el, {
         fov: 28,
+        minRatio: 2,
         cam: single ? [0, 1.38, 4.35] : [0, 1.45, 7.6],
         target: single ? [0, 0.96, 0] : [0, 1.0, 0],
         onContextLost: () => onError?.(),
@@ -206,15 +211,15 @@ export default function BustViewer({
       // Fırçalanmış koyu çelik baskı tablası
       const bed = new THREE.Mesh(
         new THREE.CylinderGeometry(0.96, 0.98, 0.038, 80),
-        new THREE.MeshStandardMaterial({ color: 0x0e1524, roughness: 0.55, metalness: 0.35 }),
+        new THREE.MeshStandardMaterial({ color: 0x0f1e3a, roughness: 0.55, metalness: 0.35 }),
       );
       bed.position.y = -0.02;
       parallaxGroup.add(bed);
 
-      // Teknik çelik kalibrasyon halkaları (#7FA6D1 dış halka + sönük iç halka)
+      // Teknik çelik kalibrasyon halkaları (#D8C6AE dış halka + sönük iç halka)
       const bedRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.955, 0.0055, 8, 96),
-        new THREE.MeshBasicMaterial({ color: 0x7fa6d1 }),
+        new THREE.MeshBasicMaterial({ color: 0xd8c6ae }),
       );
       bedRing.rotation.x = Math.PI / 2;
       bedRing.position.y = -0.001;
@@ -222,14 +227,20 @@ export default function BustViewer({
 
       const innerRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.68, 0.003, 6, 72),
-        new THREE.MeshBasicMaterial({ color: 0x2a3b55 }),
+        new THREE.MeshBasicMaterial({ color: 0x24467c }),
       );
       innerRing.rotation.x = Math.PI / 2;
       innerRing.position.y = -0.001;
       parallaxGroup.add(innerRing);
     }
 
-    parallaxGroup.add(shadowPlane(single ? 1.25 : 4.2));
+    // Zemindeki hafif ışık havuzu: temas gölgeleri koyu fonda da okunur
+    if (!single) {
+      const pool = shadowPlane(3.4, "150,158,176", 0.3);
+      pool.scale.y = 0.42;
+      pool.position.y = -0.002;
+      parallaxGroup.add(pool);
+    }
 
     let disposed = false;
     let instanceGeo: THREE.BufferGeometry | null = null;
@@ -237,25 +248,29 @@ export default function BustViewer({
     let nozzle: THREE.Group | null = null;
     const canScrubOrAnimate = animatePrint && single;
     const singleScale = 1.65;
-    const plinthH = 0.16;
 
     const items: {
       id: string;
-      bustMat: THREE.MeshStandardMaterial;
+      bust: THREE.Mesh;
+      base: THREE.Group;
+      bustMat: THREE.MeshPhysicalMaterial;
       canvas: HTMLCanvasElement;
       tex: THREE.CanvasTexture;
     }[] = [];
 
     let currentId = initial.current.sizeId;
     let currentText = initial.current.text;
+    let currentPlinth = initial.current.plinth;
     let currentColor = initial.current.color;
     let currentManual: number | null = initial.current.manualProgress;
 
     const applyVisuals = () => {
       items.forEach((it) => {
         const active = single || it.id === currentId;
-        it.bustMat.color.set(active ? currentColor : IDLE_COLOR);
-        drawPlaque(it.canvas, active ? currentText : "", fontFamily, active && !single);
+        setFilament(it.bustMat, active ? currentColor : IDLE_COLOR);
+        it.base.visible = currentPlinth;
+        it.bust.position.y = currentPlinth ? PLINTH_H : 0;
+        drawPlaque(it.canvas, active ? currentText : "", fontFamily);
         it.tex.needsUpdate = true;
       });
       stage.invalidate();
@@ -279,7 +294,7 @@ export default function BustViewer({
           const angle = timeForAngle;
           nozzle.position.set(
             Math.cos(angle) * rx * singleScale,
-            (plinthH + clamped) * singleScale,
+            ((currentPlinth ? PLINTH_H : 0) + clamped) * singleScale,
             Math.sin(angle) * rz * singleScale,
           );
         } else if (currentManual !== null) {
@@ -295,6 +310,10 @@ export default function BustViewer({
       },
       setText: (t) => {
         currentText = t;
+        applyVisuals();
+      },
+      setPlinth: (on) => {
+        currentPlinth = on;
         applyVisuals();
       },
       setColor: (hex) => {
@@ -329,41 +348,51 @@ export default function BustViewer({
 
           const canvas = document.createElement("canvas");
           canvas.width = 1024;
-          canvas.height = 240;
+          canvas.height = 190;
           drawPlaque(canvas, "", fontFamily);
           const tex = new THREE.CanvasTexture(canvas);
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = 4;
 
-          const layers = s.cm * LAYERS_PER_CM;
-          const plainMat = createFdmPrintMaterial({ color: PLINTH_COLOR, layers, bump: 0.004 });
-          const faceMat = createFdmPrintMaterial({ color: 0xffffff, map: tex, layers, bump: 0.004 });
-          const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.68, plinthH, 0.54), [
-            plainMat,
-            plainMat,
-            plainMat,
-            plainMat,
-            faceMat,
-            plainMat,
-          ]);
-          plinth.position.y = plinthH / 2;
+          // Kademeli, kenarları pahlı stüdyo kaidesi
+          const base = new THREE.Group();
+          const plinthMat = createFdmPrintMaterial({ color: PLINTH_COLOR });
+          const steps: [number, number, number, number][] = [
+            [0.66, 0.045, 0.56, 0],
+            [0.58, 0.115, 0.48, 0.04],
+            [0.62, 0.03, 0.52, 0.15],
+          ];
+          for (const [w, h, d, y] of steps) {
+            const part = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, 0.009), plinthMat);
+            part.position.y = y + h / 2;
+            part.castShadow = part.receiveShadow = true;
+            base.add(part);
+          }
+          const label = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.54, 0.1),
+            new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.6 }),
+          );
+          label.position.set(0, 0.0965, 0.2412);
+          base.add(label);
 
-          const bustMat = createFdmPrintMaterial({ color: currentColor, layers, bump: 0.004 });
+          const bustMat = createFdmPrintMaterial({ color: currentColor, shaded: true });
           const bust = new THREE.Mesh(instanceGeo!, bustMat);
-          bust.position.y = plinthH;
-          plinth.castShadow = plinth.receiveShadow = true;
           bust.castShadow = bust.receiveShadow = true;
 
-          g.add(plinth, bust);
+          const contact = shadowPlane(0.46, "3,7,16", 0.95);
+          contact.scale.y = 0.86;
+          g.add(contact);
+
+          g.add(base, bust);
           parallaxGroup.add(g);
-          items.push({ id: s.id, bustMat, canvas, tex });
+          items.push({ id: s.id, bust, base, bustMat, canvas, tex });
         });
 
         if (canScrubOrAnimate) {
           nozzle = new THREE.Group();
           const collar = new THREE.Mesh(
             new THREE.CylinderGeometry(0.056, 0.056, 0.05, 24),
-            new THREE.MeshStandardMaterial({ color: 0x1c2b42, metalness: 0.6, roughness: 0.35 }),
+            new THREE.MeshStandardMaterial({ color: 0x132a4f, metalness: 0.6, roughness: 0.35 }),
           );
           collar.position.y = 0.14;
           const cone = new THREE.Mesh(
@@ -374,7 +403,7 @@ export default function BustViewer({
           cone.position.y = 0.06;
           const tip = new THREE.Mesh(
             new THREE.SphereGeometry(0.017, 14, 14),
-            new THREE.MeshBasicMaterial({ color: 0x7fa6d1 }),
+            new THREE.MeshBasicMaterial({ color: 0xd8c6ae }),
           );
           nozzle.add(collar, cone, tip);
           parallaxGroup.add(nozzle);
@@ -394,6 +423,7 @@ export default function BustViewer({
 
         currentId = initial.current.sizeId;
         currentText = initial.current.text;
+        currentPlinth = initial.current.plinth;
         currentColor = initial.current.color;
         applyVisuals();
         setLoading(false);
@@ -530,7 +560,7 @@ export default function BustViewer({
       {single && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 flex flex-col justify-between text-[13px] font-light leading-none text-steel/55 select-none"
+          className="pointer-events-none absolute inset-3 flex flex-col justify-between text-[13px] font-light leading-none text-sand/55 select-none"
         >
           <div className="flex justify-between">
             <span>+</span>

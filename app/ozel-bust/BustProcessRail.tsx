@@ -45,13 +45,13 @@ function ProcessNozzle() {
         width="16"
         height="9"
         rx="1.5"
-        fill="#131E2F"
+        fill="#132A4F"
         stroke="currentColor"
         strokeWidth="1.4"
       />
-      <line x1="7" y1="5.5" x2="17" y2="5.5" stroke="#7FA6D1" strokeWidth="1.2" />
+      <line x1="7" y1="5.5" x2="17" y2="5.5" stroke="#D8C6AE" strokeWidth="1.2" />
       <path d="M6.5 10.5H17.5L14.3 18H9.7L6.5 10.5Z" fill="currentColor" />
-      <path d="M10.4 18.2H13.6L12 24.5L10.4 18.2Z" fill="#7FA6D1" />
+      <path d="M10.4 18.2H13.6L12 24.5L10.4 18.2Z" fill="#D8C6AE" />
     </svg>
   );
 }
@@ -103,7 +103,7 @@ export default function BustProcessRail() {
         <div aria-hidden="true" className="relative my-3 flex w-7 shrink-0 justify-center sm:w-8">
           <div className="h-full w-px bg-border" />
           <motion.div
-            className="absolute top-0 w-[2px] rounded-full bg-steel"
+            className="absolute top-0 w-[2px] rounded-full bg-sand"
             style={{ height: reduced ? "100%" : fillHeight }}
           />
           {!reduced && (
@@ -124,13 +124,13 @@ export default function BustProcessRail() {
               <li
                 key={step.number}
                 className={`glass p-5 transition-[border-color,opacity] duration-300 sm:p-6 ${
-                  isCurrent ? "border-steel/70" : reached ? "" : "opacity-60"
+                  isCurrent ? "border-sand/70" : reached ? "" : "opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
                     className={`text-sm font-semibold tabular-nums transition-colors duration-300 ${
-                      reached ? "text-steel" : "text-muted"
+                      reached ? "text-sand" : "text-muted"
                     }`}
                   >
                     {step.number}
@@ -138,7 +138,7 @@ export default function BustProcessRail() {
                   <span
                     aria-hidden="true"
                     className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-                      isCurrent ? "bg-steel" : reached ? "bg-foreground/50" : "bg-border"
+                      isCurrent ? "bg-sand" : reached ? "bg-foreground/50" : "bg-border"
                     }`}
                   />
                 </div>

@@ -46,10 +46,10 @@ function SearchPanel({ products }: { products: Product[] }) {
 
   return (
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Ürün ara">
-      <div className="anim-fade absolute inset-0 bg-[#04070d]/75 md:backdrop-blur-sm" onClick={closeSearch} />
+      <div className="anim-fade absolute inset-0 bg-[#060c18]/75 md:backdrop-blur-sm" onClick={closeSearch} />
       <div className="anim-pop glass-solid relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl">
-        <div className="flex items-center gap-3 border-b border-line pl-5 pr-3 transition-shadow focus-within:shadow-[inset_0_-1px_0_#9fc3ec]">
-          <Search className="h-5 w-5 shrink-0 text-steel" />
+        <div className="flex items-center gap-3 border-b border-line pl-5 pr-3 transition-shadow focus-within:shadow-[inset_0_-1px_0_#e8dfd3]">
+          <Search className="h-5 w-5 shrink-0 text-sand" />
           <input
             autoFocus
             value={q}
@@ -125,7 +125,7 @@ function SearchPanel({ products }: { products: Product[] }) {
                     onClick={() => go(p.slug)}
                     onMouseEnter={() => setActive(i)}
                     className={`flex w-full items-center gap-4 px-5 py-3 text-left transition-colors ${
-                      i === active ? "bg-[linear-gradient(to_right,rgba(127,166,209,0.18),transparent)]" : ""
+                      i === active ? "bg-[linear-gradient(to_right,rgba(216,198,174,0.18),transparent)]" : ""
                     }`}
                   >
                     <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-md border border-line bg-secondary">

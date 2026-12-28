@@ -20,9 +20,9 @@ export function FavButton({ slug, className = "" }: { slug: string; className?: 
       }}
       aria-pressed={active}
       aria-label={active ? "Favorilerden çıkar" : "Favorilere ekle"}
-      className={`flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-steel md:backdrop-blur-sm ${className}`}
+      className={`flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-sand md:backdrop-blur-sm ${className}`}
     >
-      <Heart className={`h-4 w-4 ${active ? "fill-steel text-steel" : ""}`} />
+      <Heart className={`h-4 w-4 ${active ? "fill-sand text-sand" : ""}`} />
     </button>
   );
 }
@@ -135,7 +135,7 @@ export default function ProductCard({
             <span aria-hidden="true" className="studio-light" />
             <span
               aria-hidden="true"
-              className="absolute inset-0 rounded-[0.7rem] bg-gradient-to-t from-background/45 to-transparent to-30% shadow-[inset_0_0_0_1px_rgba(180,198,224,0.16),inset_0_1px_0_rgba(232,238,247,0.2)]"
+              className="absolute inset-0 rounded-[0.7rem] bg-gradient-to-t from-background/45 to-transparent to-30% shadow-[inset_0_0_0_1px_rgba(232,223,211,0.16),inset_0_1px_0_rgba(245,241,235,0.2)]"
             />
           </Link>
 
@@ -169,7 +169,7 @@ export default function ProductCard({
                 openQuickView(product.slug);
               }}
               aria-label={`${product.name} hızlı bak`}
-              className="hidden h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-steel min-[480px]:flex md:backdrop-blur-sm"
+              className="hidden h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/80 text-foreground transition-colors hover:border-sand min-[480px]:flex md:backdrop-blur-sm"
             >
               <Eye className="h-4 w-4" />
             </button>
@@ -180,14 +180,14 @@ export default function ProductCard({
       <div className="flex flex-1 flex-col px-1.5 pb-2 pt-3 sm:px-2.5">
         <div className="flex items-center justify-between gap-2 text-xs text-foreground/60">
           <span>{product.category}</span>
-          {secondImage && <span className="hidden text-steel md:inline">2 Açı</span>}
+          {secondImage && <span className="hidden text-sand md:inline">2 Açı</span>}
         </div>
         <h3
           className={`mt-1 line-clamp-2 font-medium leading-snug tracking-[-0.02em] text-foreground ${
             featured ? "text-lg sm:text-xl" : "text-[15px] sm:text-[17px]"
           }`}
         >
-          <Link href={`/urunler/${product.slug}`} className="transition-colors hover:text-steel">
+          <Link href={`/urunler/${product.slug}`} className="transition-colors hover:text-sand">
             {product.name}
           </Link>
         </h3>

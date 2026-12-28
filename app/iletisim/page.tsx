@@ -89,7 +89,7 @@ export default function Iletisim() {
           <div className="glass mt-5 divide-y divide-border md:mt-8">
             <div className="flex items-center gap-3.5 px-4 py-2.5 md:gap-4 md:py-4 lg:p-5">
               <div className="well flex h-11 w-11 shrink-0 items-center justify-center">
-                <MapPin className="h-4 w-4 text-steel" />
+                <MapPin className="h-4 w-4 text-sand" />
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] text-foreground/65">Konum</p>
@@ -99,13 +99,13 @@ export default function Iletisim() {
 
             <div className="flex items-center gap-3.5 px-4 py-2.5 md:gap-4 md:py-4 lg:p-5">
               <div className="well flex h-11 w-11 shrink-0 items-center justify-center">
-                <MailIcon className="h-4 w-4 text-steel" />
+                <MailIcon className="h-4 w-4 text-sand" />
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] text-foreground/65">E-posta</p>
                 <a
                   href="mailto:info@nexa3dbaski.com"
-                  className="block truncate text-[15px] font-medium text-foreground transition-colors hover:text-steel"
+                  className="block truncate text-[15px] font-medium text-foreground transition-colors hover:text-sand"
                 >
                   info@nexa3dbaski.com
                 </a>
@@ -114,7 +114,7 @@ export default function Iletisim() {
 
             <div className="flex items-center gap-3.5 px-4 py-2.5 md:gap-4 md:py-4 lg:p-5">
               <div className="well flex h-11 w-11 shrink-0 items-center justify-center">
-                <InstagramIcon className="h-4 w-4 text-steel" />
+                <InstagramIcon className="h-4 w-4 text-sand" />
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] text-foreground/65">Instagram</p>
@@ -122,7 +122,7 @@ export default function Iletisim() {
                   href="https://www.instagram.com/nexa3dbaski/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block truncate text-[15px] font-medium text-foreground transition-colors hover:text-steel"
+                  className="block truncate text-[15px] font-medium text-foreground transition-colors hover:text-sand"
                 >
                   @nexa3dbaski
                 </a>

@@ -105,7 +105,7 @@ export default function Hero() {
         {/* 1) Başlık Bloğu — Mobilde ilk ekranda üstte */}
         <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sand" />
             Kişiye Özel Üretim · Samsun Atölye
           </p>
 
@@ -150,7 +150,7 @@ export default function Hero() {
                   aria-label="Yeniden bas"
                   className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-md border border-border bg-card/70 px-2.5 text-xs text-foreground/85 transition-colors duration-150 hover:border-line hover:text-foreground sm:min-h-[36px] sm:px-3"
                 >
-                  <RotateCcw className="h-3.5 w-3.5 text-steel" />
+                  <RotateCcw className="h-3.5 w-3.5 text-sand" />
                   <span className="hidden min-[430px]:inline">Yeniden bas</span>
                 </button>
               ) : (
@@ -196,7 +196,7 @@ export default function Hero() {
                   <span className="flex items-center gap-1.5 text-foreground">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-steel"
+                      className="h-1.5 w-1.5 rounded-full bg-sand"
                     />
                     <span className="text-muted">Z</span>
                     <span className="font-medium">
@@ -222,10 +222,10 @@ export default function Hero() {
                     onChange={(e) => setManualProgress(Number(e.target.value) / 100)}
                     className="z-scrubber w-full"
                     style={{
-                      background: `linear-gradient(to right, #7FA6D1 0%, #7FA6D1 ${percent}%, rgba(180,198,224,0.14) ${percent}%, rgba(180,198,224,0.14) 100%)`,
+                      background: `linear-gradient(to right, #D8C6AE 0%, #D8C6AE ${percent}%, rgba(232,223,211,0.14) ${percent}%, rgba(232,223,211,0.14) 100%)`,
                     }}
                   />
-                  <span className="w-8 shrink-0 text-right text-[11px] tabular-nums text-steel">
+                  <span className="w-8 shrink-0 text-right text-[11px] tabular-nums text-sand">
                     %{percent}
                   </span>
                 </div>
@@ -248,7 +248,7 @@ export default function Hero() {
                         onClick={() => setFinish(f)}
                         className={`h-6 w-6 rounded-full border-2 transition-transform duration-150 ${
                           f.id === finish.id
-                            ? "scale-110 border-steel"
+                            ? "scale-110 border-sand"
                             : "border-line hover:scale-105"
                         }`}
                         style={{ backgroundColor: f.hex }}
@@ -274,7 +274,7 @@ export default function Hero() {
               </div>
               <Link
                 href="/ozel-bust"
-                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line px-3.5 text-[13px] font-medium text-foreground transition-colors duration-150 hover:border-steel hover:text-steel"
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line px-3.5 text-[13px] font-medium text-foreground transition-colors duration-150 hover:border-sand hover:text-sand"
               >
                 Tasarlayıcıyı Aç
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -299,7 +299,7 @@ export default function Hero() {
                 <span className={s.popular ? "font-medium text-foreground" : ""}>
                   {s.height}
                   {s.popular && (
-                    <span className="ml-1 text-xs font-normal text-steel">(Önerilen)</span>
+                    <span className="ml-1 text-xs font-normal text-sand">(Önerilen)</span>
                   )}
                 </span>
                 {idx < bustSizes.length - 1 && (
