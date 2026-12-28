@@ -13,29 +13,27 @@ export type HueforgeSize = {
 };
 
 export const hueforgeSizes: HueforgeSize[] = [
-  { id: "20x20", w: 20, h: 20, label: "20 × 20 cm", name: "Masaüstü / Raf", price: 450 },
-  { id: "24x24", w: 24, h: 24, label: "24 × 24 cm", name: "Standart Duvar", price: 600, popular: true },
-  { id: "24x32", w: 24, h: 32, label: "24 × 32 cm", name: "Büyük Portre", price: 800 },
+  { id: "15x20", w: 15, h: 20, label: "15 × 20 cm", name: "Küçük", price: 550 },
+  { id: "20x20", w: 20, h: 20, label: "20 × 20 cm", name: "Kare", price: 650 },
+  { id: "18x24", w: 18, h: 24, label: "18 × 24 cm", name: "Büyük", price: 750, popular: true },
 ];
 
-export const DEFAULT_HUEFORGE_SIZE = "24x24";
+export const DEFAULT_HUEFORGE_SIZE = "18x24";
 
-export type HueforgeFrame = {
-  id: string;
-  name: string;
-  price: number;
-};
+/** Sitenin her yerinde "…’den başlayan" olarak gösterilen başlangıç fiyatı */
+export const HUEFORGE_MIN_PRICE = Math.min(...hueforgeSizes.map((s) => s.price));
 
-export const hueforgeFrames: HueforgeFrame[] = [
-  { id: "yok", name: "Çerçevesiz", price: 0 },
-  { id: "siyah", name: "Mat Siyah 3D Çerçeve", price: 75 },
-];
+/** "15×20, 20×20 ve 18×24 cm" */
+export const HUEFORGE_SIZES_TEXT = `${hueforgeSizes
+  .map((s) => `${s.w}×${s.h}`)
+  .join(", ")
+  .replace(/, ([^,]*)$/, " ve $1")} cm`;
 
 /** Atölyenin kendi çizdiği, telifsiz 4 renkli örnek tasarım */
 export const HUEFORGE_EXAMPLE_IMAGE = "/images/tablo-portre.jpg";
 
-/** Üretim ve kargo bilgilendirmesi */
-export const HUEFORGE_LEAD_TIME = "Üretim: 2–3 iş günü · Kargo ücretsiz";
+/** Üretim süresi (ücretsiz kargo özet satırında ayrıca gösterilir) */
+export const HUEFORGE_LEAD_TIME = "Üretim: 2–3 iş günü";
 
 /** Karakter / konsept sekmesindeki hızlı ilham önerileri */
 export const hueforgePromptSuggestions: readonly string[] = [

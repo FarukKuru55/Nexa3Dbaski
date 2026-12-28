@@ -15,7 +15,7 @@ import {
   occasions,
 } from "@/data/bust";
 import { ogImage } from "@/lib/og";
-import { hueforgeSizes } from "@/data/hueforge";
+import { HUEFORGE_MIN_PRICE } from "@/data/hueforge";
 
 export const metadata: Metadata = {
   title: "Kişiye özel 3D portre büst | Nexa3D Baskı",
@@ -39,7 +39,6 @@ export default function OzelBustPage() {
     alt: "Kişiye özel 3D portre büst örnekleri",
   };
   const minPrice = Math.min(...bustSizes.map((s) => s.price));
-  const tabloSize = hueforgeSizes.find((s) => s.popular) ?? hueforgeSizes[0];
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -86,9 +85,11 @@ export default function OzelBustPage() {
           <span className="text-sm leading-relaxed text-foreground/70">
             Daha ekonomik bir kişiye özel hediye mi arıyorsunuz?{" "}
             <span className="text-foreground">
-              Kendi fotoğrafınızdan {tabloSize.label.replace(" cm", "").replace(/ /g, "")} cm 3D
-              Kabartma Tablo,{" "}
-              <span className="font-semibold tabular-nums">{formatPrice(tabloSize.price)}</span>
+              Kendi fotoğrafınızdan 3D Kabartma Tablo,{" "}
+              <span className="font-semibold tabular-nums">
+                {formatPrice(HUEFORGE_MIN_PRICE)}’den başlayan
+              </span>{" "}
+              fiyatlarla
             </span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-sand">

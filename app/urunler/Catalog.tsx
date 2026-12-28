@@ -21,7 +21,7 @@ const sortLabels: Record<Sort, string> = {
 };
 
 const ALL = "Tümü";
-const from = (prices: number[]) => `${formatPrice(Math.min(...prices))}’den`;
+const from = (prices: number[]) => `${formatPrice(Math.min(...prices))}’den başlayan`;
 
 /** Süzgeçler adres çubuğunda durur; paylaşılan ya da menüden gelen bağlantı aynı listeyi açar. */
 function setFilter(q: string, cat: string) {

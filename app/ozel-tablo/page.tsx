@@ -9,8 +9,9 @@ import { ogImage } from "@/lib/og";
 import { formatPrice } from "@/data/bust";
 import {
   HUEFORGE_EXAMPLE_IMAGE,
+  HUEFORGE_MIN_PRICE,
+  HUEFORGE_SIZES_TEXT,
   hueforgeFaqs,
-  hueforgeFrames,
   hueforgeSizes,
   hueforgeSteps,
 } from "@/data/hueforge";
@@ -18,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Kişiye özel 3D kabartma tablo (HueForge) | Nexa3D Baskı",
   description:
-    "Kendi fotoğrafınızdan otomatik 4 renkli önizlemeyle 3D kabartma tablo yaptırın ya da sevdiğiniz karakter ve konsepti isteyin. 24×24 cm 600 TL, Kart (Shopier) veya Havale/EFT.",
+    `Kendi fotoğrafınızdan otomatik 4 renkli önizlemeyle 3D kabartma tablo yaptırın ya da sevdiğiniz karakter ve konsepti isteyin. ${HUEFORGE_SIZES_TEXT}, ${formatPrice(HUEFORGE_MIN_PRICE)}’den başlayan fiyatlar, ücretsiz kargo.`,
   alternates: { canonical: "/ozel-tablo" },
   openGraph: {
     title: "Kişiye özel 3D kabartma tablo | Nexa3D Baskı",
@@ -37,9 +38,7 @@ function hasExampleImage() {
 }
 
 export default function OzelTabloPage() {
-  const minPrice = Math.min(...hueforgeSizes.map((s) => s.price));
   const popular = hueforgeSizes.find((s) => s.popular) ?? hueforgeSizes[0];
-  const framePrice = hueforgeFrames[1]?.price ?? 75;
   const sampleAvailable = hasExampleImage();
 
   const faqJsonLd = {
@@ -63,9 +62,9 @@ export default function OzelTabloPage() {
         title="Fotoğrafınızdan veya karakterden 4 renkli 3D tablo."
         lead="Kişiye özel 3D kabartma tablo: fotoğrafınızı yükleyip 4 renkli önizlemeyi hemen deneyin ya da istediğiniz karakteri yazın."
         facts={[
+          { label: "Başlangıç", value: `${formatPrice(HUEFORGE_MIN_PRICE)}’den` },
           { label: popular.label, value: formatPrice(popular.price) },
-          { label: "Çerçeve", value: `+${formatPrice(framePrice)}` },
-          { label: "Başlangıç", value: formatPrice(minPrice) },
+          { label: "Kargo", value: "Ücretsiz" },
         ]}
         image={
           sampleAvailable

@@ -11,7 +11,6 @@ import {
   DEFAULT_HUEFORGE_SIZE,
   HUEFORGE_EXAMPLE_IMAGE,
   HUEFORGE_LEAD_TIME,
-  hueforgeFrames,
   hueforgePromptSuggestions,
   hueforgeSizes,
 } from "@/data/hueforge";
@@ -276,7 +275,7 @@ function renderAutoFourColor(
   return { colors: palette.map(rgbToHex), layerUrls };
 }
 
-/** Karakter / Konsept sekmesindeki örnek tasarım (canlı boyut ve çerçeve uyumlu) */
+/** Karakter / Konsept sekmesindeki örnek tasarım (seçilen boyutla uyumlu) */
 function SamplePrintVisual({
   hasSampleImage,
   aspectRatio,
@@ -336,9 +335,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
   const reduced = useReducedMotion();
   const [tab, setTab] = useState<TabId>("photo");
 
-  // Varsayılan boyut her iki sekmede de önerilen 24 × 24 cm (600 TL)
+  // Varsayılan boyut her iki sekmede de önerilen ölçü
   const [sizeId, setSizeId] = useState(DEFAULT_HUEFORGE_SIZE);
-  const [framed, setFramed] = useState(false);
 
   // Sekme 1: Fotoğraf yükleme & otomatik 4 renk durumu
   const [fileName, setFileName] = useState("");
@@ -370,8 +368,6 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
   const sendRef = useRef<HTMLDivElement>(null);
 
   const size = hueforgeSizes.find((s) => s.id === sizeId) ?? hueforgeSizes[1];
-  const frame = framed ? hueforgeFrames[1] : hueforgeFrames[0];
-  const total = size.price + frame.price;
   const ratio = size.h / size.w;
 
   // Next.js Image bileşeniyle çakışmaması için kesinlikle `new window.Image()` kullanılır
@@ -468,10 +464,10 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
     [
       "Merhaba, kendi fotoğrafımdan 3D kabartma tablo (HueForge) yaptırmak istiyorum.",
       "",
-      `Boyut: ${size.label} (${size.name}) - ${formatPrice(size.price)}`,
-      `Çerçeve: ${frame.name}${frame.price ? ` (+${formatPrice(frame.price)})` : ""}`,
+      `Boyut: ${size.label} (${size.name})`,
+      "Kargo: Ücretsiz",
       photoNote.trim() ? `Notum: ${photoNote.trim()}` : null,
-      `Toplam: ${formatPrice(total)}`,
+      `Toplam: ${formatPrice(size.price)}`,
       "",
       "Fotoğrafımı bu mesajın devamında gönderiyorum.",
       "Baskı öncesi 4 renkli tasarım onayının ardından ödemeyi Kart (Shopier) veya Havale/EFT ile yapacağım.",
@@ -491,26 +487,24 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
       "Merhaba, özel karakter / konsept 3D kabartma tablo (HueForge) için görsel alternatifleri istiyorum.",
       "",
       `Karakter / Konsept: ${concept.trim()}`,
-      `Boyut: ${size.label} (${size.name}) - ${formatPrice(size.price)}`,
-      `Çerçeve: ${frame.name}${frame.price ? ` (+${formatPrice(frame.price)})` : ""}`,
-      `Toplam: ${formatPrice(total)}`,
+      `Boyut: ${size.label} (${size.name})`,
+      "Kargo: Ücretsiz",
+      `Toplam: ${formatPrice(size.price)}`,
       "",
       "Görsel alternatiflerini onayladıktan sonra ödemeyi Kart (Shopier) veya Havale/EFT ile yapacağım.",
     ].join("\n");
     window.open(buildWhatsAppLink(msg), "_blank", "noopener,noreferrer");
   }
 
-  // Gerçek cm oranına göre büyüyüp küçülen ölçek genişliği
-  const artWidth = `${(size.w / 24) * (ratio > 1 ? 56 : 68)}%`;
-  const frameWrapClass = framed
-    ? "rounded-[3px] bg-[#15110f] p-[6%] shadow-[inset_0_1px_0_rgb(var(--hair)/0.1),inset_0_0_0_1px_rgb(var(--hair)/0.08),0_26px_46px_-16px_rgb(var(--shade)/0.66),0_8px_16px_-8px_rgb(var(--shade)/0.50)]"
-    : "shadow-[0_18px_36px_-16px_rgb(var(--shade)/0.63)]";
+  // Üç ölçü aynı cm ölçeğinde büyür; cqh sınırı en uzun ölçüyü (24 cm) sahnenin içinde tutar
+  const artWidth = `min(${size.w * 3}%, ${size.w * 4}cqh)`;
+  const artShadow = "shadow-[0_18px_36px_-16px_rgb(var(--shade)/0.63)]";
 
-  const sizeAndFrameControls = (
+  const sizeControls = (
     <div ref={sizeRef} className="scroll-mt-20 scroll-mb-24">
       <fieldset>
         <legend>
-          <StepTitle n={2}>Ölçü ve çerçeve</StepTitle>
+          <StepTitle n={2}>Ölçü</StepTitle>
         </legend>
         <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5" role="radiogroup">
           {hueforgeSizes.map((s) => {
@@ -531,11 +525,10 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   <span className="block whitespace-nowrap text-[13px] font-medium tabular-nums text-foreground min-[390px]:text-sm sm:text-base">
                     {s.label}
                   </span>
-                  <span
-                    className={`mt-1 block text-xs leading-snug ${s.popular ? "font-medium text-sand" : "text-foreground/65"}`}
-                  >
-                    {s.popular ? "Önerilen" : s.name}
-                  </span>
+                  <span className="mt-1 block text-xs leading-snug text-foreground/65">{s.name}</span>
+                  {s.popular && (
+                    <span className="block text-xs font-medium leading-snug text-sand">Önerilen</span>
+                  )}
                 </span>
                 <span className="text-[17px] font-semibold tracking-[-0.02em] tabular-nums text-foreground sm:text-xl">
                   {formatPrice(s.price)}
@@ -545,37 +538,6 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
           })}
         </div>
       </fieldset>
-
-      <div className="well mt-2.5 flex items-center justify-between gap-4 px-4 py-2">
-        <div>
-          <p className="text-sm font-medium text-foreground">{hueforgeFrames[1].name}</p>
-          <p className="mt-0.5 text-[13px] tabular-nums text-foreground/65">
-            +{formatPrice(hueforgeFrames[1].price)} · Duvara asmaya hazır
-          </p>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={framed}
-          aria-label="Mat Siyah 3D Çerçeve"
-          onClick={() => setFramed((v) => !v)}
-          className="group flex h-11 w-14 shrink-0 items-center justify-end"
-        >
-          <span
-            className={`relative h-7 w-12 rounded-full border transition-colors duration-150 ${
-              framed
-                ? "border-accent bg-sand shadow-[0_0_18px_-4px_rgb(var(--glow)/0.8)]"
-                : "border-line bg-background group-hover:border-sand"
-            }`}
-          >
-            <span
-              className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full transition-all duration-150 ${
-                framed ? "left-[calc(100%-1.4rem)] bg-accent-ink" : "left-[0.2rem] bg-muted"
-              }`}
-            />
-          </span>
-        </button>
-      </div>
     </div>
   );
 
@@ -715,7 +677,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
               )}
             </div>
 
-            <div className="glass order-3 p-4 sm:p-6">{sizeAndFrameControls}</div>
+            <div className="glass order-3 p-4 sm:p-6">{sizeControls}</div>
 
             <div className="glass order-4 p-4 sm:p-6">
               <div className="flex items-baseline justify-between gap-2">
@@ -783,7 +745,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   </div>
                 ) : (
                   <span className="text-xs tabular-nums text-foreground/85">
-                    {size.label} · {framed ? "Çerçeveli" : "Çerçevesiz"}
+                    {size.label} · {size.name}
                   </span>
                 )}
               </div>
@@ -804,7 +766,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   setDragging(false);
                   handleFile(e.dataTransfer.files?.[0]);
                 }}
-                className="studio-stage relative flex aspect-[5/4] items-center justify-center overflow-hidden border-b border-line p-6 sm:p-8 lg:aspect-auto lg:h-[clamp(18rem,46svh,26rem)]"
+                className="studio-stage relative flex aspect-[5/4] items-center justify-center overflow-hidden border-b border-line p-6 [container-type:size] sm:p-8 lg:aspect-auto lg:h-[clamp(18rem,46svh,26rem)]"
                 style={{ perspective: "960px" }}
               >
                 {/* Ana canvas her zaman bağlı kalır (Katman veya Orijinal modda gizli) */}
@@ -818,7 +780,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                       }
                       style={{ width: artWidth }}
                     >
-                      <div className={frameWrapClass}>
+                      <div className={artShadow}>
                         <div
                           className="relative w-full overflow-hidden bg-card"
                           style={{ aspectRatio: `${size.w} / ${size.h}` }}
@@ -836,9 +798,6 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                               alt="Yüklediğiniz orijinal fotoğraf"
                               className="block h-full w-full object-cover"
                             />
-                          )}
-                          {framed && (
-                            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_2px_6px_rgb(var(--shade)/0.47)]" />
                           )}
                         </div>
                       </div>
@@ -912,7 +871,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                     className="transition-[width] duration-300 ease-out"
                     style={{ width: artWidth }}
                   >
-                    <div className={frameWrapClass}>
+                    <div className={artShadow}>
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
@@ -939,7 +898,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   <span className="absolute bottom-2.5 left-2.5 rounded-md bg-background/80 px-2 py-1 text-xs tabular-nums text-foreground/90">
                     {previewMode === "layers"
                       ? `4 katman · 0.6 → 2.4 mm · ${size.label}`
-                      : `${size.label} · ${framed ? "Çerçeveli" : "Çerçevesiz"}`}
+                      : `${size.label} · ${size.name}`}
                   </span>
                 )}
               </div>
@@ -1003,10 +962,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                     <dd className="tabular-nums text-foreground">{formatPrice(size.price)}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-foreground/65">{frame.name}</dt>
-                    <dd className="tabular-nums text-foreground">
-                      {frame.price ? `+${formatPrice(frame.price)}` : "—"}
-                    </dd>
+                    <dt className="text-foreground/65">Kargo</dt>
+                    <dd className="font-semibold text-sand">Ücretsiz</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
                     <dt className="font-medium text-foreground">Toplam</dt>
@@ -1014,7 +971,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                       className="text-[2rem] font-semibold leading-none tracking-[-0.04em] tabular-nums text-foreground"
                       aria-live="polite"
                     >
-                      {formatPrice(total)}
+                      {formatPrice(size.price)}
                     </dd>
                   </div>
                 </dl>
@@ -1062,24 +1019,21 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
       {/* SEKME 2: KARAKTER / KONSEPT İSTE */}
       {tab === "concept" && (
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2 lg:gap-6">
-          {/* Sol sütun: Canlı boyut & çerçeve ölçekli örnek tasarım */}
+          {/* Sol sütun: seçilen boyuta ölçekli örnek tasarım */}
           <div className="order-2 lg:sticky lg:top-[5.5rem] lg:order-none">
             <div className="glass overflow-hidden">
-              <div className="studio-stage relative flex aspect-[5/4] items-center justify-center overflow-hidden border-b border-line p-6 sm:p-8 lg:aspect-square">
+              <div className="studio-stage relative flex aspect-[5/4] items-center justify-center overflow-hidden border-b border-line p-6 [container-type:size] sm:p-8 lg:aspect-square">
                 <div
                   className="transition-[width] duration-300 ease-out"
                   style={{ width: artWidth }}
                 >
-                  <div className={frameWrapClass}>
+                  <div className={artShadow}>
                     <div className="relative">
                       <SamplePrintVisual
                         hasSampleImage={hasSampleImage}
                         aspectRatio={`${size.w} / ${size.h}`}
                         sizeLabel={size.label}
                       />
-                      {framed && (
-                        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_2px_6px_rgb(var(--shade)/0.47)]" />
-                      )}
                     </div>
                   </div>
                 </div>
@@ -1088,7 +1042,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   Örnek tasarım
                 </span>
                 <span className="absolute bottom-2.5 left-2.5 rounded-md bg-background/80 px-2 py-1 text-xs tabular-nums text-foreground/90">
-                  {size.label} · {framed ? "Çerçeveli" : "Çerçevesiz"}
+                  {size.label} · {size.name}
                 </span>
               </div>
 
@@ -1101,7 +1055,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
             </div>
           </div>
 
-          {/* Sağ sütun: Konsept metin kutusu + öneriler + boyut + çerçeve + CTA */}
+          {/* Sağ sütun: Konsept metin kutusu + öneriler + boyut + CTA */}
           <div className="contents lg:flex lg:flex-col lg:gap-5">
             <div ref={startRef} className="glass order-1 scroll-mt-20 p-4 sm:p-6">
               <label htmlFor="hf-concept" className="block">
@@ -1146,7 +1100,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
               </div>
             </div>
 
-            <div className="glass order-3 p-4 sm:p-6">{sizeAndFrameControls}</div>
+            <div className="glass order-3 p-4 sm:p-6">{sizeControls}</div>
 
             <div ref={sendRef} className="glass order-4 scroll-mt-20 scroll-mb-24 p-4 sm:p-6">
               <div className="mb-4">
@@ -1160,10 +1114,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                   <dd className="tabular-nums text-foreground">{formatPrice(size.price)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-foreground/65">{frame.name}</dt>
-                  <dd className="tabular-nums text-foreground">
-                    {frame.price ? `+${formatPrice(frame.price)}` : "—"}
-                  </dd>
+                  <dt className="text-foreground/65">Kargo</dt>
+                  <dd className="font-semibold text-sand">Ücretsiz</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
                   <dt className="font-medium text-foreground">Toplam</dt>
@@ -1171,7 +1123,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                     className="text-[2rem] font-semibold leading-none tracking-[-0.04em] tabular-nums text-foreground"
                     aria-live="polite"
                   >
-                    {formatPrice(total)}
+                    {formatPrice(size.price)}
                   </dd>
                 </div>
               </dl>
@@ -1207,10 +1159,10 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-foreground/65">
               {size.label}
-              {framed ? " · Çerçeveli" : ""}
+              <span className="hidden min-[420px]:inline"> · Kargo ücretsiz</span>
             </p>
             <p className="text-lg font-semibold tabular-nums text-foreground">
-              {formatPrice(total)}
+              {formatPrice(size.price)}
             </p>
           </div>
           {tab === "photo" && !loadedImg ? (

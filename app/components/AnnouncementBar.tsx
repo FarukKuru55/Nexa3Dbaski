@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { bustSizes, formatPrice } from "@/data/bust";
-import { hueforgeSizes } from "@/data/hueforge";
+import { HUEFORGE_MIN_PRICE } from "@/data/hueforge";
 
 export default function AnnouncementBar() {
   const minBustPrice = Math.min(...bustSizes.map((s) => s.price));
-  const popularTablo = hueforgeSizes.find((s) => s.popular) ?? hueforgeSizes[0];
 
   return (
     <div className="tema-koyu bg-background text-xs sm:text-[13px]">
@@ -19,9 +18,10 @@ export default function AnnouncementBar() {
               Kişiye özel 3D büst ({formatPrice(minBustPrice)}’den){" "}
               <span className="mx-1.5 text-line">/</span>{" "}
             </span>
-            4 renkli 3D kabartma tablo{" "}
+            <span className="sm:hidden">Kabartma tablo </span>
+            <span className="hidden sm:inline">4 renkli 3D kabartma tablo </span>
             <span className="font-medium text-foreground">
-              {formatPrice(popularTablo.price)}
+              {formatPrice(HUEFORGE_MIN_PRICE)}’den başlayan
             </span>
           </span>
         </p>
