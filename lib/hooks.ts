@@ -2,19 +2,38 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 
-/** Panel açıkken Escape ile kapatır ve sayfa kaydırmasını kilitler. */
+const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Panel açıkken Escape ile kapatır, sayfa kaydırmasını kilitler ve klavye odağını panelin içinde tutar.
+ * Kapanınca odak, paneli açan düğmeye döner.
+ */
 export function useDialog(open: boolean, onClose: () => void) {
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const opener = document.activeElement as HTMLElement | null;
+    const panel = () => document.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]');
+    const stops = () =>
+      [...(panel()?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter((el) => el.offsetParent !== null);
+    if (!panel()?.contains(document.activeElement)) stops()[0]?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      const list = stops();
+      if (!list.length) return;
+      const at = list.indexOf(document.activeElement as HTMLElement);
+      const edge = e.shiftKey ? 0 : list.length - 1;
+      if (at !== -1 && at !== edge) return;
+      e.preventDefault();
+      list[e.shiftKey ? list.length - 1 : 0].focus();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 }

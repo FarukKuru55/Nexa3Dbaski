@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { animate, motion, type AnimationPlaybackControls, useMotionValue, useScroll, useTransform } from "framer-motion";
 import {
+  BUST_LEAD_TIME,
   buildWhatsAppLink,
   bustFinishes,
   bustImages,
@@ -20,29 +21,19 @@ const BustScene = dynamic(() => import("@/app/components/home/BustScene"), { ssr
 
 const minPrice = Math.min(...bustSizes.map((s) => s.price));
 
-/** Büstün çevresindeki teknik etiketler (md ve üstü). */
-const HUD = [
-  { text: "0.12mm Katman", pos: "left-[45%] top-[17%]" },
-  { text: "2 Fotoğraftan 3D", pos: "right-12 top-[4%] lg:right-16 lg:top-[30%] xl:right-[max(5rem,calc(50vw-42rem))]" },
-  {
-    text: `${bustSizes.map((s) => s.id).join(" · ")} cm · ${formatPrice(minPrice)}’den`,
-    pos: "right-12 bottom-[13%] lg:right-16 xl:right-[max(5rem,calc(50vw-42rem))]",
-  },
-];
-
 /** Taramanın durduğu an: gövde basılmış, baş henüz dilimleyici kafesinde. */
 const SCAN_HOLD = 0.63;
 /** Taramanın baştan sona süresi (sn). */
 const SCAN_SECONDS = 5;
 
 const VIEWS = [
-  { id: "tarama", label: "Katmanlı Tarama" },
+  { id: "tarama", label: "Tel Kafes" },
   { id: "pla", label: "Mat PLA Baskı" },
 ] as const;
 
 type View = (typeof VIEWS)[number]["id"];
 
-/** Sahne bu cihazda kendiliğinden açılsın mı? Değilse gerçek baskı fotoğrafı kalır. */
+/** Sahne bu cihazda kendiliğinden açılsın mı? Değilse fotoğraf kalır. */
 function canAutoplay3d(wide: boolean) {
   const nav = navigator as Navigator & {
     deviceMemory?: number;
@@ -106,12 +97,11 @@ export default function StudioStage() {
     offset: ["start 64px", "end end"],
   });
 
-  // Tarama: geniş ekranda düğmeyle (ve açılışta bir kez), telefonda kaydırmayla ilerler
+  // Tel kafes taraması yalnızca düğmeyle oynar. Telefonda kaydırma büstü döndürür, taramayı başlatmaz.
   const scan = useMotionValue(0);
-  const sceneProgress = useTransform(() => {
-    const manual = scan.get();
-    const scroll = Math.min(1, scrollYProgress.get() / 0.76);
-    return wide ? manual : reduced ? 0 : scroll;
+  const flow = useTransform(() => {
+    const scroll = scrollYProgress.get();
+    return wide || reduced ? 0 : Math.min(1, scroll / 0.76);
   });
 
   const running = useRef<AnimationPlaybackControls | null>(null);
@@ -133,31 +123,10 @@ export default function StudioStage() {
   );
   useEffect(() => () => running.current?.stop(), []);
 
-  const autoScanned = useRef(false);
   const selectView = (next: View) => {
-    autoScanned.current = true;
     if (next === view) return;
     setView(next);
     runScan(next === "tarama" ? SCAN_HOLD : 1);
-  };
-
-  // Açılışta bir kez: büst taranır ve mat PLA olarak yeniden basılır
-  useEffect(() => {
-    if (!ready || !wide || reduced || autoScanned.current) return;
-    const timer = setTimeout(() => {
-      if (autoScanned.current) return;
-      autoScanned.current = true;
-      runScan(1);
-    }, 1400);
-    return () => clearTimeout(timer);
-  }, [ready, wide, reduced, runScan]);
-
-  // Dev yazı ve etiketler fareyle farklı derinliklerde kayar
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || reduced) return;
-    const st = e.currentTarget.style;
-    st.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
-    st.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
   };
 
   const flowIntro = useTransform(scrollYProgress, [0.05, 0.22], [1, 0]);
@@ -176,41 +145,22 @@ export default function StudioStage() {
   const photo = bustImages[0];
 
   const tab = (active: boolean) =>
-    `min-h-[44px] whitespace-nowrap rounded-md px-3 text-[13px] font-medium transition-colors duration-150 disabled:opacity-40 ${
+    `min-h-[44px] whitespace-nowrap rounded-md min-w-[44px] px-3 text-[13px] font-medium transition-colors duration-150 disabled:opacity-40 ${
       active ? "bg-accent text-accent-ink" : "text-foreground/75 hover:text-foreground"
     }`;
-  const type =
-    "absolute inset-x-0 whitespace-nowrap text-center text-[27.5vw] font-bold leading-[0.8] tracking-[-0.055em] transition-transform duration-500 ease-out md:text-[25.5vw]";
-
   return (
     <section
       ref={sectionRef}
       data-home-stage
       data-studio="bust"
       aria-label="Kişiye özel 3D portre büst"
-      onPointerMove={onPointerMove}
-      className="relative grid select-none md:block md:h-[clamp(35rem,calc(100svh-6.3rem),58rem)] md:overflow-hidden md:max-lg:h-[40rem]"
+      className="tema-kil relative grid select-none bg-background md:block md:[--stage-x:67%] md:h-[clamp(35rem,calc(100svh-6.3rem),58rem)] md:overflow-hidden md:max-lg:h-[40rem]"
       style={{ touchAction: "pan-y pinch-zoom" }}
     >
-      {/* Sahne: dev yazı + tek WebGL tuvali. Çerçevesiz, sayfa zeminiyle bir. */}
+      {/* Sahne: ışık alan kil duvar + tek WebGL tuvali */}
       <div
-        className="stage-h sticky top-16 col-start-1 row-start-1 self-start overflow-hidden md:absolute md:inset-0 md:h-full"
+        className="studio-stage stage-h sticky top-16 col-start-1 row-start-1 self-start overflow-hidden md:absolute md:inset-0 md:h-full"
       >
-        <div aria-hidden="true" className="absolute inset-x-0 top-[12%] md:top-[9%]">
-          <p
-            className={`${type} hidden text-transparent [-webkit-text-stroke:1px_rgba(216,198,174,0.22)] md:block`}
-            style={{ transform: "translate(calc(var(--mx, 0) * 26px + 14px), calc(var(--my, 0) * 14px + 16px))" }}
-          >
-            NEXA3D
-          </p>
-          <p
-            className={`${type} steel-type`}
-            style={{ transform: "translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px))" }}
-          >
-            NEXA3D
-          </p>
-        </div>
-
         <div
           className={`absolute inset-0 transition-opacity duration-500 ${show3d ? "opacity-100" : "opacity-0"}`}
         >
@@ -227,10 +177,10 @@ export default function StudioStage() {
               className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
             >
               <BustScene
-                progress={sceneProgress}
+                progress={scan}
+                flow={flow}
                 color={finish.hex}
                 paused={!show3d}
-                lite={!wide}
                 onReady={handleReady}
                 onError={handleError}
               />
@@ -250,13 +200,13 @@ export default function StudioStage() {
               className="object-cover object-[50%_30%]"
             />
           )}
-          <div className="absolute inset-0 bg-[#0B162C]/25 md:bg-transparent md:bg-gradient-to-r md:from-background md:via-background/70 md:via-35% md:to-background/10" />
+          <div className="absolute inset-0 md:bg-gradient-to-r md:from-background md:via-background/70 md:via-35% md:to-background/10" />
         </div>
 
         {/* Yazıların oturduğu zemin geçişi */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,transparent,rgba(11,22,44,0.9)_18%,rgba(11,22,44,0.7)_52%,transparent)] md:h-[34%] md:bg-[linear-gradient(to_top,transparent,rgba(11,22,44,0.7)_24%,transparent)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,rgb(var(--base)/0.92),rgb(var(--base)/0.72)_52%,transparent)] md:h-[30%] md:bg-[linear-gradient(to_top,rgb(var(--base)/0.6),transparent)]"
         />
       </div>
 
@@ -266,18 +216,18 @@ export default function StudioStage() {
           style={{ opacity: introOpacity }}
           className="stage-h flex flex-col justify-end px-4 pb-14 md:h-full md:px-8 md:pb-10 lg:pb-14 lg:px-8 xl:pl-[max(2rem,calc(50vw-38rem))]"
         >
-          <h1 className="max-w-[12ch] text-[clamp(2.35rem,11.4vw,3.4rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-foreground md:text-[clamp(2.75rem,5.6vw,6rem)] md:[text-shadow:0_2px_30px_rgba(11,22,44,0.75)]">
+          <h1 className="max-w-[12ch] text-[clamp(2.35rem,11.4vw,3.4rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-foreground md:text-[clamp(2.75rem,5.6vw,6rem)] md:[text-shadow:0_2px_30px_rgb(var(--base)/0.75)]">
             Baskıyı 3D inceleyin.
           </h1>
-          <p className="mt-6 hidden max-w-[24ch] text-[17px] leading-relaxed text-foreground/85 md:block lg:max-w-[34ch]">
-            Baskının katman katman oluşmasını izleyin, filament renklerini büst üzerinde karşılaştırın.
+          <p className="mt-3 max-w-[34ch] text-[15px] leading-snug text-foreground/90 md:mt-6 md:max-w-[24ch] md:text-[17px] md:leading-relaxed lg:max-w-[34ch]">
+            Sevdiğinizin fotoğrafından kişiye özel büst. {formatPrice(minPrice)}’den, kargo ücretsiz.
           </p>
           <div className="mt-5 flex items-center justify-between gap-3 md:mt-8 md:flex-wrap md:justify-start">
             <Link
               href="/ozel-bust"
               className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim sm:px-7"
             >
-              Büstünü Tasarla
+              Büstünüzü tasarlayın
               <ArrowRight className="h-4 w-4 shrink-0 max-[389px]:hidden" />
             </Link>
             <div
@@ -291,7 +241,7 @@ export default function StudioStage() {
                 aria-pressed={!show3d}
                 className={tab(!show3d)}
               >
-                Gerçek Baskı
+                Fotoğraf
               </button>
               <button
                 type="button"
@@ -308,13 +258,13 @@ export default function StudioStage() {
               </button>
             </div>
           </div>
-          {/* Baskı süreci ve filament rengi (telefonda tarama kaydırmayla ilerler) */}
+          {/* Görünüm ve filament rengi */}
           <div
             className={`mt-4 hidden flex-wrap items-center gap-x-5 gap-y-1 self-start transition-opacity duration-300 md:flex ${
               ready && show3d ? "" : "pointer-events-none opacity-40"
             }`}
           >
-            <div role="group" aria-label="Baskı süreci" className="flex gap-5">
+            <div role="group" aria-label="Model görünümü" className="flex gap-5">
               {VIEWS.map((v) => (
                 <button
                   key={v.id}
@@ -357,26 +307,22 @@ export default function StudioStage() {
           </div>
         </motion.div>
 
-        {/* Cam teknik etiketler */}
-        <ul className={`pointer-events-none absolute inset-0 hidden ${show3d ? "md:block" : ""}`}>
-          {HUD.map((h, i) => (
-            <li
-              key={h.text}
-              className={`absolute whitespace-nowrap rounded-lg border border-line bg-[#0F1E3A]/55 px-3.5 py-2 text-[13px] font-medium tabular-nums text-foreground shadow-[inset_0_1px_0_rgba(245,241,235,0.16),0_12px_30px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md transition-transform duration-500 ease-out ${h.pos}`}
-              style={{
-                transform: `translate(calc(var(--mx, 0) * ${8 + i * 4}px), calc(var(--my, 0) * ${6 + i * 3}px))`,
-              }}
+        {/* Telefonda büst kaydırdıkça döner; tel kafes yalnızca bu düğmeyle açılır */}
+        <div className="flex h-[38svh] items-end justify-center motion-reduce:h-auto motion-reduce:pt-6 md:hidden">
+          {ready && show3d && (
+            <button
+              type="button"
+              onClick={() => selectView(view === "tarama" ? "pla" : "tarama")}
+              aria-pressed={view === "tarama"}
+              className="min-h-[44px] rounded-lg border border-line bg-background/85 px-4 text-[13px] font-medium"
             >
-              {h.text}
-            </li>
-          ))}
-        </ul>
-
-        {/* Telefonda dönüşümün görüldüğü boşluk */}
-        <div aria-hidden="true" className="h-[52svh] motion-reduce:h-0 md:hidden" />
+              {view === "tarama" ? "Bitmiş baskıyı göster" : "Tel kafesini göster"}
+            </button>
+          )}
+        </div>
 
         {/* Telefon fiyat bloğu (geniş ekranda BustShowcase) */}
-        <div className="bg-[linear-gradient(to_bottom,transparent,rgba(11,22,44,0.94)_22%,rgba(11,22,44,0.9)_78%,transparent)] px-4 pb-4 pt-24 md:hidden">
+        <div className="bg-[linear-gradient(to_bottom,transparent,rgb(var(--base)/0.94)_22%)] px-4 pb-10 pt-24 md:hidden">
           <h2 className="text-[2rem] font-semibold leading-none tracking-[-0.04em]">
             <span className="tabular-nums">{formatPrice(minPrice)}</span>’den başlar
           </h2>
@@ -415,7 +361,7 @@ export default function StudioStage() {
               href="/ozel-bust"
               className="inline-flex min-h-[50px] items-center justify-center whitespace-nowrap rounded-lg bg-accent px-3 text-[15px] font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-dim"
             >
-              Büstünü Tasarla
+              Büstünüzü tasarlayın
             </Link>
             <a
               href={buildWhatsAppLink(defaultBustMessage)}
@@ -423,7 +369,7 @@ export default function StudioStage() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[50px] items-center justify-center whitespace-nowrap rounded-lg border border-line px-3 text-[15px] font-medium text-foreground transition-colors duration-150 hover:border-sand hover:text-sand"
             >
-              Fotoğraf Gönder
+              Fotoğraf gönderin
             </a>
           </div>
           <p className="mt-4 text-[13px] leading-relaxed text-muted">
@@ -435,6 +381,7 @@ export default function StudioStage() {
               Bilgi al
             </Link>
           </p>
+          <p className="mt-2 text-[13px] leading-relaxed text-muted">{BUST_LEAD_TIME}</p>
         </div>
       </div>
     </section>

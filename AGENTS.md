@@ -14,21 +14,25 @@ Nexa3D Baskı (nexa3dbaski.com.tr), Samsun merkezli 3D baskı ve kişiye özel p
 - **`/ozel-bust` (kişiye özel portre büst):** Online ödeme YOK. Ön değerlendirme WhatsApp / Instagram DM üzerinden yapılır.
 - **`/ozel-tablo` (kişiye özel 3D kabartma HueForge tablo):** 24x24 cm 600 TL (+75 TL mat siyah çerçeve, 20x20 cm 450 TL / 24x32 cm 800 TL), otomatik 4 renkli önizleme + karakter/konsept talep formu (baskı öncesi 4 renkli tasarım onayı).
   - **Ödeme: Kart (Shopier) + Havale/EFT hibrit akış.** Kartla ödeme Shopier üzerinden, alternatif olarak Havale/EFT ile ödeme sunulur. İki yöntem de kullanıcıya açıkça gösterilir.
+- **Kargo ve teslim:** Tüm ürünlerde kargo ücretsiz, fiyatlar sabit. Büst, 3D model onayından sonra 3–5 iş gününde, yoğun dönemde 5–7 iş gününde kargoya verilir (`data/bust.ts` içindeki `BUST_LEAD_TIME`).
+- E-posta: `info@nexa3dbaski.com.tr` posta kutusu henüz aktif değil; kullanıcı açıldığını söyleyene kadar sitede gösterilmez. İletişim yolları WhatsApp ve Instagram.
 - Telefon/WhatsApp numarası tek kaynaktan gelir: `data/bust.ts` içindeki `WHATSAPP_NUMBER`. Numarayı başka yere sabit yazma.
 
 ## Tasarım dili
-- **Lacivert + sıcak krem + antrasit** marka paleti (28.12.2026). Palet `app/globals.css` ile aynı tutulur:
-  - `#0B162C` zemin ve ana lacivert, `#132A4F` panel/kart ve hover laciverti, `#0F1E3A` ikincil yüzey.
-  - `#F5F1EB` koyu zemindeki ana metin ve açık yüzey, `#AAA59D` ikincil metin.
-  - `#1C1C1C` antrasit: açık yüzeydeki metin ve üst duyuru şeridi.
-  - Çerçeve `rgba(232, 223, 211, 0.13)`, belirgin çizgi `rgba(232, 223, 211, 0.26)`.
-  - Ana buton `#E8DFD3` (üzerinde `#0B162C` metin), hover `#F5F1EB`. Açık yüzeyde lacivert buton, krem metin.
-  - 3D sahne zemini `#0A1428`. Vurgu ve odak çizgisi: kum `#D8C6AE` (`sand`); açık yüzeyde `#132A4F`.
-  - Açık krem alanlar `.surface-light` sınıfıyla kurulur (yalnızca üst menü); aynı renk sınıfları orada kendiliğinden çevrilir. Büyük içerik panelleri krem/beyaz yapılmaz (göz yoruyor), lacivert geçiş kullanılır.
+- **Yön: Kil ve Keten** (28.12.2026). Sevdiklerine hediye arayan ziyaretçi için sıcak, modern ve diri bir atölye dili. Tozlu, soluk kahverengi olmamalı.
+- **Bütün renkler yalnızca `app/globals.css` değişkenlerinde durur; bileşenlere renk kodu yazılmaz** (filament renkleri ve WhatsApp yeşili hariç). Saydam tonlar `rgb(var(--glow) / 0.4)` biçiminde, 3D sahnelerde `cssColor()` ile okunur.
+- Bütün sayfalar bu palettedir (Faz 2, 28.12.2026); ton kullanıcı tarafından onaylandı, değiştirilmez. Varsayılan değerler `@theme` / `:root` içindedir, sayfaya ayrıca tema vermek gerekmez.
+  - Varsayılan (keten): zemin `#E1CCB0`, kart `#ECDCC5`, metin `#2B1A12`, ikincil metin `#5E4434`, ana buton `#A63F1C` (üzerinde `#FFF3E4`).
+  - `.tema-kil` (3D büst sahnesi ve fiyat paneli): `#7C412A` ve sıcak ışık geçişi, metin `#FFF3E3`, ana buton `#FBEAD2`.
+  - `.tema-koyu` (duyuru şeridi, alt bilgi): `#44261A`, metin `#FBECD9`.
+  - Büyük içerik panelleri beyaz ya da açık krem yapılmaz (göz yoruyor).
 - **Logo:** Her yerde `app/components/BrandMark.tsx` içindeki SVG (`BrandLogo`). Üst menü 36px mobil / 48px masaüstü, alt bilgi 40px / 52px.
 - Tipografi: Tüm sitede yalnızca `Bricolage Grotesque` + teknik rakamlarda `tabular-nums` (serif `Newsreader` kullanılmaz).
 - İnce 1px çerçeveler ve baskı katmanı çizgileri tasarım dilini oluşturur.
-- `GridBackground` ve ızgara dokusu kullanılmaz.
+- **3D büst:** `public/models/bust-pla.glb` (300 bin üçgen, Meshopt; yükleyici `lib/three-kit.ts` içindeki `createLoader`). 27 MB ham dosya `kaynak/` klasöründedir ve git'e girmez; model `node scripts/buest-hazirla.mjs kaynak/bust-ham.glb public/models/bust-pla.glb` ile yeniden üretilir. Varsayılan renk Ten Rengi / Krem `#E2C7A8`, ana ışık 50–60° yandan gelir, ön dolgu kısıktır. Ana sayfa 3D görünümle açılır.
+- Çizgi film gibi duran SVG çizim kullanılmaz; görseller fotoğraf ya da kendi modelimizin çekimi olur.
+- Hitap her yerde "siz". Dokunma alanı en az 44px. Büst adımları: Kimin için? → Boy ve renk → Gönderim.
+- Izgara dokusu, Z ekseni cetveli, teknik ölçü etiketleri (0.12mm gibi), dev arka plan yazısı ve ürün fotoğrafının üstüne renk katmanı kullanılmaz. 3D büstteki tel kafes yalnızca düğmeyle açılır.
 - **YASAK:** mor-mavi gradient, büyük neon/blur glow topları (`blur-[100px]`), `Sparkles` ikonlu rozetler, her yerde cam efekti, gereksiz pill kalabalığı ve klişe AI reklam metinleri.
 
 ## Mobil / responsive

@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { MotionValue } from "framer-motion";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { THREE, createFdmPrintMaterial, createStage, setFilament, softboxLights } from "@/lib/three-kit";
+import { THREE, cssColor, createFdmPrintMaterial, createLoader, createStage, setFilament, softboxLights } from "@/lib/three-kit";
 
 const MODEL_URL = "/models/bust-pla.glb";
 
@@ -165,20 +164,20 @@ function bustMaterial(color: string, uCut: { value: number }) {
 
 export default function BustScene({
   progress,
+  flow,
   color,
   paused,
-  lite,
   onReady,
   onError,
 }: {
-  /** 0..1 tarama ilerlemesi (mobilde kaydırma, geniş ekranda düğme sürer). */
+  /** 0..1 tel kafes taraması; yalnızca düğme sürer. */
   progress: MotionValue<number>;
+  /** 0..1 telefonda kaydırma; yalnızca kamerayı gezdirir. */
+  flow: MotionValue<number>;
   /** Filament rengi. */
   color: string;
   /** Fotoğraf görünümündeyken sahne çizilmez. */
   paused: boolean;
-  /** Telefon: sahne düşük çözünürlükte çizilir. */
-  lite: boolean;
   onReady: () => void;
   onError: () => void;
 }) {
@@ -222,7 +221,9 @@ export default function BustScene({
     renderer.domElement.style.pointerEvents = "none";
     renderer.domElement.style.touchAction = "pan-y";
 
-    softboxLights(stage, { shadow: lite ? 0 : 0.75 });
+    softboxLights(stage, { shadow: 0.75, touchShadow: true });
+    // Gölge haritası her karede değil, yalnızca büst dönünce ya da kesilince yenilenir
+    renderer.shadowMap.autoUpdate = false;
 
     const uCut = { value: 2 };
     const wireClip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -233,7 +234,7 @@ export default function BustScene({
     const turn = new THREE.Group();
     scene.add(turn);
 
-    // Tarama düzlemi: ince çelik çerçeve
+    // Tarama düzlemi: ince çerçeve
     const plate = new THREE.Group();
     const half = [0.46, 0.33];
     plate.add(
@@ -246,13 +247,13 @@ export default function BustScene({
             [-1, 1],
           ].map(([x, z]) => new THREE.Vector3(x * half[0], 0, z * half[1] - 0.06)),
         ),
-        new THREE.LineBasicMaterial({ color: 0xf5f1eb, transparent: true, opacity: 0.95 }),
+        new THREE.LineBasicMaterial({ color: cssColor(el, "--color-foreground"), transparent: true, opacity: 0.95 }),
       ),
     );
     const film = new THREE.Mesh(
       new THREE.PlaneGeometry(half[0] * 2, half[1] * 2),
       new THREE.MeshBasicMaterial({
-        color: 0xd8c6ae,
+        color: cssColor(el, "--color-sand"),
         transparent: true,
         opacity: 0.08,
         blending: THREE.AdditiveBlending,
@@ -267,10 +268,12 @@ export default function BustScene({
     turn.add(plate);
 
     let wireGroup: THREE.Group | null = null;
+    let makeWire: (() => void) | null = null;
+    let shadowKey = NaN;
     let disposed = false;
     let ready = false;
 
-    new GLTFLoader().load(
+    createLoader().load(
       MODEL_URL,
       (gltf) => {
         let geo: THREE.BufferGeometry | null = null;
@@ -295,34 +298,36 @@ export default function BustScene({
           stage.invalidate();
         };
 
-        const { solid, wire } = buildWire(g);
-        wireGroup = new THREE.Group();
-        const mask = new THREE.Mesh(
-          solid,
-          new THREE.MeshBasicMaterial({
-            color: 0x0a1428,
-            transparent: true,
-            opacity: 0.72,
-            polygonOffset: true,
-            polygonOffsetFactor: 2,
-            polygonOffsetUnits: 2,
-            clippingPlanes: [wireClip],
-          }),
-        );
-        mask.renderOrder = 1;
-        const lines = new THREE.LineSegments(
-          wire,
-          new THREE.LineBasicMaterial({
-            color: 0xe8dfd3,
-            transparent: true,
-            opacity: 0.62,
-            clippingPlanes: [wireClip],
-          }),
-        );
-        lines.renderOrder = 2;
-        wireGroup.add(mask, lines);
-        wireGroup.visible = false;
-        turn.add(wireGroup);
+        // Kafes yalnızca tarama ilk başladığında kurulur; açılışta telefonu bekletmez
+        makeWire = () => {
+          const { solid, wire } = buildWire(g);
+          wireGroup = new THREE.Group();
+          const mask = new THREE.Mesh(
+            solid,
+            new THREE.MeshBasicMaterial({
+              color: cssColor(el, "--color-stage"),
+              transparent: true,
+              opacity: 0.72,
+              polygonOffset: true,
+              polygonOffsetFactor: 2,
+              polygonOffsetUnits: 2,
+              clippingPlanes: [wireClip],
+            }),
+          );
+          mask.renderOrder = 1;
+          const lines = new THREE.LineSegments(
+            wire,
+            new THREE.LineBasicMaterial({
+              color: cssColor(el, "--color-accent"),
+              transparent: true,
+              opacity: 0.62,
+              clippingPlanes: [wireClip],
+            }),
+          );
+          lines.renderOrder = 2;
+          wireGroup.add(mask, lines);
+          turn.add(wireGroup);
+        };
         ready = true;
         stage.invalidate();
         onReady();
@@ -373,6 +378,7 @@ export default function BustScene({
     window.addEventListener("pointercancel", onUp);
 
     let p = progress.get();
+    let f = flow.get();
     let px = 0;
     let py = 0;
     const tanHalf = Math.tan((camera.fov * Math.PI) / 360);
@@ -386,6 +392,9 @@ export default function BustScene({
       // 0 ve 1 aynı bitmiş baskıdır; tarama baştan başlarken geriye sarılmaz
       p = stage.reduced || Math.abs(goal - p) > 0.9 ? goal : p + (goal - p) * follow;
       if (Math.abs(goal - p) < 0.0004) p = goal;
+      const flowGoal = flow.get();
+      f = stage.reduced ? flowGoal : f + (flowGoal - f) * follow;
+      if (Math.abs(flowGoal - f) < 0.0004) f = flowGoal;
       px += (mx - px) * ease;
       py += (my - py) * ease;
       spin += (spinGoal - spin) * follow;
@@ -397,6 +406,7 @@ export default function BustScene({
       const cutting = cut < 1.01;
       uCut.value = cutting ? cut : 2;
       printClip.constant = uCut.value;
+      if (cutting && !wireGroup) makeWire?.();
       if (wireGroup) wireGroup.visible = cutting;
       wireClip.constant = -cut;
       plate.visible = cutting && cut > 0 && cut < 1;
@@ -405,7 +415,7 @@ export default function BustScene({
       const w = el.clientWidth || 1;
       const h = el.clientHeight || 1;
       const wide = window.innerWidth >= 768;
-      const s = shotAt(wide ? WIDE_SHOTS : NARROW_SHOTS, p);
+      const s = wide ? shotAt(WIDE_SHOTS, p) : shotAt(NARROW_SHOTS, f);
       // Dar ekranda omuzlar kenardan taşmasın
       const fill = wide
         ? Math.min(s.fill, (w * 0.6) / h / 0.82)
@@ -415,6 +425,11 @@ export default function BustScene({
       const sway = swaying ? Math.sin(t * 0.55) * 0.09 : 0;
       turn.rotation.y += (sway + spin + px * 0.24 - turn.rotation.y) * (dragId < 0 ? ease : 0.6);
       turn.rotation.x = py * 0.045;
+      const pose = Math.round((turn.rotation.y + turn.rotation.x) * 160) + uCut.value * 1000;
+      if (pose !== shadowKey) {
+        shadowKey = pose;
+        renderer.shadowMap.needsUpdate = true;
+      }
 
       const az = (s.az * Math.PI) / 180;
       const elv = (s.el * Math.PI) / 180;
@@ -428,6 +443,7 @@ export default function BustScene({
 
       const moving =
         p !== goal ||
+        f !== flowGoal ||
         Math.abs(mx - px) + Math.abs(my - py) > 0.002 ||
         Math.abs(spinGoal - spin) > 0.001 ||
         Math.abs(sway + spin + px * 0.24 - turn.rotation.y) > 0.0008;
@@ -447,7 +463,7 @@ export default function BustScene({
       window.removeEventListener("pointercancel", onUp);
       stage.dispose();
     };
-  }, [progress, lite, onReady, onError]);
+  }, [progress, flow, onReady, onError]);
 
   return <div ref={host} className="h-full w-full" aria-hidden="true" />;
 }

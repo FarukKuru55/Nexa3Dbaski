@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: "/ozel-tablo",
     type: "website",
     locale: "tr_TR",
-    images: [ogImage("tablo", HUEFORGE_EXAMPLE_IMAGE)],
+    images: [ogImage("tablo-portre", HUEFORGE_EXAMPLE_IMAGE)],
   },
 };
 
@@ -71,8 +71,8 @@ export default function OzelTabloPage() {
           sampleAvailable
             ? {
                 src: HUEFORGE_EXAMPLE_IMAGE,
-                alt: "Gerçek 4 renkli 3D kabartma tablo baskı örneği",
-                caption: "Gerçek baskı örneği",
+                alt: "4 renkli kabartma tablo için portre madalyonu örnek tasarımı",
+                caption: "Örnek tasarım",
                 mobilePosition: "object-center",
                 widePosition: "",
               }

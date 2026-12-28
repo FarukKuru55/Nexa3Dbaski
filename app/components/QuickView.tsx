@@ -32,7 +32,7 @@ function QuickViewPanel({ product }: { product: Product }) {
       aria-modal="true"
       aria-label={`${product.name} hızlı bakış`}
     >
-      <div className="anim-fade absolute inset-0 bg-[#060c18]/75 md:backdrop-blur-sm" onClick={closeQuickView} />
+      <div className="anim-fade absolute inset-0 bg-scrim/75 md:backdrop-blur-sm" onClick={closeQuickView} />
       <div className="anim-pop glass-solid relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl md:grid-cols-2">
         <button
           onClick={closeQuickView}
@@ -51,7 +51,6 @@ function QuickViewPanel({ product }: { product: Product }) {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-            <span aria-hidden="true" className="studio-light" />
           </div>
           {images.length > 1 && (
             <div className="flex gap-2 p-3 md:absolute md:bottom-3 md:left-3 md:p-0">
@@ -62,7 +61,7 @@ function QuickViewPanel({ product }: { product: Product }) {
                   aria-label={`Fotoğraf ${i + 1}`}
                   aria-pressed={i === idx}
                   className={`relative h-14 w-14 overflow-hidden rounded-lg border-2 ${
-                    i === idx ? "border-[#e8dfd3]" : "border-line opacity-80"
+                    i === idx ? "border-accent" : "border-line opacity-80"
                   }`}
                 >
                   <Image src={src} alt="" fill className="object-cover" sizes="56px" />
@@ -86,7 +85,7 @@ function QuickViewPanel({ product }: { product: Product }) {
           </p>
 
           {options.length > 0 && (
-            <div role="radiogroup" aria-label="Seçenek" className="flex gap-2">
+            <div role="radiogroup" aria-label="Paket seçeneği" className="flex gap-2">
               {options.map((o, i) => (
                 <button
                   key={o.label}
@@ -104,12 +103,23 @@ function QuickViewPanel({ product }: { product: Product }) {
 
           <div className="mt-auto flex flex-col gap-3 pt-2">
             <div className="flex gap-2">
-              <button
-                onClick={() => addToCart(product.slug, option?.label)}
-                className="btn btn-primary flex-1"
-              >
-                Sepete ekle
-              </button>
+              {product.personalization ? (
+                // Baskıya yazılacak metin ürün sayfasında sorulur
+                <Link
+                  href={`/urunler/${product.slug}`}
+                  onClick={closeQuickView}
+                  className="btn btn-primary flex-1"
+                >
+                  Kişiselleştir
+                </Link>
+              ) : (
+                <button
+                  onClick={() => addToCart(product.slug, option?.label)}
+                  className="btn btn-primary flex-1"
+                >
+                  Sepete ekle
+                </button>
+              )}
               <FavButton slug={product.slug} className="!h-12 !w-12 border border-border" />
             </div>
             <Link

@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { THREE, createFdmPrintMaterial, createStage, setFilament, shadowPlane, softboxLights } from "@/lib/three-kit";
+import { THREE, cssColor, createFdmPrintMaterial, createLoader, createStage, setFilament, shadowPlane, softboxLights } from "@/lib/three-kit";
 
-/** Seçili olmayan boylar: geri planda duran ama yüzü okunan mat taş grisi. */
-const IDLE_COLOR = "#a29d95";
-/** Kaide: mat antrasit PLA. */
-const PLINTH_COLOR = "#3a3b3f";
+/** Seçili olmayan boylar: geri planda duran ama yüzü okunan mat kil tonu. */
+const IDLE_COLOR = "#b79a80";
+/** Kaide: mat koyu kahve PLA. */
+const PLINTH_COLOR = "#3a241a";
 const PLINTH_H = 0.18;
 const MODEL_URL = "/models/bust-pla.glb";
 
@@ -44,7 +43,7 @@ let cachedGeometryPromise: Promise<THREE.BufferGeometry> | null = null;
 function loadBustGeometry(): Promise<THREE.BufferGeometry> {
   if (!cachedGeometryPromise) {
     cachedGeometryPromise = new Promise((resolve, reject) => {
-      const loader = new GLTFLoader();
+      const loader = createLoader();
       loader.load(
         MODEL_URL,
         (gltf) => {
@@ -109,7 +108,7 @@ export default function BustViewer({
   text,
   plinth = false,
   single = false,
-  color = "#EAE6DF",
+  color = "#E2C7A8",
   animatePrint = false,
   /** null: otomatik baskı animasyonu, 0..1: manuel Z-ekseni katman tarama */
   manualProgress = null,
@@ -208,18 +207,18 @@ export default function BustViewer({
     root.add(parallaxGroup);
 
     if (single) {
-      // Fırçalanmış koyu çelik baskı tablası
+      // Fırçalanmış koyu baskı tablası
       const bed = new THREE.Mesh(
         new THREE.CylinderGeometry(0.96, 0.98, 0.038, 80),
-        new THREE.MeshStandardMaterial({ color: 0x0f1e3a, roughness: 0.55, metalness: 0.35 }),
+        new THREE.MeshStandardMaterial({ color: cssColor(el, "--color-secondary"), roughness: 0.55, metalness: 0.35 }),
       );
       bed.position.y = -0.02;
       parallaxGroup.add(bed);
 
-      // Teknik çelik kalibrasyon halkaları (#D8C6AE dış halka + sönük iç halka)
+      // Kaide çevresindeki iki ince halka
       const bedRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.955, 0.0055, 8, 96),
-        new THREE.MeshBasicMaterial({ color: 0xd8c6ae }),
+        new THREE.MeshBasicMaterial({ color: cssColor(el, "--color-sand") }),
       );
       bedRing.rotation.x = Math.PI / 2;
       bedRing.position.y = -0.001;
@@ -227,7 +226,7 @@ export default function BustViewer({
 
       const innerRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.68, 0.003, 6, 72),
-        new THREE.MeshBasicMaterial({ color: 0x24467c }),
+        new THREE.MeshBasicMaterial({ color: cssColor(el, "--color-card") }),
       );
       innerRing.rotation.x = Math.PI / 2;
       innerRing.position.y = -0.001;
@@ -236,7 +235,7 @@ export default function BustViewer({
 
     // Zemindeki hafif ışık havuzu: temas gölgeleri koyu fonda da okunur
     if (!single) {
-      const pool = shadowPlane(3.4, "150,158,176", 0.3);
+      const pool = shadowPlane(3.4, "255,206,158", 0.3);
       pool.scale.y = 0.42;
       pool.position.y = -0.002;
       parallaxGroup.add(pool);
@@ -392,18 +391,18 @@ export default function BustViewer({
           nozzle = new THREE.Group();
           const collar = new THREE.Mesh(
             new THREE.CylinderGeometry(0.056, 0.056, 0.05, 24),
-            new THREE.MeshStandardMaterial({ color: 0x132a4f, metalness: 0.6, roughness: 0.35 }),
+            new THREE.MeshStandardMaterial({ color: cssColor(el, "--color-card"), metalness: 0.6, roughness: 0.35 }),
           );
           collar.position.y = 0.14;
           const cone = new THREE.Mesh(
             new THREE.ConeGeometry(0.05, 0.12, 24),
-            new THREE.MeshStandardMaterial({ color: 0xbcc8db, metalness: 0.88, roughness: 0.24 }),
+            new THREE.MeshStandardMaterial({ color: cssColor(el, "--color-accent"), metalness: 0.88, roughness: 0.24 }),
           );
           cone.rotation.x = Math.PI;
           cone.position.y = 0.06;
           const tip = new THREE.Mesh(
             new THREE.SphereGeometry(0.017, 14, 14),
-            new THREE.MeshBasicMaterial({ color: 0xd8c6ae }),
+            new THREE.MeshBasicMaterial({ color: cssColor(el, "--color-sand") }),
           );
           nozzle.add(collar, cone, tip);
           parallaxGroup.add(nozzle);

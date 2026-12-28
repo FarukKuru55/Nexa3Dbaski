@@ -64,18 +64,19 @@ export default function OzelBustPage() {
         facts={[
           { label: "Tekli büst", value: `${formatPrice(minPrice)}’den` },
           { label: "Boylar", value: `${bustSizes.map((s) => s.id).join(" · ")} cm` },
+          { label: "Kargo", value: "Ücretsiz" },
         ]}
         image={{
           src: cover.src,
           alt: cover.alt,
-          caption: "Gerçek atölye baskıları",
+          caption: "Atölyemizden örnek baskılar",
           mobilePosition: "object-[50%_20%]",
           widePosition: "lg:object-[50%_38%]",
         }}
       />
 
       {/* 3 adımlı tasarlayıcı: ilk ekranda başlar, #tasarla bağlantısı doğrudan buraya iner */}
-      <section id="tasarla" aria-label="Büstünü tasarla" className="scroll-mt-20 pt-5 md:pt-8">
+      <section id="tasarla" aria-label="Büstünüzü tasarlayın" className="scroll-mt-20 pt-5 md:pt-8">
         <BustDesigner />
 
         <Link
@@ -91,7 +92,7 @@ export default function OzelBustPage() {
             </span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-sand">
-            Hemen Dene
+            Tabloyu inceleyin
             <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
         </Link>

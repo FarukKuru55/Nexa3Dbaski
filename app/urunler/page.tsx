@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Catalog from "./Catalog";
+import Catalog, { CatalogView } from "./Catalog";
 import CatalogSync from "@/app/components/CatalogSync";
 import { getProducts } from "@/lib/shopier";
 
@@ -14,7 +14,7 @@ export default async function Urunler() {
   const products = await getProducts();
 
   return (
-    <Suspense fallback={<div className="min-h-[60vh]" />}>
+    <Suspense fallback={<CatalogView products={products} />}>
       <CatalogSync products={products} />
       <Catalog products={products} />
     </Suspense>

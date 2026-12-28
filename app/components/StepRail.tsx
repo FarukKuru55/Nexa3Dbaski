@@ -22,7 +22,7 @@ export default function StepRail({
               type="button"
               onClick={() => onSelect(i)}
               aria-current={active ? "step" : undefined}
-              className={`choice flex min-h-[48px] w-full items-center gap-1.5 px-1.5 text-[13px] sm:gap-2.5 sm:px-3 sm:text-sm ${
+              className={`choice flex min-h-[48px] w-full flex-col items-center justify-center gap-1 px-1 py-1.5 text-center text-[13px] leading-tight sm:flex-row sm:justify-start sm:gap-2.5 sm:text-left sm:px-3 sm:text-sm ${
                 active ? "text-foreground" : "text-foreground/70 hover:text-foreground"
               }`}
             >
@@ -37,7 +37,7 @@ export default function StepRail({
               >
                 {s.done && !active ? <Check className="h-3.5 w-3.5" /> : i + 1}
               </span>
-              <span className="truncate font-medium">{s.label}</span>
+              <span className="font-medium">{s.label}</span>
             </button>
           </li>
         );

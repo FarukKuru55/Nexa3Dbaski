@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#0B162C" };
+export const viewport: Viewport = { themeColor: "#44261a" };
 
 /** Shopier ürünleri en geç 5 dakikada bir tazelenir. */
 export const revalidate = 300;
