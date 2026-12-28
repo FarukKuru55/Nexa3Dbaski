@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -10,7 +10,9 @@ import SearchOverlay from "@/app/components/SearchOverlay";
 import QuickView from "@/app/components/QuickView";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import { ogImage } from "@/lib/og";
+import CatalogSync from "@/app/components/CatalogSync";
 import { SITE_URL } from "@/lib/products";
+import { getProducts } from "@/lib/shopier";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -34,15 +36,26 @@ export const metadata: Metadata = {
     siteName: "Nexa3D Baskı",
     locale: "tr_TR",
     type: "website",
-    images: [ogImage("bust", "/images/bust.png")],
+    images: [{ ...ogImage("nexa3d", "/images/og-image.jpg"), alt: "Nexa 3D Baskı: kişiye özel 3D portre büst" }],
   },
   twitter: { card: "summary_large_image", title, description },
+  icons: {
+    icon: [{ url: "/images/favicon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180" }],
+  },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export const viewport: Viewport = { themeColor: "#0B162C" };
+
+/** Shopier ürünleri en geç 5 dakikada bir tazelenir. */
+export const revalidate = 300;
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const products = await getProducts();
+
   return (
     <html
       lang="tr"
@@ -50,6 +63,7 @@ export default function RootLayout({
       className={`${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background" suppressHydrationWarning={true}>
+        <CatalogSync products={products} />
         <div className="relative flex flex-1 flex-col">
           <AnnouncementBar />
           <Navbar />
@@ -57,7 +71,7 @@ export default function RootLayout({
           <Footer />
         </div>
         <CartDrawer />
-        <SearchOverlay />
+        <SearchOverlay products={products} />
         <QuickView />
         <WhatsAppButton />
         <Analytics />

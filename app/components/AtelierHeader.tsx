@@ -39,11 +39,11 @@ export default function AtelierHeader({
             {/* Açık fonu gece çeliğine indiren çarpma ışığı + kenar vinyeti */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(72%_78%_at_50%_44%,#eef3fb_22%,#8597b5_68%,#22304a)] mix-blend-multiply"
+              className="absolute inset-0 bg-[radial-gradient(72%_78%_at_50%_44%,#eef3fb_22%,#8597b5_68%,#1b3866)] mix-blend-multiply"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(85%_85%_at_50%_42%,transparent_52%,rgba(7,11,20,0.6)),linear-gradient(to_top,rgba(7,11,20,0.8),transparent_36%)]"
+              className="absolute inset-0 bg-[radial-gradient(85%_85%_at_50%_42%,transparent_52%,rgba(11,22,44,0.6)),linear-gradient(to_top,rgba(11,22,44,0.8),transparent_36%)]"
             />
           </div>
           <figcaption className="absolute inset-x-5 bottom-4 hidden text-[15px] font-medium lg:block">

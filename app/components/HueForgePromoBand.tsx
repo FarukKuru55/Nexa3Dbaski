@@ -23,8 +23,8 @@ export default function HueForgePromoBand() {
     >
       <div className="steel-panel flex flex-col gap-6 rounded-xl bg-secondary p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="max-w-xl">
-          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
+          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-sand">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sand" />
             Yeni Hizmet · 3D Kabartma Tablo
           </p>
           <h2 className="mt-2.5 text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-3xl">

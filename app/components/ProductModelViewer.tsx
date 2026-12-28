@@ -72,14 +72,14 @@ export default function ProductModelViewer({
     // Fırçalanmış koyu çelik baskı tablası
     const bed = new THREE.Mesh(
       new THREE.CylinderGeometry(1.05, 1.07, 0.036, 80),
-      new THREE.MeshStandardMaterial({ color: 0x0e1524, roughness: 0.55, metalness: 0.35 }),
+      new THREE.MeshStandardMaterial({ color: 0x0f1e3a, roughness: 0.55, metalness: 0.35 }),
     );
     bed.position.y = -0.02;
     root.add(bed);
 
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(1.045, 0.0055, 8, 96),
-      new THREE.MeshBasicMaterial({ color: 0x7fa6d1 }),
+      new THREE.MeshBasicMaterial({ color: 0xd8c6ae }),
     );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = -0.001;
@@ -180,7 +180,7 @@ export default function ProductModelViewer({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 flex flex-col justify-between text-[13px] font-light leading-none text-steel/55 select-none"
+        className="pointer-events-none absolute inset-3 flex flex-col justify-between text-[13px] font-light leading-none text-sand/55 select-none"
       >
         <div className="flex justify-between">
           <span>+</span>

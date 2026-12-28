@@ -61,9 +61,9 @@ function Layer({
       </div>
       {/* Kalkan katmanın kenarı kendi filament rengiyle parlar */}
       <motion.div
-        className="absolute inset-0 border border-[#7FA6D1]/60 md:border-[#9fc3ec]/80"
+        className="absolute inset-0 border border-[#D8C6AE]/60 md:border-[#e8dfd3]/80"
         style={{
-          boxShadow: `inset 0 0 calc(var(--s) * 0.1) ${layer.color}66, 0 0 calc(var(--s) * 0.07) rgb(127 166 209 / 0.28)`,
+          boxShadow: `inset 0 0 calc(var(--s) * 0.1) ${layer.color}66, 0 0 calc(var(--s) * 0.07) rgb(216 198 174 / 0.28)`,
           ...(index === 0 ? {} : { opacity: detail }),
         }}
       />
@@ -71,7 +71,7 @@ function Layer({
         className="absolute left-0 top-full mt-[3%] flex items-center gap-[0.5em] whitespace-nowrap text-[calc(var(--s)*0.056)] font-medium leading-none text-foreground md:hidden"
         style={{ opacity: detail }}
       >
-        <span className="tabular-nums text-steel">{layer.num}</span>
+        <span className="tabular-nums text-sand">{layer.num}</span>
         {layer.name}
       </motion.p>
       {/* Geniş ekran: köşeden çıkan ince çizgili etiket */}
@@ -80,8 +80,8 @@ function Layer({
         style={{ transform: upright, opacity: detail }}
       >
         <div className="absolute left-0 top-0 flex -translate-y-1/2 items-center whitespace-nowrap">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#cfe3fb] shadow-[0_0_10px_2px_rgba(127,166,209,0.9)]" />
-          <span className="h-px w-7 bg-gradient-to-r from-[#cfe3fb] to-steel/50 lg:w-12" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#f5f1eb] shadow-[0_0_10px_2px_rgba(216,198,174,0.9)]" />
+          <span className="h-px w-7 bg-gradient-to-r from-[#f5f1eb] to-sand/50 lg:w-12" />
           <span className="flex items-center gap-2.5 pl-2.5 text-[15px] leading-none">
             <span
               className="h-3.5 w-3.5 rounded-sm border border-foreground/50"
@@ -89,7 +89,7 @@ function Layer({
             />
             <span className="flex flex-col gap-1.5">
               <span className="font-medium">
-                <span className="mr-1.5 tabular-nums text-steel">{layer.num}</span>
+                <span className="mr-1.5 tabular-nums text-sand">{layer.num}</span>
                 {layer.name}
               </span>
               <span className="text-[13px] text-foreground/65">{layer.filament}</span>
@@ -182,7 +182,7 @@ export default function ReliefStage() {
         </div>
 
         <div className="relative z-10 flex flex-col md:col-start-1 md:row-start-3 md:mt-6 md:max-w-[27rem]">
-          <div className="md:order-2 md:mt-6 md:rounded-xl md:border md:border-line md:bg-secondary/75 md:p-5 md:shadow-[inset_0_1px_0_rgba(232,238,247,0.12)]">
+          <div className="md:order-2 md:mt-6 md:rounded-xl md:border md:border-line md:bg-secondary/75 md:p-5 md:shadow-[inset_0_1px_0_rgba(245,241,235,0.12)]">
             <p className="text-[2rem] font-semibold leading-none tracking-[-0.04em] tabular-nums md:text-[2.75rem]">
               {formatPrice(popular.price)}
             </p>

@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import type { MotionValue } from "framer-motion";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { THREE, createFdmPrintMaterial, createStage, softboxLights } from "@/lib/three-kit";
+import { THREE, createFdmPrintMaterial, createStage, setFilament, softboxLights } from "@/lib/three-kit";
 
-const MODEL_URL = "/models/bust-sample.glb";
+const MODEL_URL = "/models/bust-pla.glb";
 
 /** Tel kafes için köşe birleştirme aralığı (büst yüksekliği = 1). */
 const WIRE_CELL = 0.03;
@@ -129,31 +129,38 @@ function buildWire(geo: THREE.BufferGeometry) {
   return { solid, wire };
 }
 
-/** Ortak mat PLA malzemesi + katmanlı tarama kesiti. */
+/** Ortak PLA+ malzemesi. Tarama sürerken baskının üst kenarında ince, temiz bir ışık bandı gezer. */
 function bustMaterial(color: string, uCut: { value: number }) {
-  return createFdmPrintMaterial({
+  const mat = createFdmPrintMaterial({
     color,
+    shaded: true,
     extend: (s) => {
       s.uniforms.uCut = uCut;
+      s.vertexShader = s.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying float vWorldY;")
+        .replace(
+          "#include <project_vertex>",
+          "#include <project_vertex>\nvWorldY = (modelMatrix * vec4(transformed, 1.0)).y;",
+        );
       s.fragmentShader = s.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform float uCut;")
+        .replace("#include <common>", "#include <common>\nvarying float vWorldY;\nuniform float uCut;")
         .replace(
           "#include <color_fragment>",
           `#include <color_fragment>
-          if (vLocal.y > uCut) discard;
-          if (uCut < 1.01 && dot(normalize(vNormal), normalize(vViewPosition)) < -0.2) diffuseColor.rgb *= 0.16;`,
+          if (!gl_FrontFacing) diffuseColor.rgb *= 0.2;`,
         )
         .replace(
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
-          // Basılan son katman: ince parlak çizgi
-          float below = uCut - vLocal.y;
-          float scan = uCut < 0.998 ? 1.0 : 0.0;
-          float hot = (1.0 - smoothstep(0.0, 0.008, below)) * 0.9 + exp(-below * 40.0) * 0.08;
-          totalEmissiveRadiance += vec3(0.24, 0.42, 0.68) * hot * scan;`,
+          float below = uCut - vWorldY;
+          float band = (1.0 - smoothstep(0.004, 0.012, below)) * 0.55 + (1.0 - smoothstep(0.0, 0.07, below)) * 0.1;
+          totalEmissiveRadiance += vec3(0.85, 0.72, 0.55) * band * step(uCut, 0.998);`,
         );
     },
   });
+  // Tarama kesitinde modelin içi de görünür
+  mat.side = THREE.DoubleSide;
+  return mat;
 }
 
 export default function BustScene({
@@ -199,6 +206,7 @@ export default function BustScene({
     try {
       stage = createStage(el, {
         fov: 24,
+        minRatio: 1.5,
         cam: [0, 0.5, 5],
         target: [0, 0.5, 0],
         onContextLost: onError,
@@ -213,8 +221,6 @@ export default function BustScene({
     controls.enableDamping = false;
     renderer.domElement.style.pointerEvents = "none";
     renderer.domElement.style.touchAction = "pan-y";
-
-    if (lite) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 
     softboxLights(stage, { shadow: lite ? 0 : 0.75 });
 
@@ -240,13 +246,13 @@ export default function BustScene({
             [-1, 1],
           ].map(([x, z]) => new THREE.Vector3(x * half[0], 0, z * half[1] - 0.06)),
         ),
-        new THREE.LineBasicMaterial({ color: 0xa9cdf8, transparent: true, opacity: 0.95 }),
+        new THREE.LineBasicMaterial({ color: 0xf5f1eb, transparent: true, opacity: 0.95 }),
       ),
     );
     const film = new THREE.Mesh(
       new THREE.PlaneGeometry(half[0] * 2, half[1] * 2),
       new THREE.MeshBasicMaterial({
-        color: 0x7fa6d1,
+        color: 0xd8c6ae,
         transparent: true,
         opacity: 0.08,
         blending: THREE.AdditiveBlending,
@@ -285,7 +291,7 @@ export default function BustScene({
         bust.castShadow = bust.receiveShadow = true;
         turn.add(bust);
         paint.current = (hex) => {
-          mat.color.set(hex);
+          setFilament(mat, hex);
           stage.invalidate();
         };
 
@@ -294,7 +300,7 @@ export default function BustScene({
         const mask = new THREE.Mesh(
           solid,
           new THREE.MeshBasicMaterial({
-            color: 0x0a101d,
+            color: 0x0a1428,
             transparent: true,
             opacity: 0.72,
             polygonOffset: true,
@@ -307,7 +313,7 @@ export default function BustScene({
         const lines = new THREE.LineSegments(
           wire,
           new THREE.LineBasicMaterial({
-            color: 0x8fb4dd,
+            color: 0xe8dfd3,
             transparent: true,
             opacity: 0.62,
             clippingPlanes: [wireClip],
@@ -390,7 +396,7 @@ export default function BustScene({
       const cut = p < 0.42 ? 1.02 - strip * 1.04 : -0.02 + build * 1.04;
       const cutting = cut < 1.01;
       uCut.value = cutting ? cut : 2;
-      printClip.constant = uCut.value + 0.01;
+      printClip.constant = uCut.value;
       if (wireGroup) wireGroup.visible = cutting;
       wireClip.constant = -cut;
       plate.visible = cutting && cut > 0 && cut < 1;

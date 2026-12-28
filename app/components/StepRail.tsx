@@ -31,7 +31,7 @@ export default function StepRail({
                   active
                     ? "border-accent bg-accent text-accent-ink"
                     : s.done
-                      ? "border-steel text-steel"
+                      ? "border-sand text-sand"
                       : "border-line"
                 }`}
               >

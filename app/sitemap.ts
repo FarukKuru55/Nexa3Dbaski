@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import products from "@/data/products.json";
+import { getProducts } from "@/lib/shopier";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getProducts();
   const baseUrl = "https://www.nexa3dbaski.com.tr";
 
   const staticPages: MetadataRoute.Sitemap = [

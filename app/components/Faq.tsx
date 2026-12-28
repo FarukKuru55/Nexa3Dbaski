@@ -11,7 +11,7 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
               <span>{f.q}</span>
               <Plus
                 aria-hidden="true"
-                className="h-5 w-5 shrink-0 text-steel transition-transform duration-150 group-open:rotate-45"
+                className="h-5 w-5 shrink-0 text-sand transition-transform duration-150 group-open:rotate-45"
               />
             </summary>
             <p className="max-w-2xl px-4 pb-5 text-[15px] leading-relaxed text-foreground/75 sm:px-6">{f.a}</p>

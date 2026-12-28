@@ -27,7 +27,7 @@ export default function BustBand() {
         {/* Nasıl Çalışır? */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-sand">
               Büst Üretim Süreci
             </p>
             <h2 className="mt-2 text-3xl tracking-[-0.03em] md:text-4xl">
@@ -44,7 +44,7 @@ export default function BustBand() {
           {processSteps.map((step) => (
             <li key={step.number} className="bg-card/80 p-6 sm:p-7">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-medium tabular-nums text-steel">
+                <span className="font-mono text-xs font-medium tabular-nums text-sand">
                   {step.number}
                 </span>
                 <span aria-hidden="true" className="h-px w-8 bg-border" />
@@ -72,7 +72,7 @@ export default function BustBand() {
             </p>
             <Link
               href="/ozel-bust#tasarla"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-steel hover:text-steel"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-sand hover:text-sand"
             >
               Özel Çalışma İçin Bilgi Al
               <ArrowRight className="h-4 w-4" />

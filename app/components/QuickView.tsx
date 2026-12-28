@@ -32,12 +32,12 @@ function QuickViewPanel({ product }: { product: Product }) {
       aria-modal="true"
       aria-label={`${product.name} hızlı bakış`}
     >
-      <div className="anim-fade absolute inset-0 bg-[#04070d]/75 md:backdrop-blur-sm" onClick={closeQuickView} />
+      <div className="anim-fade absolute inset-0 bg-[#060c18]/75 md:backdrop-blur-sm" onClick={closeQuickView} />
       <div className="anim-pop glass-solid relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl md:grid-cols-2">
         <button
           onClick={closeQuickView}
           aria-label="Kapat"
-          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/85 transition-colors hover:border-steel"
+          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-background/85 transition-colors hover:border-sand"
         >
           <X className="h-5 w-5" />
         </button>
@@ -62,7 +62,7 @@ function QuickViewPanel({ product }: { product: Product }) {
                   aria-label={`Fotoğraf ${i + 1}`}
                   aria-pressed={i === idx}
                   className={`relative h-14 w-14 overflow-hidden rounded-lg border-2 ${
-                    i === idx ? "border-[#9fc3ec]" : "border-line opacity-80"
+                    i === idx ? "border-[#e8dfd3]" : "border-line opacity-80"
                   }`}
                 >
                   <Image src={src} alt="" fill className="object-cover" sizes="56px" />
@@ -115,7 +115,7 @@ function QuickViewPanel({ product }: { product: Product }) {
             <Link
               href={`/urunler/${product.slug}`}
               onClick={closeQuickView}
-              className="flex min-h-[44px] items-center justify-center text-sm text-foreground/70 underline decoration-steel/70 underline-offset-4 hover:text-steel"
+              className="flex min-h-[44px] items-center justify-center text-sm text-foreground/70 underline decoration-sand/70 underline-offset-4 hover:text-sand"
             >
               Ürün sayfasını aç
             </Link>

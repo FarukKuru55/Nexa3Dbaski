@@ -79,7 +79,7 @@ export default function StudioBackdrop() {
           className="absolute left-0 top-0 h-[44rem] w-[44rem] opacity-0 transition-opacity duration-500"
           style={{
             backgroundImage:
-              "radial-gradient(closest-side, rgb(127 166 209 / 0.17), rgb(127 166 209 / 0.05) 55%, transparent)",
+              "radial-gradient(closest-side, rgb(216 198 174 / 0.17), rgb(216 198 174 / 0.05) 55%, transparent)",
           }}
         />
       </div>

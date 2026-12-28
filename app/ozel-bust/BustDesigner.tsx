@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import {
   ArrowLeft,
@@ -70,7 +70,7 @@ function PosterPreview({ sizeId, color, text }: { sizeId: string; color: string;
                 aria-hidden="true"
                 className="absolute inset-0 mix-blend-multiply transition-colors duration-200"
                 style={{
-                  backgroundColor: active ? color : "#85868a",
+                  backgroundColor: active ? color : "#a39e96",
                   WebkitMask: `url(${POSTER}) center / 100% 100%`,
                   mask: `url(${POSTER}) center / 100% 100%`,
                 }}
@@ -79,7 +79,7 @@ function PosterPreview({ sizeId, color, text }: { sizeId: string; color: string;
             <span
               className={`mt-1 flex h-6 max-w-[7rem] items-center rounded-md border px-2 text-xs tabular-nums ${
                 active
-                  ? "border-steel/70 bg-card font-medium text-foreground"
+                  ? "border-sand/70 bg-card font-medium text-foreground"
                   : "border-transparent text-foreground/60"
               }`}
             >
@@ -92,12 +92,23 @@ function PosterPreview({ sizeId, color, text }: { sizeId: string; color: string;
   );
 }
 
+/** Ana sayfadaki boy kartlarından gelen seçim (`/ozel-bust?boy=25`). Geçersiz değer yok sayılır. */
+const noSubscribe = () => () => {};
+const sizeFromUrl = () => {
+  const boy = new URLSearchParams(window.location.search).get("boy");
+  return bustSizes.some((s) => s.id === boy) ? boy : null;
+};
+
 export default function BustDesigner() {
   const [step, setStep] = useState(0);
-  const [sizeId, setSizeId] = useState("20");
+  const urlSize = useSyncExternalStore(noSubscribe, sizeFromUrl, () => null);
+  const [pickedSize, setSizeId] = useState<string | null>(null);
+  const sizeId = pickedSize ?? urlSize ?? "20";
   const [kind, setKind] = useState("tekli");
   const [finishId, setFinishId] = useState(bustFinishes[0].id);
-  const [baseText, setBaseText] = useState("");
+  const [withBase, setWithBase] = useState(false);
+  const [baseInput, setBaseText] = useState("");
+  const baseText = withBase ? baseInput : "";
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
@@ -146,6 +157,7 @@ export default function BustDesigner() {
       `Tür: ${kindInfo.label}`,
       `Boyut: ${size.height} (${size.name})${priced ? ` - ${formatPrice(size.price)}` : ""}`,
       `Renk tercihi: ${finish.name}`,
+      `Kaide: ${withBase ? "Kaideli" : "Kaidesiz"}`,
       baseText.trim() ? `Kaide yazısı: ${baseText.trim()}` : null,
       note.trim() ? `Notum: ${note.trim()}` : null,
       "",
@@ -166,7 +178,7 @@ export default function BustDesigner() {
   }
 
   const viewer = (
-    <BustViewer sizeId={sizeId} text={baseText} color={finish.hex} onError={onGlError} />
+    <BustViewer sizeId={sizeId} text={baseText} plinth={withBase} color={finish.hex} onError={onGlError} />
   );
   const poster = <PosterPreview sizeId={sizeId} color={finish.hex} text={baseText} />;
 
@@ -202,7 +214,7 @@ export default function BustDesigner() {
     <ul className="grid gap-2 text-sm text-foreground/80">
       {assurances.map((a) => (
         <li key={a.text} className="flex items-center gap-2.5">
-          <a.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-steel" />
+          <a.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-sand" />
           {a.text}
         </li>
       ))}
@@ -234,7 +246,7 @@ export default function BustDesigner() {
                 onClick={() => setMobile3d((v) => !v)}
                 className="btn btn-secondary absolute left-2 top-2 min-h-[44px] gap-1.5 bg-background/75 px-3 text-[13px]"
               >
-                <Rotate3d className="h-4 w-4 text-steel" />
+                <Rotate3d className="h-4 w-4 text-sand" />
                 {mobile3d ? "Kapat" : "3D çevir"}
               </button>
             )}
@@ -279,7 +291,7 @@ export default function BustDesigner() {
                             </span>
                             <span className="text-sm text-foreground/65">{s.name}</span>
                             {s.popular && (
-                              <span className="text-xs font-medium text-steel">Önerilen</span>
+                              <span className="text-xs font-medium text-sand">Önerilen</span>
                             )}
                           </span>
                           <span className="mt-0.5 block text-[13px] leading-snug text-foreground/65 sm:text-sm">
@@ -358,31 +370,48 @@ export default function BustDesigner() {
                   </div>
                 </fieldset>
 
-                <div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <label
-                      htmlFor="base-text"
-                      className="text-lg font-semibold tracking-[-0.025em] text-foreground"
-                    >
-                      Kaide yazısı (isteğe bağlı)
-                    </label>
-                    <span className="text-xs tabular-nums text-foreground/60">
-                      {baseText.length}/24
-                    </span>
+                <fieldset>
+                  <legend className="text-lg font-semibold tracking-[-0.025em] text-foreground">
+                    Kaide
+                  </legend>
+                  <div className="mt-3 grid grid-cols-2 gap-2.5" role="radiogroup">
+                    {[
+                      { on: false, label: "Kaidesiz" },
+                      { on: true, label: "Kaideli" },
+                    ].map((o) => (
+                      <button
+                        key={o.label}
+                        type="button"
+                        role="radio"
+                        aria-checked={withBase === o.on}
+                        onClick={() => setWithBase(o.on)}
+                        className="choice min-h-[48px] px-3 text-left text-[13px] font-medium"
+                      >
+                        {o.label}
+                      </button>
+                    ))}
                   </div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-foreground/65">
-                    Kaidenin ön yüzüne işlenecek isim, tarih veya kısa bir not ekleyin. Boş
-                    bırakırsanız büst kaidesiz üretilir.
-                  </p>
-                  <input
-                    id="base-text"
-                    value={baseText}
-                    onChange={(e) => setBaseText(e.target.value)}
-                    maxLength={24}
-                    placeholder="Örn: isim · 2026"
-                    className="field mt-3"
-                  />
-                </div>
+                  {withBase && (
+                    <div className="mt-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <label htmlFor="base-text" className="text-sm font-medium text-foreground/85">
+                          Kaide yazısı (isteğe bağlı)
+                        </label>
+                        <span className="text-xs tabular-nums text-foreground/60">
+                          {baseText.length}/24
+                        </span>
+                      </div>
+                      <input
+                        id="base-text"
+                        value={baseText}
+                        onChange={(e) => setBaseText(e.target.value)}
+                        maxLength={24}
+                        placeholder="Örn: isim · 2026"
+                        className="field mt-2"
+                      />
+                    </div>
+                  )}
+                </fieldset>
               </div>
             )}
 
@@ -444,7 +473,7 @@ export default function BustDesigner() {
                 </div>
 
                 <div className="well flex items-start gap-3 p-4 text-sm leading-relaxed text-foreground/70">
-                  <Camera className="mt-0.5 h-4 w-4 shrink-0 text-steel" />
+                  <Camera className="mt-0.5 h-4 w-4 shrink-0 text-sand" />
                   <p>
                     Fotoğrafları bu sayfaya yüklemiyoruz. İyi ışık alan{" "}
                     <span className="text-foreground">1 adet tam önden</span> ve{" "}
@@ -457,7 +486,7 @@ export default function BustDesigner() {
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm text-foreground/75 underline decoration-steel/70 underline-offset-4 transition-colors duration-150 hover:text-foreground"
+                  className="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm text-foreground/75 underline decoration-sand/70 underline-offset-4 transition-colors duration-150 hover:text-foreground"
                 >
                   <InstagramIcon className="h-4 w-4" />
                   Alternatif olarak Instagram’dan DM gönderin
@@ -530,7 +559,7 @@ export default function BustDesigner() {
       {/* Mobil Alt Sabit Aksiyon Çubuğu */}
       <div
         data-mobile-bar="lg"
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#142036,#0a101d)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(232,238,247,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,visibility] duration-200 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#132a4f,#0a1428)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(245,241,235,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,visibility] duration-200 lg:hidden ${
           barVisible ? "" : "invisible translate-y-full"
         }`}
       >

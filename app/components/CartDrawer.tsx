@@ -43,7 +43,7 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Sepet">
-      <div className="anim-fade absolute inset-0 bg-[#04070d]/75 md:backdrop-blur-sm" onClick={closeCart} />
+      <div className="anim-fade absolute inset-0 bg-[#060c18]/75 md:backdrop-blur-sm" onClick={closeCart} />
       <aside className="anim-drawer glass-solid absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-y-0 border-r-0">
         <div className="flex items-center justify-between border-b border-line py-3 pl-5 pr-3">
           <h2 className="text-2xl font-semibold tracking-[-0.035em]">Sepetiniz</h2>
@@ -59,7 +59,7 @@ export default function CartDrawer() {
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <span className="well flex h-20 w-20 items-center justify-center">
-              <ShoppingBag className="h-8 w-8 text-steel" strokeWidth={1.4} />
+              <ShoppingBag className="h-8 w-8 text-sand" strokeWidth={1.4} />
             </span>
             <p className="text-xl font-medium tracking-[-0.02em]">Sepetiniz boş</p>
             <p className="max-w-xs text-sm leading-relaxed text-foreground/65">

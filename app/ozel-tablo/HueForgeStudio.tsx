@@ -309,7 +309,7 @@ function SamplePrintVisual({
       className="flex w-full flex-col items-center justify-center border border-border bg-card px-5 py-6 text-center"
       style={{ aspectRatio }}
     >
-      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-steel">
+      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-sand">
         3D Kabartma Tablo
       </p>
       <p className="mt-2 text-lg font-medium tabular-nums text-foreground">{sizeLabel}</p>
@@ -324,7 +324,7 @@ function SamplePrintVisual({
 function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-2.5 text-lg font-semibold tracking-[-0.025em] text-foreground">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-steel text-xs tabular-nums tracking-normal text-steel">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sand text-xs tabular-nums tracking-normal text-sand">
         {n}
       </span>
       {children}
@@ -503,7 +503,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
   // Gerçek cm oranına göre büyüyüp küçülen ölçek genişliği
   const artWidth = `${(size.w / 24) * (ratio > 1 ? 56 : 68)}%`;
   const frameWrapClass = framed
-    ? "rounded-[3px] bg-[#0B0F19] p-[6%] shadow-[inset_0_1px_0_rgba(220,228,240,0.1),inset_0_0_0_1px_rgba(180,198,224,0.08),0_26px_46px_-16px_rgba(0,0,0,0.92),0_8px_16px_-8px_rgba(0,0,0,0.7)]"
+    ? "rounded-[3px] bg-[#0B0F19] p-[6%] shadow-[inset_0_1px_0_rgba(232,223,211,0.1),inset_0_0_0_1px_rgba(232,223,211,0.08),0_26px_46px_-16px_rgba(0,0,0,0.92),0_8px_16px_-8px_rgba(0,0,0,0.7)]"
     : "shadow-[0_18px_36px_-16px_rgba(0,0,0,0.88)]";
 
   const sizeAndFrameControls = (
@@ -532,7 +532,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                     {s.label}
                   </span>
                   <span
-                    className={`mt-1 block text-xs leading-snug ${s.popular ? "font-medium text-steel" : "text-foreground/65"}`}
+                    className={`mt-1 block text-xs leading-snug ${s.popular ? "font-medium text-sand" : "text-foreground/65"}`}
                   >
                     {s.popular ? "Önerilen" : s.name}
                   </span>
@@ -564,8 +564,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
           <span
             className={`relative h-7 w-12 rounded-full border transition-colors duration-150 ${
               framed
-                ? "border-[#9fc3ec] bg-steel shadow-[0_0_18px_-4px_rgba(127,166,209,0.8)]"
-                : "border-line bg-background group-hover:border-steel"
+                ? "border-[#e8dfd3] bg-sand shadow-[0_0_18px_-4px_rgba(216,198,174,0.8)]"
+                : "border-line bg-background group-hover:border-sand"
             }`}
           >
             <span
@@ -657,8 +657,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                 }}
                 className={`mt-4 rounded-xl border border-dashed p-4 transition-colors duration-150 ${
                   dragging
-                    ? "border-[#9fc3ec] bg-card"
-                    : "border-steel/50 bg-background/45 hover:border-steel"
+                    ? "border-[#e8dfd3] bg-card"
+                    : "border-sand/50 bg-background/45 hover:border-sand"
                 }`}
               >
                 {photoUrl ? (
@@ -873,8 +873,8 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                                 style={{
                                   transformStyle: "preserve-3d",
                                   borderColor:
-                                    highlightedLayer === idx ? "#7FA6D1" : "rgba(180,198,224,0.28)",
-                                  backgroundColor: idx === 0 ? hex : "rgba(7, 11, 20, 0.22)",
+                                    highlightedLayer === idx ? "#D8C6AE" : "rgba(232,223,211,0.28)",
+                                  backgroundColor: idx === 0 ? hex : "rgba(11, 22, 44, 0.22)",
                                 }}
                                 initial={reduced ? false : { y: 0, z: 0, opacity: 0.7 }}
                                 animate={{
@@ -916,11 +916,11 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="group flex w-full flex-col items-center justify-center border border-dashed border-steel/50 bg-card/70 px-5 py-6 text-center transition-colors duration-150 hover:border-steel hover:bg-card"
+                        className="group flex w-full flex-col items-center justify-center border border-dashed border-sand/50 bg-card/70 px-5 py-6 text-center transition-colors duration-150 hover:border-sand hover:bg-card"
                         style={{ aspectRatio: `${size.w} / ${size.h}` }}
                       >
                         <ImagePlus
-                          className="h-6 w-6 text-steel transition-colors group-hover:text-foreground"
+                          className="h-6 w-6 text-sand transition-colors group-hover:text-foreground"
                           strokeWidth={1.5}
                         />
                         <span className="mt-3 text-sm font-medium text-foreground">
@@ -983,7 +983,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                     </div>
 
                     <div className="well mt-3 flex gap-2.5 px-3.5 py-3 text-[13px] leading-relaxed text-foreground/80">
-                      <Layers aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-steel" />
+                      <Layers aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sand" />
                       <p>
                         Fotoğrafınızdan çıkarılan 4 referans renk.{" "}
                         <strong className="font-semibold text-foreground">
@@ -1019,7 +1019,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
                 </dl>
 
                 <p className="mt-4 flex items-center gap-2.5 text-sm text-foreground/80">
-                  <Truck aria-hidden="true" className="h-4 w-4 shrink-0 text-steel" />
+                  <Truck aria-hidden="true" className="h-4 w-4 shrink-0 text-sand" />
                   {HUEFORGE_LEAD_TIME}
                 </p>
 
@@ -1163,7 +1163,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
               </dl>
 
               <p className="mt-4 flex items-center gap-2.5 text-sm text-foreground/80">
-                <Truck aria-hidden="true" className="h-4 w-4 shrink-0 text-steel" />
+                <Truck aria-hidden="true" className="h-4 w-4 shrink-0 text-sand" />
                 {HUEFORGE_LEAD_TIME}
               </p>
 
@@ -1187,7 +1187,7 @@ export default function HueForgeStudio({ hasSampleImage = false }: { hasSampleIm
       {/* Mobil sabit özet + aksiyon çubuğu (WhatsAppButton bu rotada mobilde gizlidir) */}
       <div
         data-mobile-bar="lg"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#142036,#0a101d)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(232,238,247,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[linear-gradient(to_bottom,#132a4f,#0a1428)] px-4 pt-3 shadow-[inset_0_1px_0_rgba(245,241,235,0.1),0_-18px_34px_-18px_rgba(0,0,0,0.9)] pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
       >
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">

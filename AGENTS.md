@@ -17,15 +17,17 @@ Nexa3D Baskı (nexa3dbaski.com.tr), Samsun merkezli 3D baskı ve kişiye özel p
 - Telefon/WhatsApp numarası tek kaynaktan gelir: `data/bust.ts` içindeki `WHATSAPP_NUMBER`. Numarayı başka yere sabit yazma.
 
 ## Tasarım dili
-- **Fırçalanmış Çelik / 3D Extruder (Hassas Tezgâh / Slicer Atölyesi)** teması: derin gece çeliği zemin, üst kenarda ince 1px metalik pah yansıması, fırçalanmış gümüş-beyaz tipografi. Palet (`app/globals.css` ile aynı tutulur):
-  - `#070B14` zemin, `#0E1524` ikincil yüzey, `#131E2F` yükselen panel/kart yüzeyi.
-  - `#E8EEF7` ana metin, `#838EA0` ikincil metin.
-  - Çerçeve `rgba(180, 198, 224, 0.12)`, belirgin çizgi `rgba(180, 198, 224, 0.24)`.
-  - Ana buton `#DCE4F0` (üzerinde `#070B14` metin), hover `#C7D3E4`.
-  - 3D sahne zemini `#0A101D`.
-  - Tek teknik vurgu rengi: `#7FA6D1` (yalnızca aktif durumlarda, katman/Z-ekseni göstergesinde ve "Önerilen" etiketinde).
+- **Lacivert + sıcak krem + antrasit** marka paleti (28.12.2026). Palet `app/globals.css` ile aynı tutulur:
+  - `#0B162C` zemin ve ana lacivert, `#132A4F` panel/kart ve hover laciverti, `#0F1E3A` ikincil yüzey.
+  - `#F5F1EB` koyu zemindeki ana metin ve açık yüzey, `#AAA59D` ikincil metin.
+  - `#1C1C1C` antrasit: açık yüzeydeki metin ve üst duyuru şeridi.
+  - Çerçeve `rgba(232, 223, 211, 0.13)`, belirgin çizgi `rgba(232, 223, 211, 0.26)`.
+  - Ana buton `#E8DFD3` (üzerinde `#0B162C` metin), hover `#F5F1EB`. Açık yüzeyde lacivert buton, krem metin.
+  - 3D sahne zemini `#0A1428`. Vurgu ve odak çizgisi: kum `#D8C6AE` (`sand`); açık yüzeyde `#132A4F`.
+  - Açık krem alanlar `.surface-light` sınıfıyla kurulur (yalnızca üst menü); aynı renk sınıfları orada kendiliğinden çevrilir. Büyük içerik panelleri krem/beyaz yapılmaz (göz yoruyor), lacivert geçiş kullanılır.
+- **Logo:** Her yerde `app/components/BrandMark.tsx` içindeki SVG (`BrandLogo`). Üst menü 36px mobil / 48px masaüstü, alt bilgi 40px / 52px.
 - Tipografi: Tüm sitede yalnızca `Bricolage Grotesque` + teknik rakamlarda `tabular-nums` (serif `Newsreader` kullanılmaz).
-- İnce 1px çerçeveler ve logodaki nozul/katman formu tasarım dilini oluşturur.
+- İnce 1px çerçeveler ve baskı katmanı çizgileri tasarım dilini oluşturur.
 - `GridBackground` ve ızgara dokusu kullanılmaz.
 - **YASAK:** mor-mavi gradient, büyük neon/blur glow topları (`blur-[100px]`), `Sparkles` ikonlu rozetler, her yerde cam efekti, gereksiz pill kalabalığı ve klişe AI reklam metinleri.
 

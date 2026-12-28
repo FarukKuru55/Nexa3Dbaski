@@ -39,13 +39,13 @@ export default function Navbar() {
   }, []);
 
   const iconBtn =
-    "relative flex h-11 w-11 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-line hover:bg-card/70";
+    "relative flex h-11 w-11 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-line hover:bg-card";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-background shadow-[inset_0_1px_0_rgba(232,238,247,0.07)] md:bg-[linear-gradient(to_bottom,rgba(19,30,47,0.82),rgba(7,11,20,0.8))] md:backdrop-blur-md">
+    <header className="surface-light sticky top-0 z-40 border-b border-line bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8">
-        <Link href="/" aria-label="Nexa3D Baskı ana sayfa" className="flex shrink-0 items-center">
-          <BrandLogo />
+        <Link href="/" aria-label="Nexa3D Baskı ana sayfa" className="flex shrink-0 items-center text-primary transition-colors duration-150 hover:text-[#132A4F]">
+          <BrandLogo className="h-9 md:h-11 lg:h-12" />
         </Link>
 
         <nav className="ml-1 hidden h-full items-center md:flex lg:ml-5 lg:gap-1" aria-label="Ana menü">
@@ -60,7 +60,7 @@ export default function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`relative flex h-full items-center whitespace-nowrap px-2 text-[14px] transition-colors lg:px-3.5 lg:text-[15px] ${
                   active
-                    ? "bg-[linear-gradient(to_top,rgba(127,166,209,0.2),transparent_72%)] font-medium text-foreground"
+                    ? "font-semibold text-foreground"
                     : "text-foreground/70 hover:text-foreground"
                 }`}
               >
@@ -68,7 +68,7 @@ export default function Navbar() {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-px h-[2px] bg-[linear-gradient(to_right,transparent,#cfe3fb_22%,#cfe3fb_78%,transparent)] shadow-[0_0_12px_1px_rgba(127,166,209,0.7)]"
+                    className="absolute inset-x-2 -bottom-px h-[3px] bg-sand lg:inset-x-3.5"
                   />
                 )}
               </Link>
@@ -80,7 +80,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={openSearch}
-            className="mr-1 hidden h-10 items-center gap-2 rounded-lg border border-line bg-background/45 px-3.5 text-sm text-foreground/70 transition-colors hover:border-steel hover:text-foreground lg:flex"
+            className="mr-1 hidden h-10 items-center gap-2 rounded-lg border border-line bg-background/45 px-3.5 text-sm text-foreground/70 transition-colors hover:border-sand hover:text-foreground lg:flex"
             aria-label="Ürün ara"
           >
             <Search className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export default function Navbar() {
 
       {menuOpen && (
         <nav
-          className="anim-fade absolute inset-x-0 top-full border-b border-line bg-[linear-gradient(170deg,#16233a,#0d1423_55%,#0a101d)] shadow-[0_30px_50px_-20px_rgba(0,0,0,0.9)] md:hidden"
+          className="anim-fade absolute inset-x-0 top-full border-b border-line bg-background shadow-[0_30px_50px_-20px_rgba(11,22,44,0.55)] md:hidden"
           aria-label="Mobil menü"
         >
           <div className="flex flex-col gap-1 p-3">
@@ -140,12 +140,12 @@ export default function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={`flex min-h-[52px] items-center justify-between rounded-lg border px-4 text-base ${
                     active
-                      ? "border-steel/70 bg-card font-medium text-foreground"
+                      ? "border-sand/70 bg-card font-medium text-foreground"
                       : "border-transparent text-foreground/85"
                   }`}
                 >
                   <span>{l.label}</span>
-                  {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />}
+                  {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sand" />}
                 </Link>
               );
             })}
@@ -158,7 +158,7 @@ export default function Navbar() {
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-steel px-1 text-[11px] font-semibold tabular-nums text-accent-ink">
+    <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-sand px-1 text-[11px] font-semibold tabular-nums text-accent-ink">
       {n}
     </span>
   );

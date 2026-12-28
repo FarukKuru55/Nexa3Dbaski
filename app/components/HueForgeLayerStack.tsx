@@ -39,7 +39,7 @@ export default function HueForgeLayerStack({
         onBlur={() => setHovered(false)}
         aria-pressed={tapped}
         aria-label="4 katmanlı 3D kabartma tablo yapısını incele"
-        className="group relative flex h-[196px] w-[196px] cursor-pointer items-center justify-center rounded-xl border border-border bg-stage/90 focus-visible:outline-steel sm:h-[212px] sm:w-[212px]"
+        className="group relative flex h-[196px] w-[196px] cursor-pointer items-center justify-center rounded-xl border border-border bg-stage/90 focus-visible:outline-sand sm:h-[212px] sm:w-[212px]"
         style={{ perspective: "900px" }}
       >
         {/* Köşe teknik referans noktaları */}
@@ -51,7 +51,7 @@ export default function HueForgeLayerStack({
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 top-2 text-[10px] tabular-nums text-steel"
+          className="pointer-events-none absolute right-2.5 top-2 text-[10px] tabular-nums text-sand"
         >
           {expanded ? "Ayrık" : "24×24"}
         </span>
@@ -89,7 +89,7 @@ export default function HueForgeLayerStack({
               <span
                 className={`absolute bottom-1 right-1.5 text-[8px] font-semibold tabular-nums transition-opacity duration-200 ${
                   expanded ? "opacity-90" : "opacity-0"
-                } ${layer.id === "04" ? "text-[#070B14]" : "text-white/85"}`}
+                } ${layer.id === "04" ? "text-[#0B162C]" : "text-white/85"}`}
               >
                 L{layer.id}
               </span>
@@ -119,7 +119,7 @@ export default function HueForgeLayerStack({
               </div>
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center rounded-[2px] border border-border bg-secondary text-center">
-                <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-steel">
+                <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-sand">
                   HueForge
                 </span>
                 <span className="mt-1 text-xs font-semibold tabular-nums text-foreground">
